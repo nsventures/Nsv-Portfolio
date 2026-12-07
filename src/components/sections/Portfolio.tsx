@@ -78,8 +78,14 @@ export function Portfolio() {
   const allStatesCount =
     activeState === null ? total || stateAssignedCount + noStateCount : stateAssignedCount + noStateCount
 
+  // Busiest state first. `stateCounts` is already scoped to the active media
+  // type, so the order follows whichever of videos / VR tours is showing.
+  // Alphabetical on a tie keeps it predictable.
   const statesWithContent = useMemo(
-    () => INDIAN_STATES.filter((state) => (stateCounts[state] ?? 0) > 0),
+    () =>
+      INDIAN_STATES.filter((state) => (stateCounts[state] ?? 0) > 0).sort(
+        (a, b) => (stateCounts[b] ?? 0) - (stateCounts[a] ?? 0) || a.localeCompare(b),
+      ),
     [stateCounts],
   )
 
