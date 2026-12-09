@@ -4,6 +4,7 @@ import {
   FOOTER_ABOUT_LINKS,
   FOOTER_COLUMNS,
   FOOTER_LEGAL_LINKS,
+  resolveFooterLink,
   type FooterLink as FooterLinkData,
 } from '../../data/footerLinks'
 import { contact } from '../../data/contact'
@@ -62,13 +63,18 @@ function FooterLink({
 }
 
 export function Footer({ onContactClick }: { onContactClick?: () => void }) {
-  const renderLink = ({ label, href, external }: FooterLinkData, size?: 'sm' | 'md') => (
-    <li key={`${label}-${href}`}>
-      <FooterLink href={href} external={external} size={size}>
-        {label}
-      </FooterLink>
-    </li>
-  )
+  // Resolved rather than used as written: a service link points at its blog
+  // article once the blog is live, and at the portfolio view until then.
+  const renderLink = (link: FooterLinkData, size?: 'sm' | 'md') => {
+    const { label, href, external } = resolveFooterLink(link)
+    return (
+      <li key={`${label}-${href}`}>
+        <FooterLink href={href} external={external} size={size}>
+          {label}
+        </FooterLink>
+      </li>
+    )
+  }
 
   return (
     <footer

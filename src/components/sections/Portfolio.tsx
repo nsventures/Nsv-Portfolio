@@ -60,6 +60,12 @@ export function Portfolio() {
   const { media: mediaFilter, state: activeState } = filters
   const { openPortfolioItem } = usePortfolioAccess()
 
+  const sectionHeading = activeState
+    ? `${mediaFilter === 'video' ? 'Real Estate Videos' : '360\u00b0 Virtual Tours'} in ${activeState}`
+    : mediaFilter === 'video'
+      ? 'View Our Portfolio'
+      : '360\u00b0 Virtual Tours Portfolio'
+
   const columns = useGridColumns()
   const [visibleRows, setVisibleRows] = useState(INITIAL_ROWS)
   const visibleCount = visibleRows * columns
@@ -235,15 +241,21 @@ export function Portfolio() {
       >
         <div className="w-full px-5 sm:px-8 lg:px-10 xl:px-14">
           <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-7">
+            {/* Names the view the visitor is actually looking at. A campaign
+                link lands on `/vr/telangana` with the filters already applied,
+                and a heading that still read "View Our Portfolio" would leave
+                both the visitor and the crawler to work that out from the
+                dropdown. It is also the heading the prerendered HTML carries
+                (see lib/seo/pages), so served and rendered markup agree. */}
             <h2 className="font-display text-[1.8rem] font-bold tracking-tight text-navy sm:text-4xl md:text-[42px] lg:text-[46px]">
-              View Our Portfolio
+              {sectionHeading}
             </h2>
             {/* Kept short enough to hold one line on a desktop width; it
                 still wraps on a phone, where one line is not possible. */}
             <p className="mx-auto mt-3 text-sm leading-relaxed text-balance text-slate sm:text-base">
               {mediaFilter === 'video'
-                ? 'Films we have shot for developers across India.'
-                : 'Virtual tours of projects across India.'}
+                ? `Films we have shot for developers ${activeState ? `in ${activeState}` : 'across India'}.`
+                : `Virtual tours of projects ${activeState ? `in ${activeState}` : 'across India'}.`}
             </p>
           </div>
 

@@ -1,32 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      This head is the fallback. scripts/seo-build.mjs rewrites title,
+      description, canonical, Open Graph, Twitter and JSON-LD per route after
+      `vite build`, so what ships for `/vr/telangana` is that page's own head
+      and not this one. Keep the tag names here in step with the ones that
+      script strips and re-adds, or a route will end up declaring two.
+    -->
+    <title>Real Estate Video &amp; Virtual Tour Portfolio | NS Ventures</title>
     <meta
       name="description"
-      content="NS Ventures — Premium property marketing videos, drone cinematography, and visual campaigns for real estate."
+      content="Browse 3,000+ real estate films, drone shoots and 360° virtual tours produced by NS Ventures for property developers across 300+ Indian cities."
     />
-    <meta property="og:title" content="NS Ventures | Property Marketing Portfolio" />
+    <link rel="canonical" href="https://projects.nsventures.in/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NS Ventures Portfolio" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Real Estate Video &amp; Virtual Tour Portfolio | NS Ventures" />
     <meta
       property="og:description"
-      content="Cinematic real estate marketing that transforms properties into stories that sell."
+      content="Cinematic real estate marketing that turns properties into stories that sell — films, drone cinematography and 360° virtual tours."
     />
-    <meta property="og:image" content="/logo.png" />
-    <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://videos.pexels.com" crossorigin />
-    <link rel="preconnect" href="https://images.pexels.com" crossorigin />
-    <link
-      rel="preload"
-      as="image"
-      href="https://images.pexels.com/videos/3209828/pictures/preview-0.jpg?auto=compress&cs=tinysrgb&w=1280"
-      fetchpriority="high"
+    <meta property="og:url" content="https://projects.nsventures.in/" />
+    <meta property="og:image" content="https://projects.nsventures.in/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NS Ventures — India's Largest Real Estate Content Portfolio" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Real Estate Video &amp; Virtual Tour Portfolio | NS Ventures" />
+    <meta
+      name="twitter:description"
+      content="Films, drone cinematography and 360° virtual tours for property developers across India."
     />
-    <title>NS Ventures | Property Marketing Portfolio</title>
+    <meta name="twitter:image" content="https://projects.nsventures.in/og-image.jpg" />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#002d54" />
+    <meta name="application-name" content="NS Ventures Portfolio" />
+    <meta name="apple-mobile-web-app-title" content="NS Ventures" />
+
+    <!-- The portfolio grid's first request goes to Supabase; warming the
+         connection saves a DNS + TLS round trip on the LCP path. -->
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+    <link rel="dns-prefetch" href="%VITE_SUPABASE_URL%" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family: system-ui, sans-serif; padding: 24px; max-width: 42rem">
+        This portfolio needs JavaScript to browse. NS Ventures produces real estate
+        marketing films, drone cinematography and 360° virtual tours for property
+        developers across India —
+        <a href="https://nsventures.in">nsventures.in</a>, or call
+        <a href="tel:+917506203777">+91 75062 03777</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

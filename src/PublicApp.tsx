@@ -1,6 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 
 import { PortfolioAccessProvider } from './context/PortfolioAccessContext'
+import { routeFromPathname } from './lib/seo/pages'
+import { useSeo } from './hooks/useSeo'
 import { useSiteProtection } from './hooks/useSiteProtection'
 import { Navbar } from './components/layout/Navbar'
 import { Hero } from './components/sections/Hero'
@@ -25,6 +28,10 @@ const Presence = lazy(() =>
 
 const Footer = lazy(() =>
   import('./components/layout/Footer').then((m) => ({ default: m.Footer })),
+)
+
+const NotFound = lazy(() =>
+  import('./components/sections/NotFound').then((m) => ({ default: m.NotFound })),
 )
 
 const FloatingActions = lazy(() =>
@@ -77,9 +84,23 @@ function DeferredCursorFollower() {
 export default function PublicApp() {
   useLenis()
   useSiteProtection()
+  // Keeps title, canonical, share card and JSON-LD in step as the visitor
+  // moves between campaign views without a page load.
+  useSeo()
 
+  const { pathname } = useLocation()
   const [inquiryOpen, setInquiryOpen] = useState(false)
   const [callbackOpen, setCallbackOpen] = useState(false)
+
+  // Anything that is not a portfolio route. The prerendered 404.html answers
+  // with a real 404 status; this is the in-app equivalent.
+  if (routeFromPathname(pathname).kind === 'not-found') {
+    return (
+      <Suspense fallback={<div className="min-h-svh bg-navy-deep" aria-hidden />}>
+        <NotFound />
+      </Suspense>
+    )
+  }
 
   return (
     <PortfolioAccessProvider>

@@ -44,6 +44,32 @@ function AuthRecoveryRedirect() {
   return null
 }
 
+/**
+ * Keeps the admin app out of the index.
+ *
+ * `/admin/*` is rewritten to index.html, so without this it would answer with
+ * the public site's `index, follow`. vercel.json also sends an `X-Robots-Tag`
+ * for these paths; this is the belt to that braces, and it covers the case
+ * where the app is served from somewhere without those headers.
+ */
+function NoIndex() {
+  useEffect(() => {
+    const previous = document.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content
+    let tag = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]')
+    if (!tag) {
+      tag = document.createElement('meta')
+      tag.setAttribute('name', 'robots')
+      document.head.appendChild(tag)
+    }
+    tag.setAttribute('content', 'noindex, nofollow')
+    return () => {
+      if (previous) tag.setAttribute('content', previous)
+    }
+  }, [])
+
+  return null
+}
+
 export default function Root() {
   return (
     <BrowserRouter>
@@ -61,6 +87,7 @@ export default function Root() {
               }
             >
               <AdminProductionGate>
+                <NoIndex />
                 <AdminApp />
               </AdminProductionGate>
             </Suspense>

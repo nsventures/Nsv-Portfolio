@@ -25,6 +25,18 @@ export function PortfolioCard({
   const project = (entry.projectName ?? entry.name).trim()
   const city = entry.city?.trim()
 
+  // The thumbnail sits on the card's back face, so the front's text is not
+  // adjacent to it in any meaningful sense — an empty alt would drop the only
+  // description Google Images ever gets for these.
+  const thumbnailAlt = [
+    project,
+    builder ? `by ${builder}` : null,
+    city,
+    entry.mediaType === 'virtual-tour' ? '360\u00b0 virtual tour' : 'real estate video',
+  ]
+    .filter(Boolean)
+    .join(', ')
+
   const handleClick = () => {
     if (!canHover) {
       if (!flipped) {
@@ -82,7 +94,7 @@ export function PortfolioCard({
           >
             <img
               src={thumbnailSrc}
-              alt=""
+              alt={thumbnailAlt}
               width={PORTFOLIO_THUMB_WIDTH}
               height={PORTFOLIO_THUMB_HEIGHT}
               loading="lazy"
