@@ -9,6 +9,7 @@ import {
 } from '../../data/footerLinks'
 import { contact } from '../../data/contact'
 import { Logo } from '../ui/Logo'
+import { usePublishedBlogSlugs } from '../../hooks/usePublishedBlogSlugs'
 import { FooterReveal } from '../ui/FooterReveal'
 
 /**
@@ -63,10 +64,12 @@ function FooterLink({
 }
 
 export function Footer({ onContactClick }: { onContactClick?: () => void }) {
-  // Resolved rather than used as written: a service link points at its blog
-  // article once the blog is live, and at the portfolio view until then.
+  // Which articles exist, so a service link points at its own article when
+  // there is one and at the portfolio view when there is not. Never a 404.
+  const published = usePublishedBlogSlugs()
+
   const renderLink = (link: FooterLinkData, size?: 'sm' | 'md') => {
-    const { label, href, external } = resolveFooterLink(link)
+    const { label, href, external } = resolveFooterLink(link, published)
     return (
       <li key={`${label}-${href}`}>
         <FooterLink href={href} external={external} size={size}>

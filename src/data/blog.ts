@@ -46,19 +46,42 @@ export const BLOG = {
   sitemap: `${SITE_URL}/blogs/sitemap.xml`,
 } as const
 
-/** Absolute URL of a blog article from its slug. */
+/** Absolute URL of a blog article — for sitemaps, schema and share links. */
 export function blogUrl(slug: string): string {
   return `${BLOG.base}/${slug.replace(/^\/+/, '')}`
 }
 
 /**
- * The href a blog-backed link should use right now: the article once the blog
- * is live, otherwise the fallback this site can already serve.
+ * Root-relative path of a blog article — for links inside the site.
+ *
+ * Absolute URLs in an href send a visitor to the production domain even when
+ * they are on localhost or a preview deploy, which is how a local click ends
+ * up on a site that has not shipped yet.
  */
-export function blogHrefOr(slug: string | undefined, fallback: string): {
-  href: string
-  external: boolean
-} {
-  if (!slug || !BLOG.enabled) return { href: fallback, external: /^https?:\/\//i.test(fallback) }
-  return { href: blogUrl(slug), external: true }
+export function blogPath(slug: string): string {
+  return `/blogs/${slug.replace(/^\/+/, '')}`
+}
+
+/**
+ * The href a blog-backed link should use right now.
+ *
+ * `published` is the set of article slugs that actually exist. A link points
+ * at its article only when there is one — otherwise it keeps the fallback
+ * this site can already serve. That is deliberately per-link rather than one
+ * global switch: flipping a switch on day one would turn every service
+ * without an article yet into a 404.
+ *
+ * `BLOG.enabled` remains as an override for working on the blog locally,
+ * where nothing has been injected or fetched yet.
+ */
+export function blogHrefOr(
+  slug: string | undefined,
+  fallback: string,
+  published?: Set<string>,
+): { href: string; external: boolean } {
+  const exists = slug ? (published?.has(slug) ?? false) || BLOG.enabled : false
+  if (!slug || !exists) return { href: fallback, external: /^https?:\/\//i.test(fallback) }
+  // Same origin now that this app is nsventures.in: a path, not an absolute
+  // URL, and no new tab.
+  return { href: blogPath(slug), external: false }
 }

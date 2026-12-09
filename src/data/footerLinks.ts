@@ -27,9 +27,9 @@ export interface FooterColumn {
   links: FooterLink[]
 }
 
-/** Resolves a link's `href`/`external` against the blog's current state. */
-export function resolveFooterLink(link: FooterLink): FooterLink {
-  const { href, external } = blogHrefOr(link.blogSlug, link.href)
+/** Resolves a link's `href`/`external` against the articles that exist. */
+export function resolveFooterLink(link: FooterLink, published?: Set<string>): FooterLink {
+  const { href, external } = blogHrefOr(link.blogSlug, link.href, published)
   return { ...link, href, external: external || undefined }
 }
 

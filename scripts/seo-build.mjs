@@ -342,10 +342,11 @@ function normalizeTemplate(html) {
     .replace(/\n?\s*<script>window\.__NSV_SEO__[\s\S]*?<\/script>/gi, '')
     .replace(/\n?\s*<script\s+id="nsv-blog-data"[\s\S]*?<\/script>/gi, '')
     .replace(/\n?\s*<script>window\.__NSV_BLOG__[\s\S]*?<\/script>/gi, '')
+    .replace(/\n?\s*<script>window\.__NSV_BLOG_SLUGS__[\s\S]*?<\/script>/gi, '')
 }
 
 /** Rewrites the template's head for one route and writes its HTML file. */
-function renderHtml(template, page, seo, context, fontPreload, bootstrap = null) {
+function renderHtml(template, page, seo, context, fontPreload, bootstrap = null, blogSlugs = []) {
   let html = template
 
   // Strip the template's own generic head tags so nothing is declared twice.
@@ -367,6 +368,9 @@ function renderHtml(template, page, seo, context, fontPreload, bootstrap = null)
     headFor(page, seo, fontPreload),
     `<script id="nsv-seo-context" type="application/json">${escapeJsonForScript(seoContext)}</script>`,
     `<script>window.__NSV_SEO__=JSON.parse(document.getElementById('nsv-seo-context').textContent)</script>`,
+    // Every page, not just blog pages: the footer is everywhere and resolves
+    // each service link against this. A list of 18 short strings.
+    `<script>window.__NSV_BLOG_SLUGS__=${escapeJsonForScript(blogSlugs)}</script>`,
     ...(bootstrap
       ? [
           `<script id="nsv-blog-data" type="application/json">${escapeJsonForScript(bootstrap)}</script>`,
@@ -634,6 +638,7 @@ async function main() {
   // The light index every blog page carries, plus that page's own post in
   // full — see lib/blog/runtime for why bodies are stripped from the index.
   const blogIndex = seo.stripBodies(blog)
+  const blogSlugs = blog.posts.map((post) => post.slug)
   const postByPath = new Map(
     blog.posts.map((post) => [seo.blogPostPath(post.locale, post.slug), post]),
   )
@@ -644,7 +649,7 @@ async function main() {
       : null
     await writeRoute(
       outPathFor(page.path),
-      renderHtml(template, page, seo, context, fontPreload, bootstrap),
+      renderHtml(template, page, seo, context, fontPreload, bootstrap, blogSlugs),
     )
   }
 
@@ -654,7 +659,7 @@ async function main() {
     ...seo.buildPageSeo({ path: '/404', kind: 'not-found', media: 'video', state: null }, context),
     kind: 'not-found',
   }
-  await writeRoute(join(DIST, '404.html'), renderHtml(template, notFoundPage, seo, context, fontPreload))
+  await writeRoute(join(DIST, '404.html'), renderHtml(template, notFoundPage, seo, context, fontPreload, null, blogSlugs))
 
   const pages = seo.allIndexableRoutes(context).map((route) => ({
     ...seo.buildSeo(route, context),
