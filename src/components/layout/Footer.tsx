@@ -154,7 +154,11 @@ export function Footer({ onContactClick }: { onContactClick?: () => void }) {
             {/* Legal bar: logo, copyright, policies, market selector. */}
             <div
               data-reveal
-              className="mt-5 flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between"
+              /* pr on wide screens: the floating WhatsApp / back-to-top column
+                 is fixed to the bottom-right and sat over the Privacy Policy
+                 link from 1024px up. Reserve its width rather than let the two
+                 overlap. */
+              className="mt-5 flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between lg:pr-24"
             >
               <div className="flex items-center gap-4">
                 <Logo size="sm" tone="light" className="h-11 w-auto object-contain sm:h-14" />
