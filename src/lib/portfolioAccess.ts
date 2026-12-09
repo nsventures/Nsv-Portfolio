@@ -73,8 +73,29 @@ export function savePortfolioAccess(
 /** Delay before auto-showing the access gate (ms). */
 export const PORTFOLIO_ACCESS_TIMER_MS = 18_000
 
-/** Set true to require OTP before viewing portfolio items. */
-export const PORTFOLIO_ACCESS_VALIDATION_ENABLED = true
+/**
+ * Whether a visitor must verify by OTP before opening a portfolio item.
+ *
+ * On by default — turning the gate off is the unusual choice, so it has to be
+ * asked for rather than happen because a variable went missing. Set
+ * `VITE_PORTFOLIO_ACCESS_GATE=false` to disable it, which is worth doing on a
+ * preview deploy or while working on anything the gate sits in front of.
+ *
+ * Note this is only the front door. The media links themselves are still
+ * handed out by the `portfolio-viewer` edge function, which checks a real
+ * access token server-side — turning this off stops the site asking, it does
+ * not make anything unprotected that was not already reachable.
+ */
+const gateFlag = (import.meta.env.VITE_PORTFOLIO_ACCESS_GATE as string | undefined)
+  ?.trim()
+  .toLowerCase()
+
+export const PORTFOLIO_ACCESS_VALIDATION_ENABLED = !(
+  gateFlag === 'false' ||
+  gateFlag === '0' ||
+  gateFlag === 'no' ||
+  gateFlag === 'off'
+)
 
 export class PortfolioSessionExpiredError extends Error {
   constructor(message = 'Your session expired. Please verify again.') {
