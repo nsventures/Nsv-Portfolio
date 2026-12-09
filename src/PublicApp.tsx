@@ -103,11 +103,30 @@ export default function PublicApp() {
 
   // The blog owns everything under /blogs and decides for itself whether a
   // slug exists — the route table here has no way to know.
+  //
+  // Wrapped in the site's own chrome rather than returned bare: a blog page
+  // without the navbar and footer is a different website as far as a reader
+  // is concerned, and as far as internal linking is concerned it is a dead
+  // end with nothing pointing out of it.
   if (isBlogPath(pathname)) {
     return (
-      <Suspense fallback={<div className="min-h-svh bg-navy-deep" aria-hidden />}>
-        <BlogApp />
-      </Suspense>
+      <PortfolioAccessProvider>
+        <Navbar darkHero onCallbackClick={() => setCallbackOpen(true)} />
+        <main id="main-content">
+          <Suspense fallback={<div className="min-h-svh bg-navy-deep" aria-hidden />}>
+            <BlogApp />
+          </Suspense>
+        </main>
+        <Suspense fallback={null}>
+          <Footer onContactClick={() => setCallbackOpen(true)} />
+          <FloatingActions />
+        </Suspense>
+        {callbackOpen && (
+          <Suspense fallback={null}>
+            <PortfolioCallbackModal onClose={() => setCallbackOpen(false)} />
+          </Suspense>
+        )}
+      </PortfolioAccessProvider>
     )
   }
 

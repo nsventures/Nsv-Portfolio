@@ -8,6 +8,12 @@ import { Logo } from '../ui/Logo'
 
 interface NavbarProps {
   onCallbackClick?: () => void
+  /**
+   * True where the page under the bar is dark at its top — the blog, for one.
+   * The wordmark is navy until the bar itself goes dark on scroll, which is
+   * correct over the white homepage hero and invisible over a navy one.
+   */
+  darkHero?: boolean
 }
 
 // Matches the hero CTAs: white pill, wave fill, interactive gradient border.
@@ -131,7 +137,7 @@ function SocialIconRow({
   )
 }
 
-export function Navbar({ onCallbackClick }: NavbarProps) {
+export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
   const scrolled = useScrollPosition()
   const headerRef = useRef<HTMLElement>(null)
   const {
@@ -177,7 +183,7 @@ export function Navbar({ onCallbackClick }: NavbarProps) {
                  as the bar itself goes dark, which it does on any scroll.
                  Keyed to the bar, not to the section underneath — otherwise the
                  wordmark flips colour section by section as you scroll. */
-              tone={scrolled ? 'light' : 'dark'}
+              tone={scrolled || darkHero ? 'light' : 'dark'}
               className={cn(
                 'h-9 w-auto max-w-[min(42vw,9.5rem)] transition-[height,max-width] duration-300',
                 'min-[400px]:h-10 min-[400px]:max-w-[min(40vw,11rem)] md:max-w-[13rem] lg:max-w-[16rem]',
