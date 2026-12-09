@@ -82,6 +82,10 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'Video Portfolio', href: '/videos' },
       { label: 'Virtual Reality Tours', href: '/vr' },
+      // The blog needs a link from the site itself, not just the sitemap.
+      // Internal links are how authority reaches a page; a section reachable
+      // only by typing the URL earns nothing.
+      { label: 'Insights', href: '/blogs' },
       { label: 'Client Testimonials', href: '#testimonials' },
       { label: 'Frequently Asked Questions', href: '#faq' },
     ],
@@ -97,6 +101,7 @@ export const FOOTER_BLOG_SLUGS: string[] = FOOTER_COLUMNS.flatMap((column) =>
 export const FOOTER_ABOUT_LINKS: FooterLink[] = [
   { label: 'NS Ventures', href: '/' },
   { label: 'Our Work', href: '#portfolio' },
+  { label: 'Insights', href: '/blogs' },
   { label: 'Testimonials', href: '#testimonials' },
   { label: 'FAQ', href: '#faq' },
 ]
