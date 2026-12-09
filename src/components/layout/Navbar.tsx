@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { useScrollPosition } from '../../hooks/useMotion'
 import { useTiltGlow } from '../../hooks/useTiltGlow'
@@ -144,37 +144,6 @@ export function Navbar({ onCallbackClick }: NavbarProps) {
     onPointerMove: onCallbackMove,
     onPointerLeave: onCallbackLeave,
   } = useTiltGlow<HTMLButtonElement>()
-  // The portfolio section sits behind a darker bar — the white wordmark reads there.
-  const [overPortfolio, setOverPortfolio] = useState(false)
-
-  useEffect(() => {
-    let frame = 0
-    const check = () => {
-      frame = 0
-      // Looked up per check — the section mounts after the portfolio data loads.
-      const section = document.getElementById('portfolio')
-      if (!section) {
-        setOverPortfolio(false)
-        return
-      }
-      const band = headerRef.current?.getBoundingClientRect().bottom ?? 80
-      const rect = section.getBoundingClientRect()
-      setOverPortfolio(rect.top <= band && rect.bottom >= band)
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(check)
-    }
-
-    check()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      if (frame) cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [])
-
   return (
     <motion.header
       ref={headerRef}
@@ -204,8 +173,11 @@ export function Navbar({ onCallbackClick }: NavbarProps) {
           >
             <Logo
               size="md"
-              /* Navy over the light hero, white once the portfolio section is behind the bar. */
-              tone={overPortfolio ? 'light' : 'dark'}
+              /* Navy over the transparent bar on the light hero; white as soon
+                 as the bar itself goes dark, which it does on any scroll.
+                 Keyed to the bar, not to the section underneath — otherwise the
+                 wordmark flips colour section by section as you scroll. */
+              tone={scrolled ? 'light' : 'dark'}
               className={cn(
                 'h-9 w-auto max-w-[min(42vw,9.5rem)] transition-[height,max-width] duration-300',
                 'min-[400px]:h-10 min-[400px]:max-w-[min(40vw,11rem)] md:max-w-[13rem] lg:max-w-[16rem]',

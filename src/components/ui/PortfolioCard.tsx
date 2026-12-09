@@ -52,19 +52,19 @@ export function PortfolioCard({
             className="portfolio-card-face portfolio-card-front absolute inset-0 overflow-hidden"
             style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
           >
-            <div className="relative z-10 flex h-full min-h-0 flex-col items-center justify-center gap-4 px-4 py-5 text-center sm:gap-5 sm:px-5 lg:gap-2 lg:px-4 lg:py-3.5 max-lg:gap-2.5 max-lg:px-6 max-lg:py-7 max-lg:sm:gap-3 max-lg:sm:px-7 max-lg:sm:py-8">
+            <div className="relative z-10 flex h-full min-h-0 flex-col items-center justify-center gap-4 px-4 py-5 text-center sm:gap-5 sm:px-5 lg:gap-1.5 lg:px-4 lg:py-3 max-lg:gap-2.5 max-lg:px-6 max-lg:py-7 min-[560px]:max-lg:gap-2 min-[560px]:max-lg:px-4 min-[560px]:max-lg:py-4">
               {builder && (
-                <p className="portfolio-card-line-clamp line-clamp-2 w-full text-[1.15rem] font-semibold uppercase leading-snug tracking-[0.14em] text-white/75 sm:text-[1.22rem] lg:line-clamp-1 lg:text-[1.05rem] lg:tracking-[0.1em] xl:text-[1.15rem] max-lg:text-[0.98rem] max-lg:leading-snug max-lg:tracking-[0.12em] max-lg:sm:text-[1.08rem] max-lg:md:text-[1.18rem]">
+                <p className="portfolio-card-line-clamp line-clamp-2 w-full text-[1.15rem] font-semibold uppercase leading-snug tracking-[0.14em] text-white/75 sm:text-[1.22rem] lg:line-clamp-1 lg:text-[0.92rem] lg:tracking-[0.1em] xl:text-[1rem] max-lg:text-[0.98rem] max-lg:leading-snug max-lg:tracking-[0.12em] min-[560px]:max-lg:line-clamp-1 min-[560px]:max-lg:text-[clamp(0.85rem,1.6vw,1.05rem)]">
                   {builder}
                 </p>
               )}
 
-              <h3 className="portfolio-card-line-clamp font-display line-clamp-2 w-full break-words text-[1.48rem] font-extrabold leading-snug tracking-[-0.02em] text-white sm:text-[1.62rem] lg:text-[1.55rem] xl:text-[1.65rem] max-lg:text-[1.6rem] max-lg:leading-tight max-lg:tracking-tight max-lg:sm:text-[1.8rem] max-lg:md:text-[2rem]">
+              <h3 className="portfolio-card-line-clamp font-display line-clamp-2 w-full break-words text-[1.48rem] font-extrabold leading-snug tracking-[-0.02em] text-white sm:text-[1.62rem] lg:text-[1.3rem] xl:text-[1.4rem] max-lg:text-[1.6rem] max-lg:leading-tight max-lg:tracking-tight min-[560px]:max-lg:text-[clamp(1.2rem,2.6vw,1.75rem)]">
                 {project}
               </h3>
 
               {city && (
-                <p className="portfolio-card-line-clamp line-clamp-1 w-full text-[1.18rem] font-normal leading-snug tracking-wide text-white/70 sm:text-[1.26rem] lg:text-[1.1rem] xl:text-[1.2rem] max-lg:text-[1rem] max-lg:sm:text-[1.1rem] max-lg:md:text-[1.2rem]">
+                <p className="portfolio-card-line-clamp line-clamp-1 w-full text-[1.18rem] font-normal leading-snug tracking-wide text-white/70 sm:text-[1.26rem] lg:text-[0.92rem] xl:text-[1rem] max-lg:text-[1rem] min-[560px]:max-lg:text-[clamp(0.88rem,1.6vw,1.05rem)]">
                   {city}
                 </p>
               )}

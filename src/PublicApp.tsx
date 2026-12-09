@@ -4,10 +4,23 @@ import { PortfolioAccessProvider } from './context/PortfolioAccessContext'
 import { useSiteProtection } from './hooks/useSiteProtection'
 import { Navbar } from './components/layout/Navbar'
 import { Hero } from './components/sections/Hero'
+import { GROUND, SectionFade } from './components/ui/SectionFade'
 import { useLenis } from './hooks/useLenis'
 
 const Portfolio = lazy(() =>
   import('./components/sections/Portfolio').then((m) => ({ default: m.Portfolio })),
+)
+
+const Testimonials = lazy(() =>
+  import('./components/sections/Testimonials').then((m) => ({ default: m.Testimonials })),
+)
+
+const Faq = lazy(() =>
+  import('./components/sections/Faq').then((m) => ({ default: m.Faq })),
+)
+
+const Presence = lazy(() =>
+  import('./components/sections/Presence').then((m) => ({ default: m.Presence })),
 )
 
 const Footer = lazy(() =>
@@ -84,13 +97,36 @@ export default function PublicApp() {
       <main id="main-content">
         <Hero />
 
+        <SectionFade from={GROUND.white} to={GROUND.offWhite} />
+
         <Suspense fallback={<div className="min-h-[50vh] bg-off-white" aria-hidden />}>
           <Portfolio />
         </Suspense>
+
+        {/* Portfolio and Testimonials share a ground, so no bridge between them. */}
+        <Suspense fallback={<div className="min-h-[40vh] bg-off-white" aria-hidden />}>
+          <Testimonials />
+        </Suspense>
+
+        <SectionFade from={GROUND.offWhite} to={GROUND.white} />
+
+        <Suspense fallback={<div className="min-h-[40vh] bg-white" aria-hidden />}>
+          <Faq />
+        </Suspense>
+
+        <SectionFade from={GROUND.white} to={GROUND.offWhite} />
+
+        <Suspense fallback={<div className="min-h-[30vh] bg-off-white" aria-hidden />}>
+          <Presence />
+        </Suspense>
+
+        {/* No bridge into the footer: ramping off-white down to navy reads as
+            a haze over the top of it rather than a transition. The footer
+            keeps its own hard edge. */}
       </main>
 
       <Suspense fallback={null}>
-        <Footer />
+        <Footer onContactClick={() => setCallbackOpen(true)} />
         <FloatingActions />
       </Suspense>
 

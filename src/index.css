@@ -607,6 +607,157 @@ body.portfolio-modal-open .logo-marquee-track {
   }
 }
 
+/* Presence cards ----------------------------------------------------------- */
+
+/*
+ * Same flip mechanics as the portfolio cards: perspective on the wrapper,
+ * preserve-3d on the thing that rotates, each face hiding its own back.
+ * Keyed to a class rather than reusing .portfolio-card so the two can be
+ * tuned apart.
+ */
+.presence-card-perspective {
+  perspective: 1100px;
+}
+
+.presence-card-flipper {
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .presence-card:hover .presence-card-flipper {
+    transform: rotateY(180deg);
+    will-change: transform;
+  }
+}
+
+.presence-card-flipped {
+  transform: rotateY(180deg);
+  will-change: transform;
+}
+
+.presence-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presence-card-flipper {
+    transition: none;
+  }
+}
+
+/* Gradient wave backdrop --------------------------------------------------- */
+
+/* Two tiled wave bands drift in opposite directions over a breathing glow. */
+@keyframes wave-drift-front {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes wave-drift-back {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes wave-glow {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+/* Portfolio card reveal ---------------------------------------------------- */
+
+/*
+ * Cards are sliced into view a batch at a time, so each one animates on
+ * mount; only the newly added batch carries a stagger delay. `both` keeps the
+ * final frame, whose transform is `none`, so no containing block is left
+ * behind to interfere with the card's own 3D flip.
+ */
+.portfolio-card-reveal {
+  animation: portfolio-card-in 520ms var(--ease-out-expo) both;
+}
+
+@keyframes portfolio-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-card-reveal {
+    animation: none;
+  }
+}
+
+/* Testimonial marquee ------------------------------------------------------ */
+
+/*
+ * Same loop as the logo strip, but the cards are tall enough that the row
+ * needs its own, slower pass and no vertical clipping of their shadows.
+ */
+.testimonial-marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: 0.75rem;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.testimonial-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee-scroll 110s linear infinite;
+}
+
+.testimonial-marquee-list {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.testimonial-marquee:hover .testimonial-marquee-track,
+body.portfolio-modal-open .testimonial-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee-track {
+    animation: none;
+  }
+
+  .testimonial-marquee {
+    overflow-x: auto;
+  }
+}
+
 /* Interactive 3D gradient border ------------------------------------------ */
 
 /*

@@ -16,6 +16,41 @@ import { SearchableFilterDropdown } from '../ui/SearchableFilterDropdown'
 const CARD_GRID =
   'grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5 lg:gap-5'
 
+/** Rows shown before the first "Load more", and how many each press adds. */
+const INITIAL_ROWS = 4
+const ROWS_PER_LOAD = 2
+
+/*
+ * A row is a different number of cards at each width, so the counts have to
+ * follow the grid above rather than a fixed number. Widest first — the first
+ * match wins.
+ */
+const COLUMN_QUERIES = [
+  { query: '(min-width: 1280px)', columns: 4 },
+  { query: '(min-width: 1024px)', columns: 3 },
+  { query: '(min-width: 560px)', columns: 2 },
+] as const
+
+function readColumns(): number {
+  for (const { query, columns } of COLUMN_QUERIES) {
+    if (window.matchMedia(query).matches) return columns
+  }
+  return 1
+}
+
+function useGridColumns(): number {
+  const [columns, setColumns] = useState(readColumns)
+
+  useEffect(() => {
+    const lists = COLUMN_QUERIES.map(({ query }) => window.matchMedia(query))
+    const onChange = () => setColumns(readColumns())
+    lists.forEach((list) => list.addEventListener('change', onChange))
+    return () => lists.forEach((list) => list.removeEventListener('change', onChange))
+  }, [])
+
+  return columns
+}
+
 export function Portfolio() {
   const navigate = useNavigate()
   const { pathname, search, hash } = useLocation()
@@ -23,8 +58,14 @@ export function Portfolio() {
   // to move together — a campaign link sets media *and* state in one go.
   const [filters, setFilters] = useState(() => readPortfolioFilters())
   const { media: mediaFilter, state: activeState } = filters
-  const loadMoreRef = useRef<HTMLDivElement>(null)
   const { openPortfolioItem } = usePortfolioAccess()
+
+  const columns = useGridColumns()
+  const [visibleRows, setVisibleRows] = useState(INITIAL_ROWS)
+  const visibleCount = visibleRows * columns
+  // Where the last batch began, so only the cards that just arrived carry a
+  // stagger. Read during render, updated after it.
+  const revealedFromRef = useRef(0)
 
   const {
     items,
@@ -143,20 +184,17 @@ export function Portfolio() {
     [mediaFilter, stateCounts],
   )
 
+  // A new filter starts the count again.
   useEffect(() => {
-    const sentinel = loadMoreRef.current
-    if (!sentinel || !hasMore || loading || loadingMore) return
+    setVisibleRows(INITIAL_ROWS)
+    revealedFromRef.current = 0
+  }, [mediaFilter, activeState])
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) loadMore()
-      },
-      { rootMargin: '400px' },
-    )
-
-    observer.observe(sentinel)
-    return () => observer.disconnect()
-  }, [hasMore, loading, loadingMore, loadMore, items.length])
+  // The server pages in 24s, which need not line up with a row count, so pull
+  // the next page whenever the rows on show outrun what has been fetched.
+  useEffect(() => {
+    if (visibleCount > items.length && hasMore && !loading && !loadingMore) loadMore()
+  }, [visibleCount, items.length, hasMore, loading, loadingMore, loadMore])
 
   const handleOpen = useCallback(
     (entry: PortfolioEntry) => {
@@ -164,6 +202,21 @@ export function Portfolio() {
     },
     [openPortfolioItem],
   )
+
+  const shown = items.slice(0, visibleCount)
+  const revealedFrom = revealedFromRef.current
+  const knownTotal = total || items.length
+  const remaining = Math.max(knownTotal - shown.length, 0)
+  const canLoadMore = shown.length < items.length || hasMore
+
+  const showMoreRows = useCallback(() => {
+    setVisibleRows((rows) => rows + ROWS_PER_LOAD)
+  }, [])
+
+  // Runs after paint, so the render above still sees where this batch began.
+  useEffect(() => {
+    revealedFromRef.current = shown.length
+  }, [shown.length])
 
   const emptyMessage = activeState
     ? mediaFilter === 'video'
@@ -181,6 +234,19 @@ export function Portfolio() {
         aria-label="Portfolio"
       >
         <div className="w-full px-5 sm:px-8 lg:px-10 xl:px-14">
+          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-7">
+            <h2 className="font-display text-[1.8rem] font-bold tracking-tight text-navy sm:text-4xl md:text-[42px] lg:text-[46px]">
+              View Our Portfolio
+            </h2>
+            {/* Kept short enough to hold one line on a desktop width; it
+                still wraps on a phone, where one line is not possible. */}
+            <p className="mx-auto mt-3 text-sm leading-relaxed text-balance text-slate sm:text-base">
+              {mediaFilter === 'video'
+                ? 'Films we have shot for developers across India.'
+                : 'Virtual tours of projects across India.'}
+            </p>
+          </div>
+
           <div className="relative z-20 mb-6 flex justify-center overflow-visible">
             <SearchableFilterDropdown
                 id="portfolio-state-filter"
@@ -223,16 +289,51 @@ export function Portfolio() {
             <p className="text-center text-slate py-12 text-sm">{emptyMessage}</p>
           ) : (
             <div className={CARD_GRID}>
-              {items.map((entry) => (
-                <PortfolioCard key={entry.id} entry={entry} onOpen={handleOpen} />
+              {shown.map((entry, index) => (
+                <div
+                  key={entry.id}
+                  className="portfolio-card-reveal"
+                  // Only the batch that just arrived staggers; everything
+                  // above it is already mounted and never re-animates.
+                  style={{ animationDelay: `${Math.min(Math.max(index - revealedFrom, 0), 11) * 45}ms` }}
+                >
+                  <PortfolioCard entry={entry} onOpen={handleOpen} />
+                </div>
               ))}
             </div>
           )}
 
-          <div ref={loadMoreRef} className="h-px" aria-hidden />
-
-          {loadingMore && (
-            <p className="text-center text-slate/60 text-xs py-6">Loading more…</p>
+          {canLoadMore && (
+            <div className="mt-9 flex flex-col items-center gap-2.5">
+              <button
+                type="button"
+                onClick={showMoreRows}
+                disabled={loadingMore}
+                className="hero-cta btn-wave btn-3d inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white px-8 py-3.5 text-sm font-semibold text-navy shadow-sm shadow-navy/5 transition-colors disabled:opacity-60 sm:text-base"
+                data-cursor="pointer"
+              >
+                <span className="btn-wave-fill" aria-hidden />
+                <span className="relative z-10">
+                  {loadingMore ? 'Loading…' : 'Load more'}
+                </span>
+                {!loadingMore && (
+                  <svg viewBox="0 0 24 24" className="relative z-10 h-4 w-4" fill="none" aria-hidden>
+                    <path
+                      d="M12 5v14M5 12l7 7 7-7"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
+              </button>
+              {remaining > 0 && (
+                <p className="text-xs text-slate-light tabular-nums">
+                  Showing {shown.length} of {total || items.length}
+                </p>
+              )}
+            </div>
           )}
         </div>
       </section>

@@ -1,47 +1,135 @@
-export interface Testimonial {
-  id: string
-  name: string
-  designation: string
-  company: string
-  quote: string
-  image: string
-}
+/**
+ * Client testimonials, ported from the NS Ventures International site.
+ *
+ * Taken verbatim from nsventures.in.
+ *
+ * Company and logo come from the same cards on that site, so each quote
+ * stays with the brand it was given under.
+ *
+ * Only one edit has been made: the Vivek Agarwal quote reads "and stiare ll
+ * going strong" on the source site, which is a typo for "and are still going
+ * strong". Nothing else is paraphrased — these are other people's words.
+ */
+export type Testimonial = {
+  quote: string;
+  name: string;
+  role?: string;
+  /** The developer or brand the quote comes from. */
+  company: string;
+  /** Filename under public/testimonials/. */
+  logo: string;
+};
 
-export const testimonials: Testimonial[] = [
+export const TESTIMONIALS: Testimonial[] = [
   {
-    id: '1',
-    name: 'Rajesh Malhotra',
-    designation: 'Managing Director',
-    company: 'Azure Developers',
     quote:
-      'NS Ventures didn\'t just shoot our project — they understood our buyer persona and crafted a film that spoke directly to them. Our pre-launch inquiries tripled within the first week of release.',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80',
+      "We sincerely thank you for your dedication to our project over the last 2 years. From monthly shoot planning to post-production — everything was handled professionally and delivered on time. Hats off to Prateek and the NS Ventures team.",
+    name: "Rahul Ramesh",
+    company: "Mapletree",
+    logo: "mappletree.png",
   },
   {
-    id: '2',
-    name: 'Priya Sharma',
-    designation: 'Head of Marketing',
-    company: 'Meridian Realty Group',
     quote:
-      'The attention to detail is extraordinary. Every frame feels intentional. They elevated our brand perception from "another developer" to a premium lifestyle choice.',
-    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80',
+      "Congratulations and thank you for delivering 25,000 short videos for the OYO app. The team across India was amazing, and the editors played a critical role. We sincerely thank everyone at NS Ventures and Prateek.",
+    name: "Ramit",
+    company: "OYO",
+    logo: "oyo.png",
+    role: "Content Head",
   },
   {
-    id: '3',
-    name: 'Arjun Kapoor',
-    designation: 'CEO',
-    company: 'Horizon Properties',
     quote:
-      'Working with NS Ventures felt like collaborating with a film studio, not a vendor. The launch campaign they delivered became the benchmark for our entire portfolio.',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+      "Prateek leads content creation for all M3M and Smart World projects across North India. His dedication and the team's performance are nothing short of outstanding. Thank you Team NS Ventures for making every campaign shine.",
+    name: "Jyotsna Chauhan",
+    company: "M3M",
+    logo: "m3m.png",
+    role: "Marketing",
   },
   {
-    id: '4',
-    name: 'Meera Iyer',
-    designation: 'Creative Director',
-    company: 'Obsidian Infrastructure',
     quote:
-      'Their drone work alone justified the investment. The aerial sequences gave investors a perspective on our master plan that no brochure could achieve.',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80',
+      "NS Ventures has been a content partner across all Experion projects pan-India. Their professionalism, discipline, and delivery speed has always stood out. It's been a very good and productive relationship.",
+    name: "Chitresh Baheti",
+    company: "Experion",
+    logo: "experion.png",
+    role: "Strategy & Growth",
   },
-]
+  {
+    quote:
+      "We've been working with NS Ventures and Prateek for over 6 years now. The experience has been absolutely amazing. They've maintained 100% project completion and satisfaction. Thank you, Prateek, and Team NS Ventures.",
+    name: "Soumik Chakraborty",
+    company: "L&T Realty",
+    logo: "lt-realty.png",
+    role: "Head",
+  },
+  {
+    quote:
+      "NS Ventures has worked with us for over six years, consistently delivering impressive content for our landmark projects. Their creativity, quality, and timely execution are always appreciated. Thank you, Team NS Ventures.",
+    name: "Naved",
+    company: "Merlin Group",
+    logo: "merlin.png",
+    role: "Marketing Head",
+  },
+  {
+    quote:
+      "5 years of dedication on all our shoots across India. Thank you for the fastest execution and backup planning for the Maharashtra Tourism Series by NDTV.",
+    name: "Amul Jain",
+    company: "NDTV",
+    logo: "ndtv.png",
+    role: "Chief Operations",
+  },
+  {
+    quote:
+      "Outstanding work on the TDI Group locality and sales content. Team NS Ventures — you guys make it look easy. Thank you, Prateek, for the great execution.",
+    name: "Nishkarsh Chauhan",
+    company: "Anarock",
+    logo: "anarock.png",
+    role: "Marketing Head",
+  },
+  {
+    quote:
+      "Big thank you to Prateek and Team NS Ventures. Your support and consistent delivery across all our projects in India has made a real impact. Keep up the amazing work.",
+    name: "Prithwish Kotian",
+    company: "Prestige Group",
+    logo: "prestige.png",
+    role: "Corporate Communications",
+  },
+  {
+    quote:
+      "Great execution of our project video for Central Park. Thank you NS Ventures — it's always a pleasure working with your team.",
+    name: "Aman Khatri",
+    company: "Central Park",
+    logo: "central-park.png",
+    role: "Marketing Head",
+  },
+  {
+    quote:
+      "Excellent sales and locality videos delivered by NS Ventures. Your effort and quality truly stand out. Kudos to the entire team!",
+    name: "Kaustubh",
+    company: "House of Hiranandani",
+    logo: "house-of-hiranandani.png",
+    role: "Marketing",
+  },
+  {
+    quote:
+      "Thank you for your efforts and perfection, Team NS Ventures — project launch content for Atmosphere.",
+    name: "Tapasya",
+    company: "Puravankara",
+    logo: "puravankara.png",
+    role: "Marketing Head",
+  },
+  {
+    quote:
+      "We from Team Speed Infra thank Prateek and Team NS Ventures for their patience, dedication, and working with us on multiple projects across Hyderabad.",
+    name: "Ravikiran & Shalini",
+    company: "Speed Infra",
+    logo: "speed-infra.png",
+    role: "Marketing",
+  },
+  {
+    quote:
+      "Thank you for your fastest turnaround for our launch projects and perfect output as required in each content delivery.",
+    name: "Reshma",
+    company: "Meenakshi Group",
+    logo: "meenakshi.png",
+    role: "Marketing",
+  },
+];
