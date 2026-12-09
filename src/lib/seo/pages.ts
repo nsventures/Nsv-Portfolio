@@ -24,10 +24,19 @@ import { PRIVACY_POLICY_INTRO, PRIVACY_POLICY_SECTIONS } from '../../data/privac
 import { contact } from '../../data/contact'
 import { SITE, SITE_SERVICES, SITE_URL, absoluteUrl } from '../../data/site'
 import type { PortfolioMediaType } from '../../types/portfolio'
+import type { BlogData } from '../../types/blog'
 import { INDIAN_STATES } from '../../data/indianStates'
 import { matchState, stateSlug } from '../portfolioNav'
 
-export type SeoRouteKind = 'home' | 'media' | 'state' | 'legal' | 'not-found'
+export type SeoRouteKind =
+  | 'home'
+  | 'media'
+  | 'state'
+  | 'legal'
+  | 'blog-index'
+  | 'blog-topic'
+  | 'blog-post'
+  | 'not-found'
 
 export interface SeoRoute {
   /** Site-root path, no trailing slash except for '/'. */
@@ -49,6 +58,8 @@ export interface StateFacts {
 }
 
 export interface SeoContext {
+  /** Blog content, loaded once per build. Absent means no blog in this deploy. */
+  blog?: BlogData
   /** `video`/`virtual-tour` → state name → facts. Absent values degrade gracefully. */
   stateFacts?: Partial<Record<PortfolioMediaType, Record<string, StateFacts>>>
   /** Total published items per media type, for the hub descriptions. */
@@ -79,6 +90,15 @@ export interface PageSeo {
   graph: Array<Record<string, unknown>>
   /** Extra crawlable sections for the prerendered shell. */
   shell: {
+    /**
+     * Already-sanitised HTML to drop into the shell verbatim — a blog post's
+     * body. Without this a crawler that runs no JavaScript gets the headline
+     * and nothing underneath it, which is the whole thing this prerender
+     * exists to avoid.
+     */
+    html?: string
+    /** Heading above `items`. */
+    itemsHeading?: string
     /** Links the shell should expose so a non-JS crawler can walk the site. */
     links: Array<{ label: string; href: string }>
     /** Named items on this page, if any. */
@@ -216,8 +236,8 @@ export function renderableRoutes(): SeoRoute[] {
 
 /* ---------------------------------------------------------------- entities */
 
-const ORG_ID = `${SITE_URL}/#organization`
-const WEBSITE_ID = `${SITE_URL}/#website`
+export const ORG_ID = `${SITE_URL}/#organization`
+export const WEBSITE_ID = `${SITE_URL}/#website`
 
 function postalAddress(office: (typeof OFFICES)[number]) {
   return {
@@ -238,7 +258,7 @@ function postalAddress(office: (typeof OFFICES)[number]) {
  * one — it must reuse this exact `@id` rather than mint its own, or search
  * engines see two companies.
  */
-function organization(): Record<string, unknown> {
+export function organization(): Record<string, unknown> {
   return {
     '@type': 'Organization',
     '@id': ORG_ID,
@@ -320,7 +340,7 @@ function organization(): Record<string, unknown> {
   }
 }
 
-function website(): Record<string, unknown> {
+export function website(): Record<string, unknown> {
   return {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
@@ -344,7 +364,7 @@ function faqPage(url: string): Record<string, unknown> {
   }
 }
 
-function breadcrumbList(url: string, crumbs: Array<{ name: string; item: string }>) {
+export function breadcrumbList(url: string, crumbs: Array<{ name: string; item: string }>) {
   return {
     '@type': 'BreadcrumbList',
     '@id': `${url}#breadcrumb`,
@@ -365,7 +385,7 @@ function englishList(values: string[]): string {
 }
 
 /** Trims to a whole word at or under `max` so a description never ends mid-word. */
-function clamp(text: string, max = 158): string {
+export function clamp(text: string, max = 158): string {
   if (text.length <= max) return text
   const cut = text.slice(0, max - 1)
   const lastSpace = cut.lastIndexOf(' ')

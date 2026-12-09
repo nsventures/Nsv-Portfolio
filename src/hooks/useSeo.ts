@@ -3,13 +3,9 @@ import { useLocation } from 'react-router-dom'
 
 import { SITE, absoluteUrl } from '../data/site'
 import { MEDIA_PARAM, STATE_PARAM, readPortfolioFiltersFromSearch } from '../lib/portfolioNav'
-import {
-  buildPageSeo,
-  routeFromPathname,
-  routePath,
-  type PageSeo,
-  type SeoContext,
-} from '../lib/seo/pages'
+import { isBlogPath } from '../lib/blog/paths'
+import { routePath, type PageSeo, type SeoContext } from '../lib/seo/pages'
+import { buildSeo, resolveRoute } from '../lib/seo/router'
 
 /**
  * Keeps the document head correct as the visitor moves between campaign views.
@@ -49,11 +45,13 @@ export function seoForLocation(pathname: string, search: string): PageSeo {
 
   if (isQueryForm) {
     const filters = readPortfolioFiltersFromSearch(search, '')
-    const page = buildPageSeo(routeFromPathname(routePath(filters.media, filters.state)), seoContext())
+    const context = seoContext()
+    const page = buildSeo(resolveRoute(routePath(filters.media, filters.state), context), context)
     return { ...page, robots: 'noindex, follow' }
   }
 
-  return buildPageSeo(routeFromPathname(pathname), seoContext())
+  const context = seoContext()
+  return buildSeo(resolveRoute(pathname, context), context)
 }
 
 type MetaSpec = { name?: string; property?: string; content: string }
@@ -131,6 +129,13 @@ export function useSeo(): PageSeo {
   const page = seoForLocation(pathname, search)
 
   useEffect(() => {
+    // The blog sets its own head, from its own data (components/sections/
+    // BlogApp). The context injected here deliberately carries no posts —
+    // shipping the whole blog to all 68 portfolio pages to satisfy a route
+    // lookup would be absurd — so resolveRoute cannot tell a real article
+    // from a typo and would rewrite a perfectly good page to `noindex`.
+    if (isBlogPath(pathname)) return
+
     applyPageSeo(page)
     // `page` is derived from the two values below; depending on the object
     // itself would re-run on every render, since it is rebuilt each time.

@@ -944,3 +944,81 @@ body.site-protection-enabled [contenteditable='true'] {
   -webkit-user-select: text;
   user-select: text;
 }
+
+/* ---------------------------------------------------------------------------
+   Blog article body
+   Rendered from Markdown, so the elements cannot carry classes — they are
+   styled by tag here instead. Measure is held by the article container.
+   --------------------------------------------------------------------------- */
+.blog-body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-slate);
+}
+.blog-body > *:first-child { margin-top: 0; }
+.blog-body h2 {
+  margin: 2.75rem 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-navy);
+  scroll-margin-top: 6rem;
+}
+.blog-body h3 {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.175rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  scroll-margin-top: 6rem;
+}
+.blog-body p { margin: 1.25rem 0; }
+.blog-body a {
+  color: var(--color-cyan);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.blog-body a:hover { color: var(--color-navy); }
+.blog-body ul,
+.blog-body ol { margin: 1.25rem 0; padding-left: 1.4rem; }
+.blog-body ul { list-style: disc; }
+.blog-body ol { list-style: decimal; }
+.blog-body li { margin: 0.4rem 0; }
+.blog-body li::marker { color: var(--color-cyan); }
+.blog-body strong { color: var(--color-navy); font-weight: 600; }
+.blog-body blockquote {
+  margin: 1.75rem 0;
+  border-left: 2px solid var(--color-cyan);
+  padding-left: 1.25rem;
+  font-style: italic;
+  color: var(--color-navy);
+}
+.blog-body img { margin: 2rem 0; width: 100%; border-radius: 0.75rem; }
+.blog-body figure { margin: 2rem 0; }
+.blog-body figcaption {
+  margin-top: 0.625rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--color-slate-light);
+}
+.blog-body hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--color-border); }
+.blog-body code {
+  border-radius: 0.25rem;
+  background: rgba(0, 45, 84, 0.06);
+  padding: 0.125rem 0.3rem;
+  font-size: 0.875em;
+}
+.blog-body pre {
+  margin: 1.75rem 0;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: var(--color-navy-deep);
+  padding: 1.15rem;
+  color: #fff;
+}
+.blog-body pre code { background: none; padding: 0; }
+.blog-body table { margin: 1.75rem 0; width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.blog-body th,
+.blog-body td { border: 1px solid var(--color-border); padding: 0.6rem 0.8rem; text-align: left; }
+.blog-body th { background: var(--color-off-white); color: var(--color-navy); font-weight: 600; }

@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
 import { PortfolioAccessProvider } from './context/PortfolioAccessContext'
+import { isBlogPath } from './lib/blog/paths'
 import { routeFromPathname } from './lib/seo/pages'
 import { useSeo } from './hooks/useSeo'
 import { useSiteProtection } from './hooks/useSiteProtection'
@@ -36,6 +37,10 @@ const NotFound = lazy(() =>
 
 const PrivacyPolicy = lazy(() =>
   import('./components/sections/PrivacyPolicy').then((m) => ({ default: m.PrivacyPolicy })),
+)
+
+const BlogApp = lazy(() =>
+  import('./components/sections/BlogApp').then((m) => ({ default: m.BlogApp })),
 )
 
 const FloatingActions = lazy(() =>
@@ -95,6 +100,16 @@ export default function PublicApp() {
   const { pathname } = useLocation()
   const [inquiryOpen, setInquiryOpen] = useState(false)
   const [callbackOpen, setCallbackOpen] = useState(false)
+
+  // The blog owns everything under /blogs and decides for itself whether a
+  // slug exists — the route table here has no way to know.
+  if (isBlogPath(pathname)) {
+    return (
+      <Suspense fallback={<div className="min-h-svh bg-navy-deep" aria-hidden />}>
+        <BlogApp />
+      </Suspense>
+    )
+  }
 
   const routeKind = routeFromPathname(pathname).kind
 

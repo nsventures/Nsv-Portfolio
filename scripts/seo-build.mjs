@@ -272,8 +272,12 @@ function shellFor(page, seo) {
     )
   }
 
+  // Sanitised upstream by renderMarkdown — never pass unsanitised HTML here.
+  if (page.shell.html) parts.push(page.shell.html)
+
   if (page.shell.items.length) {
-    const heading = page.kind === 'state' ? 'Work in this state' : 'What we produce'
+    const heading =
+      page.shell.itemsHeading ?? (page.kind === 'state' ? 'Work in this state' : 'What we produce')
     parts.push(`<h2>${escapeHtml(heading)}</h2><ul>${page.shell.items
       .map((item) =>
         item.detail
@@ -336,10 +340,12 @@ function normalizeTemplate(html) {
     .replace(/<!--seo-shell-->[\s\S]*?<!--\/seo-shell-->/gi, '')
     .replace(/\n?\s*<script\s+id="nsv-seo-context"[\s\S]*?<\/script>/gi, '')
     .replace(/\n?\s*<script>window\.__NSV_SEO__[\s\S]*?<\/script>/gi, '')
+    .replace(/\n?\s*<script\s+id="nsv-blog-data"[\s\S]*?<\/script>/gi, '')
+    .replace(/\n?\s*<script>window\.__NSV_BLOG__[\s\S]*?<\/script>/gi, '')
 }
 
 /** Rewrites the template's head for one route and writes its HTML file. */
-function renderHtml(template, page, seo, context, fontPreload) {
+function renderHtml(template, page, seo, context, fontPreload, bootstrap = null) {
   let html = template
 
   // Strip the template's own generic head tags so nothing is declared twice.
@@ -352,10 +358,21 @@ function renderHtml(template, page, seo, context, fontPreload) {
     .replace(/\n?\s*<link\s+rel="canonical"[^>]*>/gi, '')
     .replace(/\n?\s*<script\s+type="application\/ld\+json"[\s\S]*?<\/script>/gi, '')
 
+  // The SEO context carries the blog only as route data; the posts
+  // themselves are injected separately and only on blog pages, so the
+  // portfolio's 67 pages do not each ship the whole blog.
+  const { blog: _blog, ...seoContext } = context
+
   const injected = [
     headFor(page, seo, fontPreload),
-    `<script id="nsv-seo-context" type="application/json">${escapeJsonForScript(context)}</script>`,
+    `<script id="nsv-seo-context" type="application/json">${escapeJsonForScript(seoContext)}</script>`,
     `<script>window.__NSV_SEO__=JSON.parse(document.getElementById('nsv-seo-context').textContent)</script>`,
+    ...(bootstrap
+      ? [
+          `<script id="nsv-blog-data" type="application/json">${escapeJsonForScript(bootstrap)}</script>`,
+          `<script>window.__NSV_BLOG__=JSON.parse(document.getElementById('nsv-blog-data').textContent)</script>`,
+        ]
+      : []),
   ].join('\n    ')
 
   html = html.replace(/<\/head>/i, `  ${injected}\n  </head>`)
@@ -528,6 +545,50 @@ ${SEO_FAQS.map((faq) => `### ${faq.q}\n\n${faq.a}`).join('\n\n')}
 `
 }
 
+/**
+ * Merges the blog's redirects into vercel.json, in place.
+ *
+ * Two safeguards, because this edits a file that controls production routing:
+ * a redirect whose source is a path this build actually renders is dropped
+ * (it would shadow a real page), and so is any self-redirect. Both are
+ * possible if a slug is renamed and then renamed back.
+ */
+async function syncBlogRedirects(redirects, renderedPages) {
+  const vercelPath = join(ROOT, 'vercel.json')
+  const config = JSON.parse(await readFile(vercelPath, 'utf8'))
+  const renderedPaths = new Set(renderedPages.map((page) => page.path))
+
+  const blogRules = []
+  for (const row of redirects) {
+    const source = row.from_path.replace(/\/+$/, '')
+    const destination = row.to_path.replace(/\/+$/, '')
+    if (!source.startsWith('/blogs/')) continue
+    if (source === destination) continue
+    if (renderedPaths.has(source)) {
+      console.warn(`[seo] skipping redirect ${source} — a live page sits there`)
+      continue
+    }
+    blogRules.push({ source, destination, permanent: row.permanent !== false })
+  }
+
+  // Replace only the blog rules; the hand-written and legacy-WordPress ones
+  // are matched by source and left alone.
+  const blogSources = new Set(blogRules.map((rule) => rule.source))
+  const kept = (config.redirects ?? []).filter(
+    (rule) => !rule.source.startsWith('/blogs/') || !blogSources.has(rule.source),
+  )
+  const withoutStaleBlog = kept.filter((rule) => !rule.source.startsWith('/blogs/'))
+
+  const next = [...withoutStaleBlog, ...blogRules]
+  const changed = JSON.stringify(next) !== JSON.stringify(config.redirects ?? [])
+
+  if (changed) {
+    config.redirects = next
+    await writeFile(vercelPath, `${JSON.stringify(config, null, 2)}\n`, 'utf8')
+    console.log(`[seo] vercel.json: ${blogRules.length} blog redirect(s) synced`)
+  }
+}
+
 /* --------------------------------------------------------------------- main */
 
 async function main() {
@@ -544,18 +605,47 @@ async function main() {
   const fontPreload = fontFile ? `/assets/${fontFile}` : null
   if (!fontPreload) console.warn('[seo] latin webfont not found in dist/assets — no preload emitted')
   const context = await fetchSeoContext()
+
+  // Blog content, read once. fetchBlogData never throws — an unreachable blog
+  // leaves the section out of this deploy rather than failing the whole build.
+  //
+  // SEO_BLOG_FIXTURE points at a JSON file with the same shape, so the blog
+  // rendering can be exercised end to end without writing posts into the live
+  // database. Never set in a real build.
+  const blog = env.SEO_BLOG_FIXTURE
+    ? JSON.parse(await readFile(resolve(ROOT, env.SEO_BLOG_FIXTURE), 'utf8'))
+    : await seo.fetchBlogData()
+  if (env.SEO_BLOG_FIXTURE) console.log(`[seo] blog fixture: ${env.SEO_BLOG_FIXTURE}`)
+  context.blog = blog
+  console.log(
+    `[seo] blog: ${blog.posts.length} posts, ${blog.topics.length} topics, ${blog.redirects.length} redirects`,
+  )
+
   const lastmod = new Date().toISOString().slice(0, 10)
 
   // Every route gets a file, including states with nothing published yet, so
   // no campaign link can 404 (see renderableRoutes). Only the ones with
   // content go into the sitemap.
-  const rendered = seo.renderableRoutes().map((route) => ({
-    ...seo.buildPageSeo(route, context),
+  const rendered = seo.allRenderableRoutes(context).map((route) => ({
+    ...seo.buildSeo(route, context),
     kind: route.kind,
   }))
 
+  // The light index every blog page carries, plus that page's own post in
+  // full — see lib/blog/runtime for why bodies are stripped from the index.
+  const blogIndex = seo.stripBodies(blog)
+  const postByPath = new Map(
+    blog.posts.map((post) => [seo.blogPostPath(post.locale, post.slug), post]),
+  )
+
   for (const page of rendered) {
-    await writeRoute(outPathFor(page.path), renderHtml(template, page, seo, context, fontPreload))
+    const bootstrap = page.kind.startsWith('blog')
+      ? { index: blogIndex, ...(postByPath.has(page.path) ? { post: postByPath.get(page.path) } : {}) }
+      : null
+    await writeRoute(
+      outPathFor(page.path),
+      renderHtml(template, page, seo, context, fontPreload, bootstrap),
+    )
   }
 
   // Vercel serves this with a real 404 status for any path that is not one of
@@ -566,16 +656,23 @@ async function main() {
   }
   await writeRoute(join(DIST, '404.html'), renderHtml(template, notFoundPage, seo, context, fontPreload))
 
-  const pages = seo.indexableRoutes(context).map((route) => ({
-    ...seo.buildPageSeo(route, context),
+  const pages = seo.allIndexableRoutes(context).map((route) => ({
+    ...seo.buildSeo(route, context),
     kind: route.kind,
   }))
 
   const sitemapEntries = pages.map((page) => ({
     loc: page.canonical,
     lastmod,
-    changefreq: page.kind === 'state' ? 'weekly' : 'daily',
-    priority: page.kind === 'home' ? '1.0' : page.kind === 'media' ? '0.9' : '0.7',
+    changefreq: page.kind === 'state' || page.kind === 'blog-post' ? 'weekly' : 'daily',
+    priority:
+      page.kind === 'home'
+        ? '1.0'
+        : page.kind === 'media' || page.kind === 'blog-index'
+          ? '0.9'
+          : page.kind === 'blog-post'
+            ? '0.8'
+            : '0.7',
   }))
 
   await writeFile(join(DIST, 'sitemap-pages.xml'), pageSitemap(sitemapEntries), 'utf8')
@@ -588,6 +685,11 @@ async function main() {
     'utf8',
   )
   await writeFile(join(DIST, 'robots.txt'), robotsTxt(SITE_URL), 'utf8')
+
+  // Blog redirects are written by the database when a published post is
+  // renamed. Without this step that trigger does nothing: the row exists and
+  // the old URL still 404s.
+  await syncBlogRedirects(blog.redirects, rendered)
   await writeFile(join(DIST, 'llms.txt'), llmsTxt(seo, pages), 'utf8')
 
   void absoluteUrl
