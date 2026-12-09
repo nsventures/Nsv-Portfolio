@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 import {
   FOOTER_ABOUT_LINKS,
@@ -9,7 +9,6 @@ import {
 import { contact } from '../../data/contact'
 import { Logo } from '../ui/Logo'
 import { FooterReveal } from '../ui/FooterReveal'
-import { RegionsPanel } from '../ui/RegionsPanel'
 
 /**
  * Ported from the NS Ventures International site, restyled onto this site's
@@ -63,8 +62,6 @@ function FooterLink({
 }
 
 export function Footer({ onContactClick }: { onContactClick?: () => void }) {
-  const [regionsOpen, setRegionsOpen] = useState(false)
-
   const renderLink = ({ label, href, external }: FooterLinkData, size?: 'sm' | 'md') => (
     <li key={`${label}-${href}`}>
       <FooterLink href={href} external={external} size={size}>
@@ -166,37 +163,13 @@ export function Footer({ onContactClick }: { onContactClick?: () => void }) {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                  {FOOTER_LEGAL_LINKS.map((link) => renderLink(link))}
-                </ul>
-                <button
-                  type="button"
-                  onClick={() => setRegionsOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-[12.5px] font-medium text-white/65 transition-colors duration-300 ease-out hover:border-cyan hover:text-white"
-                  data-cursor="pointer"
-                >
-                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" aria-hidden>
-                    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />
-                    <path
-                      d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                    />
-                  </svg>
-                  Other Regions
-                </button>
-              </div>
+              <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                {FOOTER_LEGAL_LINKS.map((link) => renderLink(link))}
+              </ul>
             </div>
           </div>
         </div>
       </FooterReveal>
-
-      <RegionsPanel
-        open={regionsOpen}
-        onClose={() => setRegionsOpen(false)}
-        onPickMarket={() => onContactClick?.()}
-      />
     </footer>
   )
 }
