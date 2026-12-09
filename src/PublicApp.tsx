@@ -34,6 +34,10 @@ const NotFound = lazy(() =>
   import('./components/sections/NotFound').then((m) => ({ default: m.NotFound })),
 )
 
+const PrivacyPolicy = lazy(() =>
+  import('./components/sections/PrivacyPolicy').then((m) => ({ default: m.PrivacyPolicy })),
+)
+
 const FloatingActions = lazy(() =>
   import('./components/layout/FloatingActions').then((m) => ({ default: m.FloatingActions })),
 )
@@ -92,9 +96,21 @@ export default function PublicApp() {
   const [inquiryOpen, setInquiryOpen] = useState(false)
   const [callbackOpen, setCallbackOpen] = useState(false)
 
+  const routeKind = routeFromPathname(pathname).kind
+
+  // Its own document at its own URL, not a section of the one-pager — ad
+  // platforms check for a policy at a real address.
+  if (routeKind === 'legal') {
+    return (
+      <Suspense fallback={<div className="min-h-svh bg-white" aria-hidden />}>
+        <PrivacyPolicy />
+      </Suspense>
+    )
+  }
+
   // Anything that is not a portfolio route. The prerendered 404.html answers
   // with a real 404 status; this is the in-app equivalent.
-  if (routeFromPathname(pathname).kind === 'not-found') {
+  if (routeKind === 'not-found') {
     return (
       <Suspense fallback={<div className="min-h-svh bg-navy-deep" aria-hidden />}>
         <NotFound />

@@ -1,7 +1,10 @@
 # Technical SEO & AEO
 
 How search and answer engines see this site, what guarantees that, and what to
-do when the blog lands.
+do at the WordPress cutover and when the blog lands.
+
+This app is `www.nsventures.in` — it replaces the WordPress site that served
+the domain, not a portfolio subdomain alongside it. See §6.
 
 Everything here is generated, not hand-maintained. There is no file of titles to
 keep in sync and no sitemap to remember to update — add a state's first project
@@ -65,12 +68,14 @@ shell.
 | URL | Status | Canonical |
 |---|---|---|
 | `/` | indexed | self |
+| `/privacy-policy` | indexed | self |
 | `/videos` | indexed | `/` — it renders what `/` renders; one of them had to yield |
 | `/vr` | indexed | self |
 | `/videos/<state>`, `/vr/<state>` | indexed **when the state has content** | self |
 | same, state empty | `noindex, follow`, not in the sitemap | self |
 | `/?state=…&media=…` | `noindex, follow` | the matching clean path |
 | `/virtual-tours`, `/virtual-tour`, `/video` | 301 | `/vr`, `/vr`, `/videos` |
+| 71 legacy WordPress paths | 301 | the equivalent view (see §6) |
 | anything else | **real 404** via `dist/404.html` | — |
 
 Three deliberate choices here:
@@ -123,54 +128,89 @@ H1, the same questions and answers, the same offices, the same project names.
 It is not a keyword block, and must not become one — that is cloaking, and it
 is read as such.
 
-## 6. When the blog ships
+## 6. This app replaces the WordPress site
 
-This is already wired. Read `src/data/blog.ts` first; the short version:
+`nsventures.in` ran on WordPress with **1,312 indexed URLs** — 862 blog posts
+under `/blogs/` and 450 pages. This app replaces it. The full inventory was
+captured before cutover and is committed at `data/legacy-urls.json`
+(`npm run seo:harvest` to refresh while the old site is still up).
 
-**Put it at `nsventures.in/blog/...`.** A sub-directory on the main domain
-inherits its authority. `blog.nsventures.in` starts from zero and splits it.
-Separate repo and same domain are not in conflict — deploy the blog as its own
-Vercel project and mount it with a rewrite from the main site:
+**Canonical host is `www.nsventures.in`.** Note that WordPress was canonical on
+the apex, with www 301-ing to it, so this flips which host is the real one.
+It is one constant — `SITE_URL` in `src/data/site.ts` — plus the matching
+Vercel domain setting. Apex must 301 to www after cutover, and the old www→apex
+redirect has to come off first or they will loop.
+
+### What redirects, and what doesn't
+
+`npm run seo:redirects -- --write` regenerates the legacy 301s in
+`vercel.json` from the captured inventory. It maps **71 URLs** — the per-city
+landing pages (`/real-estate-virtual-tour-chennai/` → `/vr/tamil-nadu`) and the
+topic hubs, which are the same intent at a new address.
+
+The other **378 pages deliberately 404**. Bulk-redirecting pages with no
+successor to the homepage is read as a soft 404: it buys nothing and muddies
+the index. A 404 is the honest answer.
+
+### The blog keeps `/blogs/`
+
+The new blog is a separate repository that takes over from the WordPress blog.
+It keeps the **`/blogs/` path and should reuse the existing slugs**: every post
+that does needs *no redirect at all*, which is the cheapest possible migration
+of the one part of the old site with real depth. Posts not carried over should
+301 to the closest new article, or to `/blogs/`.
+
+Deploy it as its own Vercel project and mount it here:
 
 ```jsonc
-// vercel.json of the nsventures.in project
+// vercel.json of THIS project
 { "rewrites": [
-    { "source": "/blog",        "destination": "https://<blog-project>.vercel.app/blog" },
-    { "source": "/blog/:path*", "destination": "https://<blog-project>.vercel.app/blog/:path*" }
+    { "source": "/blogs",        "destination": "https://<blog-project>.vercel.app/blogs" },
+    { "source": "/blogs/:path*", "destination": "https://<blog-project>.vercel.app/blogs/:path*" }
 ]}
 ```
 
-Every footer service link already carries the slug its article will live at —
-`real-estate-locality-films`, `3d-virtual-tour-real-estate`, and so on, in
-`src/data/footerLinks.ts`. Until the blog is live each falls back to the
-portfolio view it points at today, so no link is a dead end and **no slug has
-to be renamed after it has been indexed**.
+Two things for whoever builds it:
 
-To switch over: set `VITE_BLOG_ENABLED=true` on Vercel. That is the whole
-change. Every footer service link moves to its article, and `sitemap.xml`
-starts referencing `nsventures.in/blog/sitemap.xml` alongside this site's own —
-one Search Console submission covers both.
+- **Reuse the organization `@id`**, `https://www.nsventures.in/#organization`.
+  Minting a new one makes search engines see two companies.
+- **Trailing slashes.** The old posts are `/blogs/<slug>/`; this project sets
+  `trailingSlash: false`, so those take one 301 hop. Acceptable, but if the
+  blog build can serve the slashed form natively it is one fewer hop on 862
+  URLs.
 
-The blog repo is responsible for its own `sitemap.xml`, `Article`/`BlogPosting`
-schema, author entities and canonicals. It should reference the same
-organization `@id` (`https://nsventures.in/#organization`) so the three
-properties stay one entity.
+Every footer service link already carries the slug its article will live at
+(`src/data/footerLinks.ts`). Until the blog is live they fall back to something
+this site can serve, so nothing is a dead end and **no slug has to be renamed
+after it has been indexed**. Set `VITE_BLOG_ENABLED=true` to switch them over —
+that is the whole change.
+
+**Before writing those articles, check `data/legacy-urls.json` for an existing
+post on the same topic.** Reusing its slug inherits whatever it had rather than
+competing with it.
 
 ## 7. After deploying
 
-1. **Search Console** — add `projects.nsventures.in` as a domain property,
-   submit `https://projects.nsventures.in/sitemap.xml`.
+1. **Search Console** — this is a site move, so do it properly: keep the old
+   property, add `www.nsventures.in`, and submit
+   `https://www.nsventures.in/sitemap.xml`. There is no "Change of Address"
+   tool for a same-domain host change, so the apex→www 301 is what carries it.
 2. **Bing Webmaster Tools** — same sitemap. This is also what feeds ChatGPT
    search; it is not optional for AEO.
 3. **Rich Results Test** — run `/`, `/vr` and one state page.
 4. Check **Coverage → Excluded** after a fortnight. Empty-state pages showing
-   as "Excluded by noindex tag" is correct and expected.
+   as "Excluded by noindex tag" is correct and expected. A spike in 404s is
+   also expected — those are the 378 WordPress pages with no successor.
+5. Spot-check a few legacy redirects actually fire, e.g.
+   `curl -I https://www.nsventures.in/real-estate-virtual-tour-chennai`.
 
 ## 8. Known gaps, not fixed here
 
-- **No privacy policy on this domain.** `/privacy-policy` lives on
-  `nsventures.in`. Google Ads and Meta both want one on the domain running the
-  ads; worth hosting a copy here.
+- **The privacy policy's contact email.** `/privacy-policy` was carried over
+  from WordPress verbatim, but the original obfuscated its email address
+  against scrapers so it could not be read. The page uses `contact.email`
+  (`nsv@nsventures.in`) instead; the obfuscated original looked like
+  `info@nsventures.in`. Worth confirming which belongs in a legal document.
 - **`src/lib/siteProtection.ts` runs a `debugger` statement and `console.clear()`
   on a 600 ms interval** when `VITE_IS_PRODUCTION` is set. That is continuous
   main-thread work on every page, and it will show up in INP and in field Core

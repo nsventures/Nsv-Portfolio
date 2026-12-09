@@ -13,23 +13,30 @@ import { contact } from './contact'
 /**
  * Where this site is actually served, with no trailing slash.
  *
+ * This app *is* nsventures.in — it replaces the WordPress site that used to
+ * serve this domain. There is no separate "main site" any more: every link
+ * that used to point at one is now an internal link.
+ *
+ * www is the canonical host because that is what was asked for. Note that the
+ * WordPress site was canonical on the apex (`nsventures.in`, with www 301-ing
+ * to it), so this flips which host search engines treat as the real one and
+ * puts a redirect hop in front of every currently-indexed URL. Switching back
+ * is this one constant plus the matching domain setting in Vercel.
+ *
  * `VITE_SITE_URL` is inlined by Vite in both builds that read this module —
  * the client bundle and the SSR bundle `scripts/seo-build.mjs` compiles — so
  * the prerendered canonical and the runtime canonical can never disagree.
  */
 export const SITE_URL = (
-  (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://projects.nsventures.in'
+  (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://www.nsventures.in'
 ).replace(/\/+$/, '')
-
-/** The company's primary site. The portfolio is a satellite of it. */
-export const MAIN_SITE_URL = 'https://nsventures.in'
 
 export const SITE = {
   /** Short name, used in title suffixes. */
   name: 'NS Ventures',
   legalName: 'NS Ventures',
   /** What this particular property is. */
-  shortTitle: 'NS Ventures Portfolio',
+  shortTitle: 'NS Ventures',
   tagline: "India's Largest Real Estate Content Portfolio",
   locale: 'en_IN',
   lang: 'en-IN',
@@ -47,7 +54,6 @@ export const SITE = {
   phone: contact.phone,
   /** Profiles that confirm this is the same entity — feeds schema `sameAs`. */
   sameAs: [
-    MAIN_SITE_URL,
     contact.social.instagram,
     contact.social.youtube,
     contact.social.linkedin,

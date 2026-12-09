@@ -23,7 +23,9 @@
     "dev:all": "concurrently -k -n vite,import -c cyan,magenta npm:dev npm:dev:import",
     "dev-all": "npm run dev:all",
     "seo:build": "node scripts/seo-build.mjs",
-    "seo:og": "node scripts/make-og-image.mjs"
+    "seo:og": "node scripts/make-og-image.mjs",
+    "seo:harvest": "node scripts/harvest-legacy-urls.mjs",
+    "seo:redirects": "node scripts/build-legacy-redirects.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.2.8",

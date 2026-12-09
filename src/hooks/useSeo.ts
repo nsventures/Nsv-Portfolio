@@ -112,7 +112,7 @@ export function applyPageSeo(page: PageSeo) {
   setMeta({ property: 'og:description', content: page.description })
   setMeta({ property: 'og:url', content: page.canonical })
   setMeta({ property: 'og:type', content: 'website' })
-  setMeta({ property: 'og:site_name', content: `${SITE.name} Portfolio` })
+  setMeta({ property: 'og:site_name', content: SITE.name })
   setMeta({ property: 'og:locale', content: SITE.locale })
   setMeta({ property: 'og:image', content: SITE.ogImage })
 

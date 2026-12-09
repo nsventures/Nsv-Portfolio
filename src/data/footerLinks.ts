@@ -7,12 +7,12 @@
  * later). `href` is where the link goes until then, so no item is ever a dead
  * end and no slug has to be renamed after it has been indexed.
  *
- * `external: true` opens in a new tab. Legal pages live on the main site;
- * only Privacy Policy is published there, so Terms is deliberately absent
- * rather than shipped as a 404.
+ * `external: true` opens in a new tab. Nothing in here is external any more:
+ * this app replaces the WordPress site that served nsventures.in, so the links
+ * that used to leave for it are now internal. Terms is deliberately absent
+ * rather than shipped as a 404 — the old site never published one.
  */
 import { blogHrefOr } from './blog'
-import { MAIN_SITE_URL } from './site'
 
 export interface FooterLink {
   label: string
@@ -71,12 +71,11 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   },
   {
     title: 'Technology Development',
-    links: TECH_TOPICS.map(([label, blogSlug]) => ({
-      label,
-      blogSlug,
-      href: MAIN_SITE_URL,
-      external: true,
-    })),
+    // No portfolio view covers these, and the WordPress pages that used to
+    // is going away with the rest of that site. Until the articles exist they
+    // lead to the contact form, which is where someone clicking "Marketing AI
+    // Workflow" wants to end up anyway.
+    links: TECH_TOPICS.map(([label, blogSlug]) => ({ label, blogSlug, href: '#contact' })),
   },
   {
     title: 'Explore',
@@ -96,12 +95,12 @@ export const FOOTER_BLOG_SLUGS: string[] = FOOTER_COLUMNS.flatMap((column) =>
 
 /** The row the international footer calls `footer-about`. */
 export const FOOTER_ABOUT_LINKS: FooterLink[] = [
-  { label: 'NS Ventures', href: MAIN_SITE_URL, external: true },
+  { label: 'NS Ventures', href: '/' },
   { label: 'Our Work', href: '#portfolio' },
   { label: 'Testimonials', href: '#testimonials' },
   { label: 'FAQ', href: '#faq' },
 ]
 
 export const FOOTER_LEGAL_LINKS: FooterLink[] = [
-  { label: 'Privacy Policy', href: `${MAIN_SITE_URL}/privacy-policy`, external: true },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
 ]

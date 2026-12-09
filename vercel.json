@@ -22,6 +22,361 @@
       "source": "/video",
       "destination": "/videos",
       "permanent": true
+    },
+    {
+      "source": "/real-estate-videos",
+      "destination": "/videos",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-ahmedabad",
+      "destination": "/videos/gujarat",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-bengaluru",
+      "destination": "/videos/karnataka",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-bhopal",
+      "destination": "/videos/madhya-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-chennai",
+      "destination": "/videos/tamil-nadu",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-coimbatore",
+      "destination": "/videos/tamil-nadu",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-dehradun",
+      "destination": "/videos/uttarakhand",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-delhi",
+      "destination": "/videos/delhi",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-ghaziabad",
+      "destination": "/videos/uttar-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-greater-noida",
+      "destination": "/videos/uttar-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-gurugram",
+      "destination": "/videos/haryana",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-hyderabad",
+      "destination": "/videos/telangana",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-jaipur",
+      "destination": "/videos/rajasthan",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-jodhpur",
+      "destination": "/videos/rajasthan",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-kolkata",
+      "destination": "/videos/west-bengal",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-lucknow",
+      "destination": "/videos/uttar-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-ludhiana",
+      "destination": "/videos/punjab",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-meerut",
+      "destination": "/videos/uttar-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-mohali",
+      "destination": "/videos/punjab",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-mumbai",
+      "destination": "/videos/maharashtra",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-nagpur",
+      "destination": "/videos/maharashtra",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-navi-mumbai",
+      "destination": "/videos/maharashtra",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-patna",
+      "destination": "/videos/bihar",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-pune",
+      "destination": "/videos/maharashtra",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-videos-sonipat",
+      "destination": "/videos/haryana",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour",
+      "destination": "/vr",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-ahmedabad",
+      "destination": "/vr/gujarat",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-bengaluru",
+      "destination": "/vr/karnataka",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-bhopal",
+      "destination": "/vr/madhya-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-bhubaneswar",
+      "destination": "/vr/odisha",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-chennai",
+      "destination": "/vr/tamil-nadu",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-coimbatore",
+      "destination": "/vr/tamil-nadu",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-cuttack",
+      "destination": "/vr/odisha",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-dehradun",
+      "destination": "/vr/uttarakhand",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-delhi",
+      "destination": "/vr/delhi",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-faridabad",
+      "destination": "/vr/haryana",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-ghaziabad",
+      "destination": "/vr/uttar-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-goa",
+      "destination": "/vr/goa",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-gurugram",
+      "destination": "/vr/haryana",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-guwahati",
+      "destination": "/vr/assam",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-hyderabad",
+      "destination": "/vr/telangana",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-indore",
+      "destination": "/vr/madhya-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-jaipur",
+      "destination": "/vr/rajasthan",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-jodhpur",
+      "destination": "/vr/rajasthan",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-kanpur",
+      "destination": "/vr/uttar-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-karnal",
+      "destination": "/vr/haryana",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-kochi",
+      "destination": "/vr/kerala",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-kolkata",
+      "destination": "/vr/west-bengal",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-lucknow",
+      "destination": "/vr/uttar-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-ludhiana",
+      "destination": "/vr/punjab",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-meerut",
+      "destination": "/vr/uttar-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-mohali",
+      "destination": "/vr/punjab",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-mumbai",
+      "destination": "/vr/maharashtra",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-nagpur",
+      "destination": "/vr/maharashtra",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-nashik",
+      "destination": "/vr/maharashtra",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-noida",
+      "destination": "/vr/uttar-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-patna",
+      "destination": "/vr/bihar",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-pune",
+      "destination": "/vr/maharashtra",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-raipur",
+      "destination": "/vr/chhattisgarh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-rajkot",
+      "destination": "/vr/gujarat",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-ranchi",
+      "destination": "/vr/jharkhand",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-sonipat",
+      "destination": "/vr/haryana",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-surat",
+      "destination": "/vr/gujarat",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-thane",
+      "destination": "/vr/maharashtra",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-udaipur",
+      "destination": "/vr/rajasthan",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-vadodara",
+      "destination": "/vr/gujarat",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-varanasi",
+      "destination": "/vr/uttar-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-vijayawada",
+      "destination": "/vr/andhra-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tour-visakhapatnam",
+      "destination": "/vr/andhra-pradesh",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-virtual-tours-in-india",
+      "destination": "/vr",
+      "permanent": true
+    },
+    {
+      "source": "/virtual-tour-hyderabad",
+      "destination": "/vr/telangana",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -38,45 +393,81 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
       ]
     },
     {
       "source": "/admin",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/admin/:path*",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/api/:path*",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/assets/:path*",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/(.*).(woff2|woff|ttf|otf)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/(.*).(png|jpg|jpeg|webp|avif|svg|ico|mp4)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
       ]
     },
     {
       "source": "/(sitemap.xml|sitemap-pages.xml|robots.txt|llms.txt)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, s-maxage=3600, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=3600, must-revalidate"
+        }
       ]
     }
   ]

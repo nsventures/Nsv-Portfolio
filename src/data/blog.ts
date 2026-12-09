@@ -1,36 +1,39 @@
 /**
  * Blog wiring, ahead of the blog itself.
  *
- * The blog is being built as a separate repository. Two things about it have
- * to be decided here and now, because they are the expensive ones to change
- * after links are indexed:
+ * The blog is a separate repository that replaces the WordPress blog this
+ * domain used to serve. Two things about it are settled here, because they are
+ * the expensive ones to change once links are indexed:
  *
- * 1. WHERE IT LIVES. `nsventures.in/blog/...` — a sub-directory of the main
- *    domain, not a sub-domain and not a path on this portfolio. A
- *    sub-directory inherits the main domain's authority; `blog.nsventures.in`
- *    would start from nothing and split it. The separate repo is deployed as
- *    its own Vercel project and mounted at `/blog` from the main site with a
- *    rewrite, so "separate repo" and "same domain" are not in conflict:
+ * 1. IT KEEPS THE `/blogs/` PATH. Not `/blog/` — the WordPress site published
+ *    862 posts under `https://nsventures.in/blogs/<slug>/`, and they are
+ *    captured in data/legacy-urls.json. Keeping the path means the new blog
+ *    can reuse the existing slugs, and every post that does so needs **no
+ *    redirect at all**. That is the cheapest possible migration of the one
+ *    part of the old site with real depth. Posts that are not carried over
+ *    should 301 to the closest new article, or to `/blogs/`.
  *
- *      // vercel.json of the nsventures.in project
+ *    Deployment: the blog repo is its own Vercel project, mounted here with a
+ *    rewrite, so "separate repo" and "same domain" are not in conflict —
+ *
+ *      // vercel.json of THIS project
  *      { "rewrites": [
- *          { "source": "/blog",      "destination": "https://<blog>.vercel.app/blog" },
- *          { "source": "/blog/:path*","destination": "https://<blog>.vercel.app/blog/:path*" }
+ *          { "source": "/blogs",       "destination": "https://<blog>.vercel.app/blogs" },
+ *          { "source": "/blogs/:path*","destination": "https://<blog>.vercel.app/blogs/:path*" }
  *      ]}
  *
- * 2. WHAT THE SLUGS ARE. Every footer service link below already carries the
- *    slug its article will live at. Until the blog ships, `BLOG.enabled` is
- *    false and each link falls back to the portfolio view it points at today,
- *    so nothing is a dead end and nothing has to be renamed later. Flip
- *    `enabled` to true (or set `VITE_BLOG_ENABLED=true`) and every one of
- *    those links moves to its article, the sitemap stops being the only place
- *    that knows about them, and no other file changes.
+ * 2. WHAT THE SLUGS ARE. Every footer service link carries the slug its
+ *    article will live at. Until the blog ships, `BLOG.enabled` is false and
+ *    each link falls back to something this site can already serve, so
+ *    nothing is a dead end and nothing has to be renamed later. Set
+ *    `VITE_BLOG_ENABLED=true` and every one of those links moves to its
+ *    article, with no other file changed.
  *
- * The blog repo keeps its own sitemap at `/blog/sitemap.xml`; this site's
+ * The blog repo keeps its own sitemap at `/blogs/sitemap.xml`; this site's
  * sitemap index references it (see scripts/seo-build.mjs) so one submission in
  * Search Console covers both.
  */
-import { MAIN_SITE_URL } from './site'
+import { SITE_URL } from './site'
 
 /** `true` once the blog is live at BLOG.base. */
 const envEnabled = (import.meta.env.VITE_BLOG_ENABLED as string | undefined)?.toLowerCase()
@@ -38,9 +41,9 @@ const envEnabled = (import.meta.env.VITE_BLOG_ENABLED as string | undefined)?.to
 export const BLOG = {
   enabled: envEnabled === 'true' || envEnabled === '1',
   /** No trailing slash. */
-  base: `${MAIN_SITE_URL}/blog`,
+  base: `${SITE_URL}/blogs`,
   /** Where the blog repo publishes its sitemap, for this site's sitemap index. */
-  sitemap: `${MAIN_SITE_URL}/blog/sitemap.xml`,
+  sitemap: `${SITE_URL}/blogs/sitemap.xml`,
 } as const
 
 /** Absolute URL of a blog article from its slug. */

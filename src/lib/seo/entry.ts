@@ -17,7 +17,7 @@ export {
   SEO_OFFICES,
 } from './pages'
 export type { PageSeo, SeoContext, SeoRoute, StateFacts } from './pages'
-export { MAIN_SITE_URL, SITE, SITE_SERVICES, SITE_URL, absoluteUrl } from '../../data/site'
+export { SITE, SITE_SERVICES, SITE_URL, absoluteUrl } from '../../data/site'
 export { BLOG } from '../../data/blog'
 export { FOOTER_BLOG_SLUGS, FOOTER_COLUMNS } from '../../data/footerLinks'
 export { INDIAN_STATES } from '../../data/indianStates'

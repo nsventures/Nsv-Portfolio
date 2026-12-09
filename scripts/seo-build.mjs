@@ -211,7 +211,7 @@ function headFor(page, seo, fontPreload) {
     `<meta name="robots" content="${escapeHtml(page.robots)}" />`,
     `<link rel="canonical" href="${escapeHtml(page.canonical)}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="${escapeHtml(`${SITE.name} Portfolio`)}" />`,
+    `<meta property="og:site_name" content="${escapeHtml(SITE.name)}" />`,
     `<meta property="og:locale" content="${SITE.locale}" />`,
     `<meta property="og:title" content="${escapeHtml(page.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(page.description)}" />`,
@@ -313,10 +313,6 @@ function shellFor(page, seo) {
         .join('')}</ul>`,
     )
   }
-
-  parts.push(
-    `<p><a href="${escapeHtml(seo.MAIN_SITE_URL)}">${escapeHtml(SITE.name)}</a></p>`,
-  )
 
   // The markers let a re-run recognise and strip its own previous output —
   // `#root` has nested divs, so nothing short of a delimiter is reliable.
@@ -493,7 +489,7 @@ Sitemap: ${siteUrl}/sitemap.xml
 
 /** A plain-text brief for answer engines. */
 function llmsTxt(seo, pages) {
-  const { SITE, SITE_SERVICES, SEO_FAQS, SEO_OFFICES, SEO_CONTACT, SITE_URL, MAIN_SITE_URL } = seo
+  const { SITE, SITE_SERVICES, SEO_FAQS, SEO_OFFICES, SEO_CONTACT, SITE_URL } = seo
 
   const statePages = pages.filter((page) => page.kind === 'state')
 
@@ -501,7 +497,7 @@ function llmsTxt(seo, pages) {
 
 > ${SITE.tagline}. NS Ventures is a real estate content development company: we produce the marketing films, drone cinematography, 360-degree virtual tours and sales technology that property developers across India use to sell projects.
 
-This site, ${SITE_URL}, is the portfolio. The company site is ${MAIN_SITE_URL}.
+This site, ${SITE_URL}, is the company's website and portfolio.
 
 ## Facts
 

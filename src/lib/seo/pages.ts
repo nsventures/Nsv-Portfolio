@@ -20,13 +20,14 @@ import { FAQS } from '../../data/faqs'
 import { OFFICES, HOME_OFFICE } from '../../data/offices'
 import { TESTIMONIALS } from '../../data/testimonials'
 import { PRESS } from '../../data/press'
+import { PRIVACY_POLICY_INTRO, PRIVACY_POLICY_SECTIONS } from '../../data/privacyPolicy'
 import { contact } from '../../data/contact'
-import { MAIN_SITE_URL, SITE, SITE_SERVICES, SITE_URL, absoluteUrl } from '../../data/site'
+import { SITE, SITE_SERVICES, SITE_URL, absoluteUrl } from '../../data/site'
 import type { PortfolioMediaType } from '../../types/portfolio'
 import { INDIAN_STATES } from '../../data/indianStates'
 import { matchState, stateSlug } from '../portfolioNav'
 
-export type SeoRouteKind = 'home' | 'media' | 'state' | 'not-found'
+export type SeoRouteKind = 'home' | 'media' | 'state' | 'legal' | 'not-found'
 
 export interface SeoRoute {
   /** Site-root path, no trailing slash except for '/'. */
@@ -123,6 +124,9 @@ export function routeFromPathname(pathname: string): SeoRoute {
   const segments = pathname.split('/').filter(Boolean)
 
   if (segments.length === 0) return { path: '/', kind: 'home', media: 'video', state: null }
+  if (segments.length === 1 && segments[0].toLowerCase() === 'privacy-policy') {
+    return { path: '/privacy-policy', kind: 'legal', media: 'video', state: null }
+  }
   if (segments.length > 2) return notFoundRoute(pathname)
 
   let decoded: string[]
@@ -167,6 +171,7 @@ export function indexableRoutes(context: SeoContext = {}): SeoRoute[] {
   const routes: SeoRoute[] = [
     { path: '/', kind: 'home', media: 'video', state: null },
     { path: '/vr', kind: 'media', media: 'virtual-tour', state: null },
+    { path: '/privacy-policy', kind: 'legal', media: 'video', state: null },
   ]
 
   for (const media of ['video', 'virtual-tour'] as const) {
@@ -197,6 +202,7 @@ export function renderableRoutes(): SeoRoute[] {
     { path: '/', kind: 'home', media: 'video', state: null },
     { path: '/videos', kind: 'media', media: 'video', state: null },
     { path: '/vr', kind: 'media', media: 'virtual-tour', state: null },
+    { path: '/privacy-policy', kind: 'legal', media: 'video', state: null },
   ]
 
   for (const media of ['video', 'virtual-tour'] as const) {
@@ -210,7 +216,7 @@ export function renderableRoutes(): SeoRoute[] {
 
 /* ---------------------------------------------------------------- entities */
 
-const ORG_ID = `${MAIN_SITE_URL}/#organization`
+const ORG_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
 
 function postalAddress(office: (typeof OFFICES)[number]) {
@@ -227,9 +233,10 @@ function postalAddress(office: (typeof OFFICES)[number]) {
 /**
  * The company, declared once and referenced by `@id` everywhere else.
  *
- * `@id` is on the main domain, not this one: the same entity owns both, and
- * pointing both sites' markup at one id is what lets a search engine merge
- * them instead of treating the portfolio as a second company.
+ * The `@id` is on this domain because this app *is* nsventures.in. If any
+ * other property of the company emits an Organization — the blog repo, for
+ * one — it must reuse this exact `@id` rather than mint its own, or search
+ * engines see two companies.
  */
 function organization(): Record<string, unknown> {
   return {
@@ -237,7 +244,7 @@ function organization(): Record<string, unknown> {
     '@id': ORG_ID,
     name: SITE.name,
     legalName: SITE.legalName,
-    url: MAIN_SITE_URL,
+    url: `${SITE_URL}/`,
     foundingDate: SITE.foundingDate,
     description:
       'NS Ventures is a real estate content development company producing marketing films, drone cinematography, 360° virtual tours and sales technology for property developers across India.',
@@ -318,11 +325,10 @@ function website(): Record<string, unknown> {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: `${SITE_URL}/`,
-    name: `${SITE.name} Portfolio`,
+    name: SITE.name,
     description: SITE.tagline,
     inLanguage: SITE.lang,
     publisher: { '@id': ORG_ID },
-    isPartOf: { '@type': 'WebSite', url: `${MAIN_SITE_URL}/`, name: SITE.name },
   }
 }
 
@@ -391,6 +397,48 @@ export function buildPageSeo(route: SeoRoute, context: SeoContext = {}): PageSeo
       breadcrumbs: [crumbHome],
       graph: [],
       shell: { links: hubLinks(), items: [], includeFaq: false },
+    }
+  }
+
+  if (route.kind === 'legal') {
+    const title = `Privacy Policy | ${SITE.name}`
+    const description =
+      'How NS Ventures collects, uses, stores and protects your personal data, and the rights you have over it.'
+    const crumbs = [crumbHome, { name: 'Privacy Policy', item: url }]
+    return {
+      path: route.path,
+      canonical,
+      title,
+      description,
+      robots: 'index, follow',
+      h1: 'Privacy Policy',
+      heading: 'Privacy Policy',
+      intro: PRIVACY_POLICY_INTRO[0],
+      breadcrumbs: crumbs,
+      graph: [
+        organization(),
+        website(),
+        {
+          '@type': 'WebPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: title,
+          description,
+          isPartOf: { '@id': WEBSITE_ID },
+          about: { '@id': ORG_ID },
+          inLanguage: SITE.lang,
+          breadcrumb: { '@id': `${url}#breadcrumb` },
+        },
+        breadcrumbList(url, crumbs),
+      ],
+      shell: {
+        links: hubLinks(context),
+        items: PRIVACY_POLICY_SECTIONS.map((section) => ({
+          name: section.heading,
+          detail: [...(section.body ?? []), ...(section.list ?? [])].join(' '),
+        })),
+        includeFaq: false,
+      },
     }
   }
 
