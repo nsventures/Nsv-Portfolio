@@ -150,8 +150,15 @@ export function PortfolioCallbackModal({
             <h2 id="portfolio-callback-title" className="mt-3 font-display text-xl font-bold text-white">
               We&apos;ll Call You Back
             </h2>
-            <p className="mt-1 text-sm text-white/75">
-              Leave your details and our team will reach out shortly.
+            {/* A number, not "shortly". A concrete promise is the strongest
+                thing a callback form can say — and the one most likely to be
+                checked, so the team has to be able to keep it. */}
+            <p className="mt-1.5 flex items-center gap-2 text-sm text-white/80">
+              <span
+                aria-hidden
+                className="inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-cyan shadow-[0_0_0_3px_rgba(41,171,226,0.25)]"
+              />
+              We reply within <strong className="font-semibold text-white">30 minutes</strong>
             </p>
           </div>
         )}
