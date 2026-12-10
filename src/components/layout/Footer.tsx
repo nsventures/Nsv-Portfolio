@@ -6,6 +6,7 @@ import {
   resolveFooterLink,
   type FooterLink as FooterLinkData,
 } from '../../data/footerLinks'
+import { cn } from '../../lib/utils'
 import { CREDENTIALS } from '../../data/credentials'
 import { Logo } from '../ui/Logo'
 import { usePublishedBlogSlugs } from '../../hooks/usePublishedBlogSlugs'
@@ -109,16 +110,19 @@ export function Footer() {
                 as deliberate rather than broken. */}
             <div data-reveal className="mt-12 border-b border-white/10 pb-7">
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                {CREDENTIALS.map(({ label, file, detail }) => (
+                {CREDENTIALS.map(({ label, file, detail, height }) => (
                   <li key={label}>
                     {file ? (
-                      <img
-                        src={`${import.meta.env.BASE_URL}credentials/${file}`}
-                        alt={label}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-11 w-auto object-contain"
-                      />
+                      <span className="inline-flex items-center rounded-lg bg-white px-3.5 py-2.5">
+                        <img
+                          src={`${import.meta.env.BASE_URL}credentials/${file}`}
+                          alt={label}
+                          title={label}
+                          loading="lazy"
+                          decoding="async"
+                          className={cn('w-auto object-contain', height ?? 'h-7 sm:h-8')}
+                        />
+                      </span>
                     ) : (
                       <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[13px] font-medium text-white/70">
                         <span

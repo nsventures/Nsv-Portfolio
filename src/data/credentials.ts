@@ -20,18 +20,25 @@ export interface Credential {
   file?: string
   /** Registration or certificate number, where there is one worth showing. */
   detail?: string
+  /**
+   * Height classes for the artwork.
+   *
+   * One height for every badge does not work here: the Startup India mark is
+   * a single word and reads fine small, while the MSME mark stacks three
+   * lines of text and turns to mush at the same size. Sized per logo so the
+   * *text inside them* ends up comparable, which is what the eye judges.
+   */
+  height?: string
 }
 
 export const CREDENTIALS: Credential[] = [
-  // Both of these have official artwork, and neither is free to take. The
-  // DPIIT circular treats the Startup India logo as protected proprietary
-  // material and gates website use behind written permission; the Ministry
-  // of MSME's logo policy needs Joint Secretary (SME) approval for anything
-  // outside its exempt categories. The files to use are the ones issued with
-  // your own recognition and Udyam certificates — not copies off the web.
-  { label: 'Startup India Recognised' },
-  { label: 'MSME / Udyam Registered' },
-  // No logo exists for this one. A registered trademark is denoted by ®,
-  // which the NS Ventures wordmark already carries.
-  { label: 'Registered Trademark', detail: '®' },
+  // Taken from the official portals — startupindia.gov.in and
+  // udyamregistration.gov.in — not from a third-party copy. Both are shown
+  // on the strength of the company's own recognition and Udyam registration.
+  //
+  // Both ship as dark artwork on transparent, so the footer sets them on a
+  // white plate rather than recolouring them. Repainting a government
+  // emblem to suit a dark background is not a change anyone gets to make.
+  { label: 'Startup India Recognised', file: 'startup-india.png', height: 'h-7 sm:h-8' },
+  { label: 'MSME / Udyam Registered', file: 'msme-udyam.png', height: 'h-11 sm:h-[3.25rem]' },
 ]
