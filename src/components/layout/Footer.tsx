@@ -7,7 +7,6 @@ import {
   resolveFooterLink,
   type FooterLink as FooterLinkData,
 } from '../../data/footerLinks'
-import { contact } from '../../data/contact'
 import { Logo } from '../ui/Logo'
 import { usePublishedBlogSlugs } from '../../hooks/usePublishedBlogSlugs'
 import { FooterReveal } from '../ui/FooterReveal'
@@ -63,7 +62,7 @@ function FooterLink({
   )
 }
 
-export function Footer({ onContactClick }: { onContactClick?: () => void }) {
+export function Footer() {
   // Which articles exist, so a service link points at its own article when
   // there is one and at the portfolio view when there is not. Never a 404.
   const published = usePublishedBlogSlugs()
@@ -86,54 +85,6 @@ export function Footer({ onContactClick }: { onContactClick?: () => void }) {
       aria-label="Site footer"
     >
       <FooterReveal>
-        {/* Plain horizontal band: copy one side, actions the other. */}
-        <div className="border-b border-white/10">
-          <div className="px-5 py-9 sm:px-8 md:px-12 lg:px-16 lg:py-10 xl:px-20">
-            <div
-              data-reveal
-              className="mx-auto flex max-w-[1340px] flex-col items-start justify-between gap-6 md:flex-row md:items-center md:gap-12"
-            >
-              <div className="min-w-0">
-                <h2 className="font-display text-[1.45rem] leading-[1.15] font-bold tracking-[-0.02em] text-white sm:text-[30px]">
-                  Tell us what you&rsquo;re building
-                </h2>
-                <p className="mt-2 max-w-[56ch] text-[13.5px] leading-relaxed text-white/65">
-                  Send the project and the markets it sells into. We come back with what we
-                  would shoot and build.
-                </p>
-              </div>
-
-              <div className="flex shrink-0 flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={onContactClick}
-                  className="group inline-flex items-center gap-2 rounded-full bg-cyan px-6 py-3 text-[14px] font-semibold text-white transition-colors duration-300 ease-out hover:bg-cyan-dim"
-                  data-cursor="pointer"
-                >
-                  Talk to our team
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
-                    <path
-                      d="M9 5l7 7-7 7"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="transition-transform duration-300 ease-out group-hover:translate-x-0.5"
-                    />
-                  </svg>
-                </button>
-                <a
-                  href={contact.emailMailto}
-                  className="inline-flex items-center rounded-full border border-white/30 px-6 py-3 text-[14px] font-medium text-white no-underline transition-colors duration-300 ease-out hover:border-white hover:bg-white hover:text-navy-deep"
-                  data-cursor="pointer"
-                >
-                  {contact.email}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div className="px-5 pt-14 pb-10 sm:px-8 md:px-12 lg:px-16 xl:px-20">
           <div className="mx-auto max-w-[1340px]">
             {/* Three columns since Explore was dropped — a four-column grid would

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { clientLogoSrc } from '../../data/clientLogos'
 import { PRESS } from '../../data/press'
 import { TESTIMONIALS, type Testimonial } from '../../data/testimonials'
 
@@ -13,15 +14,24 @@ import { TESTIMONIALS, type Testimonial } from '../../data/testimonials'
  * Hovering stops the row, which is the only way to finish reading one. Under
  * reduced motion the row sits still.
  */
-function QuoteCard({ quote, name, role, company, logo }: Testimonial) {
+function QuoteCard({ quote, name, role, company, logo, clientLogo }: Testimonial) {
+  // Prefer the client-strip artwork so one brand looks the same everywhere on
+  // the page. mix-blend-multiply because those files are on white, the way
+  // the marquee needs them — without it they sit in a visible white box.
+  const src = clientLogo
+    ? clientLogoSrc(clientLogo)
+    : `${import.meta.env.BASE_URL}testimonials/${logo}`
+
   return (
     <figure className="relative flex w-[clamp(264px,78vw,320px)] shrink-0 flex-col rounded-2xl border border-border bg-white p-4 shadow-[0_1px_2px_rgba(0,45,84,0.04),0_12px_32px_-20px_rgba(0,45,84,0.3)] transition-shadow duration-300 ease-out hover:shadow-[0_1px_2px_rgba(0,45,84,0.05),0_18px_44px_-20px_rgba(0,45,84,0.38)] sm:w-[400px] sm:p-6">
       <img
-        src={`${import.meta.env.BASE_URL}testimonials/${logo}`}
+        src={src}
         alt={company}
         loading="lazy"
         decoding="async"
-        className="h-8 w-auto object-contain object-left sm:h-12"
+        className={`h-8 w-auto object-contain object-left sm:h-12${
+          clientLogo ? ' mix-blend-multiply' : ''
+        }`}
       />
       <svg
         viewBox="0 0 24 24"

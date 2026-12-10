@@ -118,7 +118,7 @@ export default function PublicApp() {
           </Suspense>
         </main>
         <Suspense fallback={null}>
-          <Footer onContactClick={() => setCallbackOpen(true)} />
+          <Footer />
           <FloatingActions />
         </Suspense>
         {callbackOpen && (
@@ -197,7 +197,7 @@ export default function PublicApp() {
       </main>
 
       <Suspense fallback={null}>
-        <Footer onContactClick={() => setCallbackOpen(true)} />
+        <Footer />
         <FloatingActions />
       </Suspense>
 

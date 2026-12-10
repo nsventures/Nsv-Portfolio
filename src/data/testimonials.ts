@@ -16,8 +16,18 @@ export type Testimonial = {
   role?: string;
   /** The developer or brand the quote comes from. */
   company: string;
-  /** Filename under public/testimonials/. */
+  /** Filename under public/testimonials/. The fallback. */
   logo: string;
+  /**
+   * Filename under `public/Client Logos/`, where the same brand already has
+   * artwork. Preferred when set, so a company's mark is identical in the
+   * review card and the logo strip — two versions of one logo on one page is
+   * the kind of thing a client notices about their own brand.
+   *
+   * Absent for OYO, which is not in the client strip, and NDTV, which is
+   * press coverage rather than a client.
+   */
+  clientLogo?: string;
 };
 
 export const TESTIMONIALS: Testimonial[] = [
@@ -27,6 +37,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Rahul Ramesh",
     company: "Mapletree",
     logo: "mappletree.png",
+    clientLogo: "Mapletree.webp",
   },
   {
     quote:
@@ -42,6 +53,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Jyotsna Chauhan",
     company: "M3M",
     logo: "m3m.png",
+    clientLogo: "M3M.webp",
     role: "Marketing",
   },
   {
@@ -50,6 +62,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Chitresh Baheti",
     company: "Experion",
     logo: "experion.png",
+    clientLogo: "EXPERION.webp",
     role: "Strategy & Growth",
   },
   {
@@ -58,6 +71,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Soumik Chakraborty",
     company: "L&T Realty",
     logo: "lt-realty.png",
+    clientLogo: "L&T Realty.webp",
     role: "Head",
   },
   {
@@ -66,6 +80,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Naved",
     company: "Merlin Group",
     logo: "merlin.png",
+    clientLogo: "Merlin Group.webp",
     role: "Marketing Head",
   },
   {
@@ -82,6 +97,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Nishkarsh Chauhan",
     company: "Anarock",
     logo: "anarock.png",
+    clientLogo: "ANAROCK.webp",
     role: "Marketing Head",
   },
   {
@@ -90,6 +106,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Prithwish Kotian",
     company: "Prestige Group",
     logo: "prestige.png",
+    clientLogo: "Prestige Group.webp",
     role: "Corporate Communications",
   },
   {
@@ -98,6 +115,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Aman Khatri",
     company: "Central Park",
     logo: "central-park.png",
+    clientLogo: "Central Park.webp",
     role: "Marketing Head",
   },
   {
@@ -106,6 +124,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Kaustubh",
     company: "House of Hiranandani",
     logo: "house-of-hiranandani.png",
+    clientLogo: "House of Hiranandani.webp",
     role: "Marketing",
   },
   {
@@ -114,6 +133,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Tapasya",
     company: "Puravankara",
     logo: "puravankara.png",
+    clientLogo: "PURAVANKARA.webp",
     role: "Marketing Head",
   },
   {
@@ -122,6 +142,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Ravikiran & Shalini",
     company: "Speed Infra",
     logo: "speed-infra.png",
+    clientLogo: "Speed Infra Developers LLP.webp",
     role: "Marketing",
   },
   {
@@ -130,6 +151,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Reshma",
     company: "Meenakshi Group",
     logo: "meenakshi.png",
+    clientLogo: "Meenakshi Group.webp",
     role: "Marketing",
   },
 ];

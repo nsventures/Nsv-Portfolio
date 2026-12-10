@@ -323,7 +323,7 @@ export function Portfolio() {
                 </span>
               </button>
               {remaining > 0 && (
-                <p className="text-base font-semibold text-navy tabular-nums sm:text-lg">
+                <p className="text-sm font-medium text-slate tabular-nums">
                   Showing {shown.length} of {total || items.length}
                 </p>
               )}
