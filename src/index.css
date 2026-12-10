@@ -1022,3 +1022,17 @@ body.site-protection-enabled [contenteditable='true'] {
 .blog-body th,
 .blog-body td { border: 1px solid var(--color-border); padding: 0.6rem 0.8rem; text-align: left; }
 .blog-body th { background: var(--color-off-white); color: var(--color-navy); font-weight: 600; }
+
+/* ---------------------------------------------------------------------------
+   FAQ brand loop
+   Decorative background clip. Held back so the questions stay the thing you
+   read, and stopped entirely for anyone who asked for less motion.
+   --------------------------------------------------------------------------- */
+.faq-brand-loop {
+  /* multiply already drops the clip's near-white ground into the page, so
+     the linework can run at full strength — dimming it only cost contrast. */
+  mix-blend-mode: multiply;
+}
+
+/* Reduced motion is handled in the component, not here: video playback is
+   not a CSS animation, so animation-play-state does nothing to it. */

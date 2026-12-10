@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { FAQS } from '../../data/faqs'
-import { GradientWave } from '../ui/GradientWave'
 
 /** Ported from the NS Ventures International site, restyled onto this site's tokens. */
 function Chevron({ open }: { open: boolean }) {
@@ -97,6 +96,23 @@ function FaqItem({
 
 export function Faq() {
   const rootRef = useRef<HTMLDivElement>(null)
+  const loopRef = useRef<HTMLVideoElement>(null)
+
+  // Video playback is not a CSS animation, so prefers-reduced-motion has to
+  // be honoured here. Paused rather than hidden — the poster frame still
+  // carries the artwork, it just stops moving.
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const apply = () => {
+      const video = loopRef.current
+      if (!video) return
+      if (query.matches) video.pause()
+      else void video.play().catch(() => {})
+    }
+    apply()
+    query.addEventListener('change', apply)
+    return () => query.removeEventListener('change', apply)
+  }, [])
   const [visible, setVisible] = useState(false)
   // Nothing opens on arrival: the questions are the content here.
   const [openIndex, setOpenIndex] = useState<number | null>(null)
@@ -120,11 +136,32 @@ export function Faq() {
       className="relative overflow-hidden bg-white scroll-mt-24"
       aria-label="Frequently asked questions"
     >
-      <GradientWave variant="light" />
+      {/* The brand loop sits along the bottom of the section.
+          It is a bottom-anchored composition — skyline on the baseline, empty
+          sky above — so it is pinned to the bottom edge rather than stretched
+          to fill, which would crop the buildings off.
+          aria-hidden and muted: decoration, and a background clip that could
+          make noise would be worse than no clip. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 select-none">
+        <video
+          ref={loopRef}
+          className="faq-brand-loop h-auto w-full"
+          src={`${import.meta.env.BASE_URL}nsv-brand-loop.mp4`}
+          poster={`${import.meta.env.BASE_URL}nsv-brand-loop-poster.jpg`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+        />
+        {/* Fades only the clip's top edge into the section. It used to cover
+            the whole frame, which washed the skyline out along with it. */}
+        <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white via-white/70 to-transparent" />
+      </div>
 
       <div
         ref={rootRef}
-        className="relative flex flex-col items-center justify-center px-5 py-[clamp(48px,9vh,96px)] sm:px-8 md:px-12 lg:px-20 xl:px-28"
+        className="relative flex flex-col items-center justify-center px-5 pt-[clamp(48px,9vh,96px)] pb-[clamp(150px,14vw,280px)] sm:px-8 md:px-12 lg:px-20 xl:px-28"
       >
         <div className="mb-7 max-w-3xl text-center md:mb-9">
           <h2 className="font-display text-[1.8rem] font-bold tracking-tight text-navy sm:text-4xl md:text-[42px] lg:text-[46px]">
