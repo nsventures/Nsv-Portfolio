@@ -57,6 +57,12 @@ const ProjectInquiryModal = lazy(() =>
   })),
 )
 
+const ScrollCallbackModal = lazy(() =>
+  import('./components/ui/ScrollCallbackModal').then((m) => ({
+    default: m.ScrollCallbackModal,
+  })),
+)
+
 const PortfolioCallbackModal = lazy(() =>
   import('./components/ui/PortfolioCallbackModal').then((m) => ({
     default: m.PortfolioCallbackModal,
@@ -212,6 +218,13 @@ export default function PublicApp() {
           <PortfolioCallbackModal onClose={() => setCallbackOpen(false)} />
         </Suspense>
       )}
+
+      {/* Offers a callback once the visitor has read far enough. Suppressed
+          while another dialog is up — two modals at once is not a choice
+          anyone should have to make. */}
+      <Suspense fallback={null}>
+        <ScrollCallbackModal suppressed={callbackOpen || inquiryOpen} />
+      </Suspense>
     </PortfolioAccessProvider>
   )
 }
