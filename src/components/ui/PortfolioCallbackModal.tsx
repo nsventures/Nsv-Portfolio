@@ -153,12 +153,9 @@ export function PortfolioCallbackModal({
             {/* A number, not "shortly". A concrete promise is the strongest
                 thing a callback form can say — and the one most likely to be
                 checked, so the team has to be able to keep it. */}
-            <p className="mt-1.5 flex items-center gap-2 text-sm text-white/80">
-              <span
-                aria-hidden
-                className="inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-cyan shadow-[0_0_0_3px_rgba(41,171,226,0.25)]"
-              />
-              We reply within <strong className="font-semibold text-white">30 minutes</strong>
+            <p className="mt-1.5 text-sm font-medium text-white/85">
+              Our team will connect with you in{' '}
+              <strong className="font-semibold text-white">30 minutes</strong>
             </p>
           </div>
         )}
