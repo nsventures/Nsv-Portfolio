@@ -37,7 +37,7 @@ export const SITE = {
   legalName: 'NS Ventures',
   /** What this particular property is. */
   shortTitle: 'NS Ventures',
-  tagline: "India's Largest Real Estate Content Portfolio",
+  tagline: "India's Largest Real Estate Content Development Company",
   locale: 'en_IN',
   lang: 'en-IN',
   /** ISO 3166-1 alpha-2, for schema areaServed. */

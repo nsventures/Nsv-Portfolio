@@ -15,6 +15,7 @@ interface CallbackBody {
   email?: string
   phone?: string
   message?: string | null
+  service?: string | null
   projectName?: string | null
   captchaToken?: string | null
 }
@@ -35,6 +36,9 @@ Deno.serve(async (req) => {
     const phoneE164 = normalizePhoneE164(body.phone ?? '')
     const message = body.message?.trim() || null
     const projectName = body.projectName?.trim() || null
+    // Free text from a client is never trusted into a CRM column; cap it and
+    // let the column keep its old default when nothing was chosen.
+    const service = body.service?.trim().slice(0, 120) || null
 
     if (!name) return errorResponse('Name is required')
     if (!email || !isValidEmail(email)) return errorResponse('A valid email is required')
@@ -48,12 +52,14 @@ Deno.serve(async (req) => {
       name,
       email,
       phone: phoneE164,
-      message: message
-        ? `Callback request — ${message}`
-        : projectName
-          ? `Callback request — interested in: ${projectName}`
-          : 'Callback request from portfolio access gate',
-      project_type: 'Callback request',
+      message: [
+        service ? `Service: ${service}` : null,
+        message,
+        projectName ? `Interested in: ${projectName}` : null,
+      ]
+        .filter(Boolean)
+        .join(' · ') || 'Callback request from portfolio access gate',
+      project_type: service ?? 'Callback request',
     })
 
     if (inquiryError) {
@@ -61,7 +67,15 @@ Deno.serve(async (req) => {
     }
 
     try {
-      await sendCallbackRequestEmail({ name, email, phone: phoneE164, message, projectName })
+      await sendCallbackRequestEmail({
+        name,
+        email,
+        phone: phoneE164,
+        // The chosen service belongs in the notification too — it is the
+        // first thing whoever picks up the phone wants to know.
+        message: service ? [`Service: ${service}`, message].filter(Boolean).join(' · ') : message,
+        projectName,
+      })
     } catch (emailErr) {
       const emailMessage =
         emailErr instanceof Error ? emailErr.message : 'Failed to send notification email'

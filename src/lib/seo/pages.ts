@@ -109,7 +109,7 @@ export interface PageSeo {
 }
 
 /** What the live hero renders on every portfolio route. */
-export const HERO_H1 = "India's Largest Real Estate Content Portfolio"
+export const HERO_H1 = "India's Largest Real Estate Content Development Company"
 
 const MEDIA_PATH: Record<PortfolioMediaType, string> = { video: 'videos', 'virtual-tour': 'vr' }
 

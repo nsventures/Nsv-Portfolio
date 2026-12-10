@@ -6,6 +6,8 @@ export interface PortfolioCallbackPayload {
   email: string
   phone: string
   message?: string | null
+  /** One of data/enquiryServices — stored as inquiries.project_type. */
+  service?: string | null
   projectName?: string | null
   captchaToken?: string | null
 }

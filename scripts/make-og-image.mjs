@@ -46,7 +46,7 @@ const text = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH
   </style>
   <text class="kick" x="84" y="232" font-size="20">REAL ESTATE CONTENT DEVELOPMENT</text>
   <text class="h"   x="84" y="312" font-size="68">India&#8217;s Largest Real Estate</text>
-  <text class="acc" x="84" y="392" font-size="68">Content Portfolio</text>
+  <text class="acc" x="84" y="392" font-size="58">Content Development Company</text>
   <text class="sub" x="84" y="462" font-size="26">Films &#183; Drone &#183; 360&#176; Virtual Tours &#183; 3,000+ projects &#183; 300+ cities</text>
   <text class="sub" x="84" y="508" font-size="22">www.nsventures.in</text>
 </svg>`)

@@ -5,6 +5,7 @@ import { DEFAULT_PHONE_COUNTRY, findPhoneCountry } from '../../data/phoneCountri
 import { pauseSmoothScroll, resumeSmoothScroll } from '../../lib/lenisControl'
 import { executeRecaptcha, isRecaptchaConfigured, preloadRecaptcha } from '../../lib/recaptcha'
 import { parseE164Phone, toE164, validateNationalNumber } from '../../lib/phone'
+import { ENQUIRY_SERVICE_GROUPS } from '../../data/enquiryServices'
 import { cn } from '../../lib/utils'
 import { Logo } from './Logo'
 import { PhoneInput } from './PhoneInput'
@@ -17,6 +18,7 @@ interface PortfolioCallbackModalProps {
 }
 
 interface FormState {
+  service: string
   name: string
   email: string
   countryCode: string
@@ -36,6 +38,7 @@ export function PortfolioCallbackModal({
     email: '',
     countryCode: initialPhone ? parsedInitialPhone.countryCode : DEFAULT_PHONE_COUNTRY.code,
     phone: parsedInitialPhone.nationalNumber,
+    service: '',
     message: '',
   })
   const [submitting, setSubmitting] = useState(false)
@@ -110,6 +113,7 @@ export function PortfolioCallbackModal({
         email,
         phone: toE164(country, data.phone),
         message: data.message || null,
+        service: data.service || null,
         projectName,
         captchaToken,
       })
@@ -230,6 +234,43 @@ export function PortfolioCallbackModal({
                   disabled={submitting}
                 />
               </div>
+              <div>
+                <label
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate"
+                  htmlFor="callback-service"
+                >
+                  What do you need{' '}
+                  <span className="font-normal normal-case text-slate-light">(optional)</span>
+                </label>
+                <select
+                  id="callback-service"
+                  value={data.service}
+                  onChange={(e) => setData((p) => ({ ...p, service: e.target.value }))}
+                  className={cn(inputClass(), 'cursor-pointer appearance-none bg-no-repeat pr-9')}
+                  style={{
+                    // A bare <select> renders a grey native arrow that fights
+                    // the field styling; this is the same chevron the rest of
+                    // the site uses, inlined so it needs no extra request.
+                    backgroundImage:
+                      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234a6278' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E\")",
+                    backgroundPosition: 'right 0.65rem center',
+                    backgroundSize: '1.1rem',
+                  }}
+                  disabled={submitting}
+                >
+                  <option value="">Select a service…</option>
+                  {ENQUIRY_SERVICE_GROUPS.map((group) => (
+                    <optgroup key={group.label} label={group.label}>
+                      {group.options.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </div>
+
               <div>
                 <label className="mb-1.5 block text-xs  font-semibold uppercase tracking-wide text-slate">
                   Message <span className="font-normal normal-case text-slate-light">(optional)</span>

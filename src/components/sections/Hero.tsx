@@ -192,7 +192,7 @@ export function Hero() {
           className="font-display w-full min-w-0 text-balance text-center text-[clamp(2.5rem,10vw,4.75rem)] font-bold text-navy leading-[1.1] sm:text-[clamp(2rem,6.3vw,4.75rem)] lg:text-[clamp(2.25rem,5.8vw,4.5rem)]"
         >
           <span className="block sm:whitespace-nowrap">India&apos;s Largest Real Estate</span>
-          <span className="block text-cyan">Content Portfolio</span>
+          <span className="block text-cyan">Content Development Company</span>
         </motion.h1>
 
         <HeroStats className="mt-7 sm:mt-[clamp(1.5rem,4vh,2.5rem)]" />
