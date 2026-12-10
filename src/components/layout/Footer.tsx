@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 
 import {
-  FOOTER_ABOUT_LINKS,
   FOOTER_COLUMNS,
   FOOTER_LEGAL_LINKS,
   resolveFooterLink,
   type FooterLink as FooterLinkData,
 } from '../../data/footerLinks'
+import { CREDENTIALS } from '../../data/credentials'
 import { Logo } from '../ui/Logo'
 import { usePublishedBlogSlugs } from '../../hooks/usePublishedBlogSlugs'
 import { FooterReveal } from '../ui/FooterReveal'
@@ -39,7 +39,7 @@ function FooterLink({
   size?: 'sm' | 'md'
 }) {
   const className = `group relative inline-block w-fit max-w-full py-2 leading-[1.45] text-white/65 no-underline transition-colors duration-300 ease-out hover:text-white ${
-    size === 'md' ? 'text-[13px]' : 'text-[12.5px]'
+    size === 'md' ? 'text-[15px]' : 'text-[14.5px]'
   }`
 
   const rule = (
@@ -92,7 +92,7 @@ export function Footer() {
             <div className="grid grid-cols-2 gap-x-8 gap-y-9 sm:grid-cols-3 lg:gap-x-14">
               {FOOTER_COLUMNS.map(({ title, links }) => (
                 <div data-reveal key={title} className="flex min-w-0 flex-col">
-                  <p className="text-[11px] font-semibold tracking-[0.16em] text-cyan uppercase">
+                  <p className="text-[12.5px] font-semibold tracking-[0.16em] text-cyan uppercase">
                     {title}
                   </p>
                   <span aria-hidden className="mt-3 h-px w-7 bg-white/20" />
@@ -103,13 +103,36 @@ export function Footer() {
               ))}
             </div>
 
-            {/* Company links, rule beneath. */}
-            <div
-              data-reveal
-              className="mt-12 border-b border-white/10 pb-4"
-            >
-              <ul className="flex flex-wrap items-center gap-x-6 gap-y-1">
-                {FOOTER_ABOUT_LINKS.map((link) => renderLink(link, 'md'))}
+            {/* Registrations and compliance, rule beneath. Each is a claim
+                about the company, so a badge only shows artwork once the real
+                mark is supplied — until then it is a plain pill, which reads
+                as deliberate rather than broken. */}
+            <div data-reveal className="mt-12 border-b border-white/10 pb-7">
+              <ul className="flex flex-wrap items-center gap-x-4 gap-y-3">
+                {CREDENTIALS.map(({ label, file, detail }) => (
+                  <li key={label}>
+                    {file ? (
+                      <img
+                        src={`${import.meta.env.BASE_URL}credentials/${file}`}
+                        alt={label}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-11 w-auto object-contain"
+                      />
+                    ) : (
+                      <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[13px] font-medium text-white/70">
+                        <span
+                          aria-hidden
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan"
+                        />
+                        {label}
+                        {detail && (
+                          <span className="text-white/40">{detail}</span>
+                        )}
+                      </span>
+                    )}
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -124,7 +147,7 @@ export function Footer() {
             >
               <div className="flex items-center gap-4">
                 <Logo size="sm" tone="light" className="h-11 w-auto object-contain sm:h-14" />
-                <p className="text-[12.5px] text-white/50">
+                <p className="text-[14px] text-white/55">
                   &copy; {new Date().getFullYear()} NS Ventures. All rights reserved.
                 </p>
               </div>

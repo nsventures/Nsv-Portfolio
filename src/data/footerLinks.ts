@@ -87,14 +87,14 @@ export const FOOTER_BLOG_SLUGS: string[] = FOOTER_COLUMNS.flatMap((column) =>
 )
 
 /** The row the international footer calls `footer-about`. */
-export const FOOTER_ABOUT_LINKS: FooterLink[] = [
-  { label: 'NS Ventures', href: '/' },
-  { label: 'Our Work', href: '#portfolio' },
-  { label: 'Insights', href: '/blogs' },
-  { label: 'Testimonials', href: '#testimonials' },
-  { label: 'FAQ', href: '#faq' },
-]
-
+/**
+ * The bottom bar.
+ *
+ * Insights lives here now that the company row is gone. It is not filler:
+ * it is the only link on the site pointing at the blog, and a section
+ * nothing links to collects no authority however good its markup is.
+ */
 export const FOOTER_LEGAL_LINKS: FooterLink[] = [
+  { label: 'Insights', href: '/blogs' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
 ]
