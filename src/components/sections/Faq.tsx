@@ -159,9 +159,12 @@ export function Faq() {
         <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white via-white/70 to-transparent" />
       </div>
 
+      {/* The clip spans the section and its artwork is the bottom 30.2% of
+          a 16:9 frame — so the band it needs is ~17% of the width, and the
+          padding below is sized from that rather than guessed. */}
       <div
         ref={rootRef}
-        className="relative flex flex-col items-center justify-center px-5 pt-[clamp(48px,9vh,96px)] pb-[clamp(150px,14vw,280px)] sm:px-8 md:px-12 lg:px-20 xl:px-28"
+        className="relative flex flex-col items-center justify-center px-5 pt-[clamp(48px,9vh,96px)] pb-[clamp(190px,21vw,380px)] sm:px-8 md:px-12 lg:px-20 xl:px-28"
       >
         <div className="mb-7 max-w-3xl text-center md:mb-9">
           <h2 className="font-display text-[1.8rem] font-bold tracking-tight text-navy sm:text-4xl md:text-[42px] lg:text-[46px]">
