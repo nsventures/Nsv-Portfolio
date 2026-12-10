@@ -93,7 +93,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden bg-off-white py-[clamp(72px,13vh,140px)] scroll-mt-24"
+      className="relative overflow-hidden bg-off-white pt-[clamp(72px,13vh,140px)] pb-[clamp(36px,6vh,64px)] scroll-mt-24"
       aria-label="Client testimonials"
     >
       {/* A soft wash so the band is not a flat slab of grey. */}

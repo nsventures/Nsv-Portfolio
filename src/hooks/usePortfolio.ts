@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fetchPortfolioPage, PORTFOLIO_PAGE_SIZE } from '../api/portfolio'
+import { weightedShuffle } from '../lib/weightedShuffle'
 import type { PortfolioEntry, PortfolioMediaType } from '../types/portfolio'
 
 interface UsePortfolioOptions {
@@ -36,7 +37,11 @@ export function usePortfolio({ state, city, mediaType, category }: UsePortfolioO
 
   const applyPageResult = useCallback(
     (result: Awaited<ReturnType<typeof fetchPortfolioPage>>, replace: boolean) => {
-      setItems((prev) => (replace ? result.items : [...prev, ...result.items]))
+      // The first page is shuffled, later ones are not. A visitor should not
+      // meet the same sixteen projects every time, but "Load more" still has
+      // to append rather than reorder what is already on screen under them.
+      const incoming = replace ? weightedShuffle(result.items) : result.items
+      setItems((prev) => (replace ? incoming : [...prev, ...incoming]))
       setCityCounts(result.cityCounts)
       setStateCounts(result.stateCounts ?? {})
       setNoStateCount(result.noStateCount ?? 0)

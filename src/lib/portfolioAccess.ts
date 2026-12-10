@@ -103,3 +103,42 @@ export class PortfolioSessionExpiredError extends Error {
     this.name = 'PortfolioSessionExpiredError'
   }
 }
+
+/* ---------------------------------------------------------------- previews */
+
+const PREVIEW_KEY = 'nsv-portfolio-free-previews'
+
+/**
+ * How many items a visitor may open before the gate appears.
+ *
+ * The gate asks for a phone number, which is a lot to ask of someone who has
+ * not yet seen anything. Letting the first few through means the ask lands
+ * after the work has done its job, and the numbers that do come through are
+ * from people who looked.
+ *
+ * Counted per browser, not per session: reloading the page should not hand
+ * out three more.
+ */
+export const FREE_PREVIEW_LIMIT = 3
+
+export function freePreviewsUsed(): number {
+  try {
+    const raw = localStorage.getItem(PREVIEW_KEY)
+    const parsed = raw ? Number.parseInt(raw, 10) : 0
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0
+  } catch {
+    return 0
+  }
+}
+
+export function freePreviewsLeft(): number {
+  return Math.max(FREE_PREVIEW_LIMIT - freePreviewsUsed(), 0)
+}
+
+export function consumeFreePreview(): void {
+  try {
+    localStorage.setItem(PREVIEW_KEY, String(freePreviewsUsed() + 1))
+  } catch {
+    // Private mode: the visitor simply gets the allowance again next time.
+  }
+}

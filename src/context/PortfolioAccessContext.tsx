@@ -12,6 +12,8 @@ import {
 import type { PortfolioEntry } from '../types/portfolio'
 import {
   clearPortfolioAccess,
+  consumeFreePreview,
+  freePreviewsLeft,
   hasPortfolioAccess,
   PORTFOLIO_ACCESS_TIMER_MS,
   PORTFOLIO_ACCESS_VALIDATION_ENABLED,
@@ -65,6 +67,10 @@ export function PortfolioAccessProvider({ children }: { children: ReactNode }) {
         setIsValidated(true)
         return
       }
+      // Hold off while the visitor still has free opens. Otherwise the timer
+      // fires at eighteen seconds and asks for a phone number from someone
+      // who was told they could look at three things first.
+      if (freePreviewsLeft() > 0) return
       setGateOpen(true)
     }, PORTFOLIO_ACCESS_TIMER_MS)
 
@@ -82,6 +88,16 @@ export function PortfolioAccessProvider({ children }: { children: ReactNode }) {
         setActiveEntry(entry)
         return
       }
+
+      // The first few open without being asked for anything. Someone who has
+      // seen nothing yet has no reason to hand over a phone number; after
+      // three the work has made the case for itself.
+      if (freePreviewsLeft() > 0) {
+        consumeFreePreview()
+        setActiveEntry(entry)
+        return
+      }
+
       setPendingEntry(entry)
       setGateOpen(true)
     },

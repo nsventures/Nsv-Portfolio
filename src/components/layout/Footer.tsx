@@ -112,14 +112,14 @@ export function Footer() {
                 {CREDENTIALS.map(({ label, file, detail, height }) => (
                   <li key={label}>
                     {file ? (
-                      <span className="inline-flex items-center rounded-lg bg-white px-3.5 py-2.5">
+                      <span className="inline-flex items-center rounded-lg bg-white px-3 py-2">
                         <img
                           src={`${import.meta.env.BASE_URL}credentials/${file}`}
                           alt={label}
                           title={label}
                           loading="lazy"
                           decoding="async"
-                          className={cn('w-auto object-contain', height ?? 'h-11 sm:h-[3.25rem]')}
+                          className={cn('w-auto object-contain', height ?? 'h-8 sm:h-10')}
                         />
                       </span>
                     ) : (
