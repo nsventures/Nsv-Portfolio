@@ -22,9 +22,13 @@ import { Logo } from './Logo'
  */
 const SEEN_KEY = 'nsv-scroll-callback-seen'
 
-/** The clip for the left pane. Empty until the footage is supplied. */
-const VIDEO_SRC = ''
-const VIDEO_POSTER = ''
+/**
+ * The clip for the left pane: our own drone work, cropped to portrait so the
+ * whole frame is used rather than object-cover throwing most of it away.
+ * The pane is desktop-only, so phones never pay for the download.
+ */
+const VIDEO_SRC = `${import.meta.env.BASE_URL}callback-aerial.mp4`
+const VIDEO_POSTER = `${import.meta.env.BASE_URL}callback-aerial-poster.jpg`
 
 function hasBeenSeen(): boolean {
   try {
@@ -119,8 +123,8 @@ export function ScrollCallbackModal({
         aria-labelledby="scroll-callback-title"
         className="relative z-10 grid max-h-[92dvh] w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-[1.05fr_1fr]"
       >
-        {/* Left pane: our own footage. Until a clip is supplied this is the
-            brand wash on its own, which is quieter than an empty black box. */}
+        {/* Left pane: our own footage, which is the argument for the form
+            next to it. */}
         <div className="relative hidden min-h-[420px] overflow-hidden bg-navy-deep md:block">
           {VIDEO_SRC ? (
             <video
@@ -142,9 +146,10 @@ export function ScrollCallbackModal({
           )}
 
           {/* Neutral shade rather than brand navy: a blue wash over footage
-              makes it look colour-cast. This only darkens enough to hold the
-              copy at the foot of the pane. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+              makes it look colour-cast. Reaches far enough up the pane to
+              hold the wordmark and the heading, which sit over lit balconies
+              in part of the clip. */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 via-45% to-transparent" />
 
           <div className="absolute inset-x-0 bottom-0 p-7">
             <Logo tone="light" />
