@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
+import { Link, useLocation } from 'react-router-dom'
 import { useScrollPosition } from '../../hooks/useMotion'
 import { useTiltGlow } from '../../hooks/useTiltGlow'
 import { cn } from '../../lib/utils'
@@ -139,6 +140,7 @@ function SocialIconRow({
 
 export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
   const scrolled = useScrollPosition()
+  const onHome = useLocation().pathname === '/'
   const headerRef = useRef<HTMLElement>(null)
   const {
     ref: phoneRef,
@@ -168,9 +170,13 @@ export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
         aria-label="Main navigation"
       >
         <div className="flex w-full items-center justify-between gap-2">
-          <a
-            href="#home"
+          {/* On the homepage the wordmark scrolls back to the top. Anywhere
+              else — a blog article, the privacy page — there is no #home to
+              scroll to, so it has to be a real link back to the site. */}
+          <Link
+            to="/"
             onClick={(e) => {
+              if (!onHome) return
               e.preventDefault()
               document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
             }}
@@ -190,7 +196,7 @@ export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
                 scrolled ? 'sm:h-11 md:h-12' : 'sm:h-12 md:h-14 lg:h-16',
               )}
             />
-          </a>
+          </Link>
 
           <div className="flex shrink-0 items-center gap-1.5 min-[400px]:gap-2 sm:gap-3">
             <div

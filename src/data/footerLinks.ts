@@ -2,7 +2,7 @@
  * Footer navigation, ported from the NS Ventures International site.
  *
  * Three service columns. The "Explore" column was dropped — its links all
- * duplicated the company row underneath, which already carries Insights,
+ * duplicated the company row underneath, which already carries the blog link,
  * Testimonials and FAQ. Every
  * service item now carries the `blogSlug` its article will live at once the
  * blog repo ships (see data/blog.ts for why the slugs are fixed now and not
@@ -90,11 +90,11 @@ export const FOOTER_BLOG_SLUGS: string[] = FOOTER_COLUMNS.flatMap((column) =>
 /**
  * The bottom bar.
  *
- * Insights lives here now that the company row is gone. It is not filler:
+ * The blog link lives here now that the company row is gone. Not filler:
  * it is the only link on the site pointing at the blog, and a section
  * nothing links to collects no authority however good its markup is.
  */
 export const FOOTER_LEGAL_LINKS: FooterLink[] = [
-  { label: 'Insights', href: '/blogs' },
+  { label: 'Blogs', href: '/blogs' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
 ]

@@ -31,7 +31,7 @@ export function BlogPostView({ post, all }: { post: BlogPost; all: BlogPost[] })
       <header className="bg-navy-deep px-5 pt-32 pb-16 sm:px-8 sm:pt-36 lg:px-12">
         <div className="mx-auto max-w-3xl">
           <nav aria-label="Breadcrumb" className="text-[12px] text-white/50">
-            <Link to={BLOG_ROOT} className="hover:text-cyan">Insights</Link>
+            <Link to={BLOG_ROOT} className="hover:text-cyan">Blogs</Link>
             {post.topic && (
               <>
                 <span className="px-1.5">/</span>

@@ -21,7 +21,7 @@ import {
   type SeoRoute,
 } from './pages'
 
-const BLOG_NAME = 'Insights'
+const BLOG_NAME = 'Blogs'
 const BLOG_ID = `${SITE_URL}${BLOG_ROOT}#blog`
 
 const crumbHome = { name: 'Home', item: `${SITE_URL}/` }
