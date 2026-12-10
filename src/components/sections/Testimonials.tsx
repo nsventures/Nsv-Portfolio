@@ -38,7 +38,12 @@ function QuoteCard({ quote, name, role, company, logo, clientLogo }: Testimonial
         // interpolation butted against it is not recognised as a candidate,
         // so the rule is never generated and the class does nothing.
         className={cn(
-          'h-11 w-auto object-contain object-left sm:h-16',
+          // A fixed box, not just a height. These marks range from 0.82:1
+          // (Prestige) to 7.83:1 (Puravankara) — at a fixed height alone the
+          // wide ones end up eight times the area of the square ones, which
+          // is what made the row look so uneven. object-contain fits each
+          // inside the same rectangle instead.
+          'h-12 w-32 object-contain object-left sm:h-14 sm:w-44',
           clientLogo && 'mix-blend-multiply',
         )}
       />
@@ -88,7 +93,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden bg-off-white py-[clamp(48px,9vh,96px)] scroll-mt-24"
+      className="relative overflow-hidden bg-off-white py-[clamp(72px,13vh,140px)] scroll-mt-24"
       aria-label="Client testimonials"
     >
       {/* A soft wash so the band is not a flat slab of grey. */}
