@@ -5,7 +5,7 @@ import { DEFAULT_PHONE_COUNTRY, findPhoneCountry } from '../../data/phoneCountri
 import { pauseSmoothScroll, resumeSmoothScroll } from '../../lib/lenisControl'
 import { executeRecaptcha, isRecaptchaConfigured, preloadRecaptcha } from '../../lib/recaptcha'
 import { parseE164Phone, toE164, validateNationalNumber } from '../../lib/phone'
-import { ENQUIRY_SERVICE_GROUPS } from '../../data/enquiryServices'
+import { ENQUIRY_SERVICES } from '../../data/enquiryServices'
 import { cn } from '../../lib/utils'
 import { Logo } from './Logo'
 import { PhoneInput } from './PhoneInput'
@@ -138,7 +138,7 @@ export function PortfolioCallbackModal({
       />
 
       <div
-        className="portfolio-access-gate-panel relative z-10 w-full max-w-md overflow-hidden"
+        className="portfolio-access-gate-panel relative z-10 w-full max-w-lg overflow-hidden sm:max-w-xl"
         data-lenis-prevent
         role="dialog"
         aria-modal="true"
@@ -259,14 +259,10 @@ export function PortfolioCallbackModal({
                   disabled={submitting}
                 >
                   <option value="">Select a service…</option>
-                  {ENQUIRY_SERVICE_GROUPS.map((group) => (
-                    <optgroup key={group.label} label={group.label}>
-                      {group.options.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </optgroup>
+                  {ENQUIRY_SERVICES.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
                   ))}
                 </select>
               </div>
