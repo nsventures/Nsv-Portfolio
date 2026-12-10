@@ -84,7 +84,7 @@ export function Testimonials() {
           style={rise(0)}
         >
           <h2 className="font-display text-[1.9rem] leading-[1.1] font-bold tracking-[-0.02em] text-balance text-navy sm:text-4xl lg:text-[44px]">
-            Trusted by India&apos;s largest developers
+            In their words, and in the news
           </h2>
         </div>
 
