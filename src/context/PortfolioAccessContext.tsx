@@ -12,7 +12,6 @@ import {
 import type { PortfolioEntry } from '../types/portfolio'
 import {
   clearPortfolioAccess,
-  consumeFreePreview,
   freePreviewsLeft,
   hasPortfolioAccess,
   PORTFOLIO_ACCESS_TIMER_MS,
@@ -92,8 +91,12 @@ export function PortfolioAccessProvider({ children }: { children: ReactNode }) {
       // The first few open without being asked for anything. Someone who has
       // seen nothing yet has no reason to hand over a phone number; after
       // three the work has made the case for itself.
+      //
+      // The count is the server's to keep -- it is what hands out the media
+      // link. This only decides whether it is worth opening the viewer; if
+      // the function disagrees it raises, and the viewer calls back to open
+      // the gate.
       if (freePreviewsLeft() > 0) {
-        consumeFreePreview()
         setActiveEntry(entry)
         return
       }
@@ -133,7 +136,12 @@ export function PortfolioAccessProvider({ children }: { children: ReactNode }) {
   const handleSessionExpired = useCallback(() => {
     clearPortfolioAccess()
     setIsValidated(false)
-    setActiveEntry(null)
+    // Park whatever they were trying to watch, so verifying picks it back up
+    // rather than dropping them on the grid to find it again.
+    setActiveEntry((entry) => {
+      if (entry) setPendingEntry(entry)
+      return null
+    })
     setGateOpen(true)
   }, [])
 

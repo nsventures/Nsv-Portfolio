@@ -106,7 +106,8 @@ export class PortfolioSessionExpiredError extends Error {
 
 /* ---------------------------------------------------------------- previews */
 
-const PREVIEW_KEY = 'nsv-portfolio-free-previews'
+const PREVIEW_ID_KEY = 'nsv-portfolio-preview-id'
+const PREVIEW_LEFT_KEY = 'nsv-portfolio-previews-left'
 
 /**
  * How many items a visitor may open before the gate appears.
@@ -116,29 +117,55 @@ const PREVIEW_KEY = 'nsv-portfolio-free-previews'
  * after the work has done its job, and the numbers that do come through are
  * from people who looked.
  *
- * Counted per browser, not per session: reloading the page should not hand
- * out three more.
+ * The real count is kept by the portfolio-viewer function, which is what
+ * hands out the media link. What is stored here is only a mirror of the
+ * server's last answer, so the page knows whether to open the viewer or go
+ * straight to the gate. Clearing it buys nothing: the server still refuses.
  */
 export const FREE_PREVIEW_LIMIT = 3
 
-export function freePreviewsUsed(): number {
+/** Identifies this browser to the preview ledger. Minted by the server. */
+export function getPreviewId(): string | null {
   try {
-    const raw = localStorage.getItem(PREVIEW_KEY)
-    const parsed = raw ? Number.parseInt(raw, 10) : 0
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0
+    return localStorage.getItem(PREVIEW_ID_KEY)
   } catch {
-    return 0
+    return null
   }
 }
 
 export function freePreviewsLeft(): number {
-  return Math.max(FREE_PREVIEW_LIMIT - freePreviewsUsed(), 0)
+  try {
+    const raw = localStorage.getItem(PREVIEW_LEFT_KEY)
+    if (raw === null) return FREE_PREVIEW_LIMIT
+    const parsed = Number.parseInt(raw, 10)
+    if (!Number.isFinite(parsed)) return FREE_PREVIEW_LIMIT
+    return Math.min(Math.max(parsed, 0), FREE_PREVIEW_LIMIT)
+  } catch {
+    return FREE_PREVIEW_LIMIT
+  }
 }
 
-export function consumeFreePreview(): void {
+/** Records what the server said after it served (or refused) a preview. */
+export function rememberPreviewState(previewId: string | null, previewsLeft: number | null): void {
   try {
-    localStorage.setItem(PREVIEW_KEY, String(freePreviewsUsed() + 1))
+    if (previewId) localStorage.setItem(PREVIEW_ID_KEY, previewId)
+    if (previewsLeft !== null) localStorage.setItem(PREVIEW_LEFT_KEY, String(previewsLeft))
   } catch {
-    // Private mode: the visitor simply gets the allowance again next time.
+    // Private mode: every open is a first open, and the server still decides.
+  }
+}
+
+export function markPreviewsExhausted(): void {
+  rememberPreviewState(null, 0)
+}
+
+/**
+ * Thrown when the free previews are spent. Extends the expiry error so the
+ * one handler that already opens the gate covers both.
+ */
+export class PortfolioPreviewExhaustedError extends PortfolioSessionExpiredError {
+  constructor(message = 'Preview limit reached. Please verify to keep watching.') {
+    super(message)
+    this.name = 'PortfolioPreviewExhaustedError'
   }
 }
