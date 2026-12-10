@@ -54,7 +54,11 @@ export async function fetchPortfolioViewerFromSupabase(
   // out a small number of previews against the id below before it refuses.
   const { data, error } = await supabase.functions.invoke('portfolio-viewer', {
     body: accessToken ? { itemId } : { itemId, previewId: getPreviewId() },
-    headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined,
+    headers: accessToken
+      ? { Authorization: `Bearer ${accessToken}` }
+      : // supabase-js fills Authorization with the anon key regardless, so
+        // say outright that this one is unverified and wants a preview.
+        { 'x-nsv-preview': '1' },
   })
 
   const payload = (data ?? null) as ViewerEdgeOk | ViewerEdgeErr | null

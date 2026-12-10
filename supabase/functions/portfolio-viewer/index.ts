@@ -148,9 +148,17 @@ Deno.serve(async (req) => {
     const supabase = createServiceClient()
 
     // A verified visitor is served as before, with no preview bookkeeping.
-    const token = readBearerToken(req)
+    //
+    // The client marks an unverified request explicitly rather than letting
+    // us read the absence of a bearer token: supabase-js always fills
+    // Authorization with the anon key, so "no token" never arrives here.
+    const wantsPreview = req.headers.get('x-nsv-preview') === '1'
     let session = null
-    if (token) {
+    if (!wantsPreview) {
+      const token = readBearerToken(req)
+      if (!token) {
+        return errorResponse('Access token required', 401)
+      }
       session = await verifyAccessToken(token)
       if (!session) {
         return errorResponse('Invalid or expired session. Please verify again.', 401)
