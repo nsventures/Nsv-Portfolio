@@ -23,10 +23,15 @@ export interface Credential {
 }
 
 export const CREDENTIALS: Credential[] = [
+  // Both of these have official artwork, and neither is free to take. The
+  // DPIIT circular treats the Startup India logo as protected proprietary
+  // material and gates website use behind written permission; the Ministry
+  // of MSME's logo policy needs Joint Secretary (SME) approval for anything
+  // outside its exempt categories. The files to use are the ones issued with
+  // your own recognition and Udyam certificates — not copies off the web.
   { label: 'Startup India Recognised' },
   { label: 'MSME / Udyam Registered' },
-  { label: 'Registered Trademark' },
-  // Not a certification: nobody issues a DPDP mark or keeps a registry, so
-  // this is a statement of practice and is worded as one.
-  { label: 'DPDP Act Compliant' },
+  // No logo exists for this one. A registered trademark is denoted by ®,
+  // which the NS Ventures wordmark already carries.
+  { label: 'Registered Trademark', detail: '®' },
 ]
