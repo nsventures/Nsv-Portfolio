@@ -63,7 +63,7 @@ export function Portfolio() {
   const sectionHeading = activeState
     ? `${mediaFilter === 'video' ? 'Real Estate Videos' : '360\u00b0 Virtual Tours'} in ${activeState}`
     : mediaFilter === 'video'
-      ? 'View Our Portfolio'
+      ? 'Our Portfolio'
       : '360\u00b0 Virtual Tours Portfolio'
 
   const columns = useGridColumns()
@@ -250,13 +250,6 @@ export function Portfolio() {
             <h2 className="font-display text-[1.8rem] font-bold tracking-tight text-navy sm:text-4xl md:text-[42px] lg:text-[46px]">
               {sectionHeading}
             </h2>
-            {/* Kept short enough to hold one line on a desktop width; it
-                still wraps on a phone, where one line is not possible. */}
-            <p className="mx-auto mt-3 text-sm leading-relaxed text-balance text-slate sm:text-base">
-              {mediaFilter === 'video'
-                ? `Films we have shot for developers ${activeState ? `in ${activeState}` : 'across India'}.`
-                : `Virtual tours of projects ${activeState ? `in ${activeState}` : 'across India'}.`}
-            </p>
           </div>
 
           <div className="relative z-20 mb-6 flex justify-center overflow-visible">
@@ -328,20 +321,9 @@ export function Portfolio() {
                 <span className="relative z-10">
                   {loadingMore ? 'Loading…' : 'Load more'}
                 </span>
-                {!loadingMore && (
-                  <svg viewBox="0 0 24 24" className="relative z-10 h-4 w-4" fill="none" aria-hidden>
-                    <path
-                      d="M12 5v14M5 12l7 7 7-7"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                )}
               </button>
               {remaining > 0 && (
-                <p className="text-xs text-slate-light tabular-nums">
+                <p className="text-base font-semibold text-navy tabular-nums sm:text-lg">
                   Showing {shown.length} of {total || items.length}
                 </p>
               )}

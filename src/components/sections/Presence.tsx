@@ -127,9 +127,6 @@ export function Presence() {
           <h2 className="font-display text-[1.8rem] font-bold tracking-tight text-navy sm:text-4xl md:text-[42px] lg:text-[46px]">
             Our Presence
           </h2>
-          <p className="mx-auto mt-3 text-sm leading-relaxed text-balance text-slate sm:text-base">
-            Six offices, shooting right across India.
-          </p>
         </div>
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">

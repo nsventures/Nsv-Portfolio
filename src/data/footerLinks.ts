@@ -1,7 +1,9 @@
 /**
  * Footer navigation, ported from the NS Ventures International site.
  *
- * The column shape is kept — three service columns, explore — but every
+ * Three service columns. The "Explore" column was dropped — its links all
+ * duplicated the company row underneath, which already carries Insights,
+ * Testimonials and FAQ. Every
  * service item now carries the `blogSlug` its article will live at once the
  * blog repo ships (see data/blog.ts for why the slugs are fixed now and not
  * later). `href` is where the link goes until then, so no item is ever a dead
@@ -76,19 +78,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     // lead to the contact form, which is where someone clicking "Marketing AI
     // Workflow" wants to end up anyway.
     links: TECH_TOPICS.map(([label, blogSlug]) => ({ label, blogSlug, href: '#contact' })),
-  },
-  {
-    title: 'Explore',
-    links: [
-      { label: 'Video Portfolio', href: '/videos' },
-      { label: 'Virtual Reality Tours', href: '/vr' },
-      // The blog needs a link from the site itself, not just the sitemap.
-      // Internal links are how authority reaches a page; a section reachable
-      // only by typing the URL earns nothing.
-      { label: 'Insights', href: '/blogs' },
-      { label: 'Client Testimonials', href: '#testimonials' },
-      { label: 'Frequently Asked Questions', href: '#faq' },
-    ],
   },
 ]
 

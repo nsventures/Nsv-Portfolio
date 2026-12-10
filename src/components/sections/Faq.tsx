@@ -130,9 +130,6 @@ export function Faq() {
           <h2 className="font-display text-[1.8rem] font-bold tracking-tight text-navy sm:text-4xl md:text-[42px] lg:text-[46px]">
             Frequently Asked Questions
           </h2>
-          <p className="mx-auto mt-3 text-sm leading-relaxed text-balance text-slate sm:text-base">
-            What developers ask us before a project begins.
-          </p>
         </div>
 
         <div className="grid w-full max-w-5xl grid-cols-1 items-start gap-2.5 lg:grid-cols-2 lg:gap-x-5 lg:gap-y-3">

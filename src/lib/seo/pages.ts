@@ -483,7 +483,7 @@ export function buildPageSeo(route: SeoRoute, context: SeoContext = {}): PageSeo
       description,
       robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
       h1: HERO_H1,
-      heading: 'View Our Portfolio',
+      heading: 'Our Portfolio',
       intro:
         'NS Ventures is a real estate content development company. We produce the marketing films, drone cinematography, 360° virtual tours and sales technology that property developers across India use to sell projects — work delivered from offices in Chandigarh, Delhi, Mumbai, Bengaluru, Hyderabad and Ahmedabad.',
       breadcrumbs: [crumbHome],
@@ -535,7 +535,7 @@ export function buildPageSeo(route: SeoRoute, context: SeoContext = {}): PageSeo
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       h1: HERO_H1,
       // Mirrors `sectionHeading` in components/sections/Portfolio.
-      heading: route.media === 'video' ? 'View Our Portfolio' : `${label} Portfolio`,
+      heading: route.media === 'video' ? 'Our Portfolio' : `${label} Portfolio`,
       intro:
         route.media === 'virtual-tour'
           ? 'Every virtual tour here was produced by NS Ventures for a live project: aerial and interior 360° tours, 3D walkthroughs, digital twins and augmented reality experiences, filterable by state and city.'

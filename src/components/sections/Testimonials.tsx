@@ -84,12 +84,8 @@ export function Testimonials() {
           style={rise(0)}
         >
           <h2 className="font-display text-[1.9rem] leading-[1.1] font-bold tracking-[-0.02em] text-balance text-navy sm:text-4xl lg:text-[44px]">
-            In their words, and in the news
+            Trusted by India&apos;s largest developers
           </h2>
-          {/* Short enough to hold one line at every width, phones included. */}
-          <p className="mx-auto mt-3 text-[14px] leading-relaxed text-balance text-slate sm:text-[15px]">
-            From the developers whose projects we shoot.
-          </p>
         </div>
 
         <div style={rise(120)} className="testimonial-marquee" data-no-drone-cursor>
@@ -111,9 +107,6 @@ export function Testimonials() {
           className="mx-auto mt-[clamp(28px,6vh,72px)] w-full max-w-[1440px] px-5 sm:px-10"
           style={rise(240)}
         >
-          <p className="mb-6 text-center text-[11px] font-semibold tracking-[0.18em] text-slate-light uppercase">
-            As featured in
-          </p>
           <ul className="grid grid-cols-3 items-center gap-x-5 gap-y-4 sm:gap-x-12 sm:gap-y-8 lg:grid-cols-6 lg:gap-x-10">
             {PRESS.map(({ name, file, href }) => (
               <li key={name} className="flex justify-center">

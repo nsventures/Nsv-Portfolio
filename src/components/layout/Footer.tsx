@@ -136,7 +136,9 @@ export function Footer({ onContactClick }: { onContactClick?: () => void }) {
 
         <div className="px-5 pt-14 pb-10 sm:px-8 md:px-12 lg:px-16 xl:px-20">
           <div className="mx-auto max-w-[1340px]">
-            <div className="grid grid-cols-2 gap-x-8 gap-y-9 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
+            {/* Three columns since Explore was dropped — a four-column grid would
+                leave a dead quarter on the right. */}
+            <div className="grid grid-cols-2 gap-x-8 gap-y-9 sm:grid-cols-3 lg:gap-x-14">
               {FOOTER_COLUMNS.map(({ title, links }) => (
                 <div data-reveal key={title} className="flex min-w-0 flex-col">
                   <p className="text-[11px] font-semibold tracking-[0.16em] text-cyan uppercase">
