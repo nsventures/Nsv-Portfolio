@@ -211,8 +211,6 @@ export function Portfolio() {
 
   const shown = items.slice(0, visibleCount)
   const revealedFrom = revealedFromRef.current
-  const knownTotal = total || items.length
-  const remaining = Math.max(knownTotal - shown.length, 0)
   const canLoadMore = shown.length < items.length || hasMore
 
   const showMoreRows = useCallback(() => {
@@ -322,11 +320,6 @@ export function Portfolio() {
                   {loadingMore ? 'Loading…' : 'Load more'}
                 </span>
               </button>
-              {remaining > 0 && (
-                <p className="text-sm font-medium text-slate tabular-nums">
-                  Showing {shown.length} of {total || items.length}
-                </p>
-              )}
             </div>
           )}
         </div>

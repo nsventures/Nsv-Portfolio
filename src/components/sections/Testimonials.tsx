@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { cn } from '../../lib/utils'
 import { clientLogoSrc } from '../../data/clientLogos'
 import { PRESS } from '../../data/press'
 import { TESTIMONIALS, type Testimonial } from '../../data/testimonials'
@@ -29,9 +30,17 @@ function QuoteCard({ quote, name, role, company, logo, clientLogo }: Testimonial
         alt={company}
         loading="lazy"
         decoding="async"
-        className={`h-8 w-auto object-contain object-left sm:h-12${
-          clientLogo ? ' mix-blend-multiply' : ''
-        }`}
+        // Sized so the wordmark inside a logo stays readable — at 48px a
+        // two-line mark like Merlin Group loses its text entirely.
+        //
+        // Built with cn, not a template literal: Tailwind finds classes by
+        // scanning the source text, and `sm:h-16${...}` with the
+        // interpolation butted against it is not recognised as a candidate,
+        // so the rule is never generated and the class does nothing.
+        className={cn(
+          'h-11 w-auto object-contain object-left sm:h-16',
+          clientLogo && 'mix-blend-multiply',
+        )}
       />
       <svg
         viewBox="0 0 24 24"

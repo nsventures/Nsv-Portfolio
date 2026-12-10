@@ -41,14 +41,6 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Congratulations and thank you for delivering 25,000 short videos for the OYO app. The team across India was amazing, and the editors played a critical role. We sincerely thank everyone at NS Ventures and Prateek.",
-    name: "Ramit",
-    company: "OYO",
-    logo: "oyo.png",
-    role: "Content Head",
-  },
-  {
-    quote:
       "Prateek leads content creation for all M3M and Smart World projects across North India. His dedication and the team's performance are nothing short of outstanding. Thank you Team NS Ventures for making every campaign shine.",
     name: "Jyotsna Chauhan",
     company: "M3M",
