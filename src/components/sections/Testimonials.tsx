@@ -104,7 +104,7 @@ export function Testimonials() {
 
       <div ref={rootRef} className="relative">
         <div
-          className="mx-auto mb-[clamp(28px,5vh,56px)] max-w-[1440px] px-5 text-center sm:px-10"
+          className="mx-auto mb-[clamp(48px,8vh,96px)] max-w-[1440px] px-5 text-center sm:px-10"
           style={rise(0)}
         >
           <h2 className="font-display text-[1.9rem] leading-[1.1] font-bold tracking-[-0.02em] text-balance text-navy sm:text-4xl lg:text-[44px]">
@@ -128,7 +128,7 @@ export function Testimonials() {
             because both answer the same question — can this company be
             trusted with the project. */}
         <div
-          className="mx-auto mt-[clamp(28px,6vh,72px)] w-full max-w-[1440px] px-5 sm:px-10"
+          className="mx-auto mt-[clamp(56px,10vh,120px)] w-full max-w-[1440px] px-5 sm:px-10"
           style={rise(240)}
         >
           <ul className="grid grid-cols-3 items-center gap-x-5 gap-y-4 sm:gap-x-12 sm:gap-y-8 lg:grid-cols-6 lg:gap-x-10">
