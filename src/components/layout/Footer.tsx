@@ -40,7 +40,7 @@ function FooterLink({
   size?: 'sm' | 'md'
 }) {
   const className = `group relative inline-block w-fit max-w-full py-2 leading-[1.45] text-white/65 no-underline transition-colors duration-300 ease-out hover:text-white ${
-    size === 'md' ? 'text-[15px]' : 'text-[14.5px]'
+    size === 'md' ? 'text-[16px]' : 'text-[15.5px]'
   }`
 
   const rule = (
@@ -96,8 +96,7 @@ export function Footer() {
                   <p className="text-[12.5px] font-semibold tracking-[0.16em] text-cyan uppercase">
                     {title}
                   </p>
-                  <span aria-hidden className="mt-3 h-px w-7 bg-white/20" />
-                  <ul className="mt-3 flex flex-col gap-1 sm:mt-4 sm:gap-2.5">
+                  <ul className="mt-4 flex flex-col gap-1 sm:mt-5 sm:gap-2.5">
                     {links.map((link) => renderLink(link))}
                   </ul>
                 </div>
@@ -120,7 +119,7 @@ export function Footer() {
                           title={label}
                           loading="lazy"
                           decoding="async"
-                          className={cn('w-auto object-contain', height ?? 'h-7 sm:h-8')}
+                          className={cn('w-auto object-contain', height ?? 'h-11 sm:h-[3.25rem]')}
                         />
                       </span>
                     ) : (

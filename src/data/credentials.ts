@@ -21,12 +21,8 @@ export interface Credential {
   /** Registration or certificate number, where there is one worth showing. */
   detail?: string
   /**
-   * Height classes for the artwork.
-   *
-   * One height for every badge does not work here: the Startup India mark is
-   * a single word and reads fine small, while the MSME mark stacks three
-   * lines of text and turns to mush at the same size. Sized per logo so the
-   * *text inside them* ends up comparable, which is what the eye judges.
+   * Height classes for the artwork, where one badge needs to differ.
+   * Left unset they all share the footer's default, so the plates sit level.
    */
   height?: string
 }
@@ -39,6 +35,6 @@ export const CREDENTIALS: Credential[] = [
   // Both ship as dark artwork on transparent, so the footer sets them on a
   // white plate rather than recolouring them. Repainting a government
   // emblem to suit a dark background is not a change anyone gets to make.
-  { label: 'Startup India Recognised', file: 'startup-india.png', height: 'h-7 sm:h-8' },
-  { label: 'MSME / Udyam Registered', file: 'msme-udyam.png', height: 'h-11 sm:h-[3.25rem]' },
+  { label: 'Startup India Recognised', file: 'startup-india.png' },
+  { label: 'MSME / Udyam Registered', file: 'msme-udyam.png' },
 ]
