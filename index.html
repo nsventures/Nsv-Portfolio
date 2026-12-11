@@ -53,6 +53,14 @@
          connection saves a DNS + TLS round trip on the LCP path. -->
     <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
     <link rel="dns-prefetch" href="%VITE_SUPABASE_URL%" />
+    <!-- The video player lives on YouTube. Without these the browser does a
+         fresh DNS lookup, TCP handshake and TLS negotiation to three hosts
+         at the moment someone opens a video, which is dead time before a
+         single byte of the player arrives. -->
+    <link rel="preconnect" href="https://www.youtube.com" />
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    <link rel="dns-prefetch" href="https://s.ytimg.com" />
   </head>
   <body>
     <div id="root"></div>
