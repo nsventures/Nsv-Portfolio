@@ -114,7 +114,7 @@ export function Testimonials() {
           style={rise(0)}
         >
           <h2 className="font-display text-[1.9rem] leading-[1.1] font-bold tracking-[-0.02em] text-balance text-navy sm:text-4xl lg:text-[44px]">
-            In their words, and in the news
+            In their words, in the news
           </h2>
         </div>
 

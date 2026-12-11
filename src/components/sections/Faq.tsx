@@ -142,7 +142,7 @@ export function Faq() {
           to fill, which would crop the buildings off.
           aria-hidden and muted: decoration, and a background clip that could
           make noise would be worse than no clip. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 select-none">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 hidden select-none sm:block">
         <video
           ref={loopRef}
           className="faq-brand-loop h-auto w-full"
@@ -164,7 +164,7 @@ export function Faq() {
           padding below is sized from that rather than guessed. */}
       <div
         ref={rootRef}
-        className="relative flex flex-col items-center justify-center px-5 pt-[clamp(36px,6vh,64px)] pb-[clamp(190px,21vw,380px)] sm:px-8 md:px-12 lg:px-20 xl:px-28"
+        className="relative flex flex-col items-center justify-center px-5 pt-[clamp(36px,6vh,64px)] pb-10 sm:pb-[clamp(190px,21vw,380px)] sm:px-8 md:px-12 lg:px-20 xl:px-28"
       >
         <div className="mb-7 max-w-3xl text-center md:mb-9">
           <h2 className="font-display text-[1.8rem] font-bold tracking-tight text-navy sm:text-4xl md:text-[42px] lg:text-[46px]">

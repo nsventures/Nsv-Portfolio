@@ -150,18 +150,24 @@ export function Hero() {
       className="relative flex min-h-0 overflow-hidden bg-white sm:min-h-[min(100svh,58rem)]"
       aria-label="Hero"
     >
-      {/* Brand wash: blue from the left edge, carrying past the centre before it clears. */}
+      {/* Brand wash: blue from the left edge, carrying past the centre
+          before it clears.
+
+          Desktop only. The gradient is sized for a wide frame; on a phone
+          the same stops compress into a screen-filling blue field behind
+          the headline, which is not what it was drawn for. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan/35 from-0% via-cyan/16 via-35% to-transparent to-70%"
+        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-cyan/35 from-0% via-cyan/16 via-35% to-transparent to-70% sm:block"
       />
-      {/* Washes back out to white before the logo strip, whose tiles are opaque white. */}
+      {/* Washes back out to white before the logo strip, whose tiles are
+          opaque white. Paired with the wash above, so it goes with it. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-40% via-white/80 via-58% to-white to-68%"
+        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-transparent from-40% via-white/80 via-58% to-white to-68% sm:block"
       />
 
-      <div className="relative z-10 flex w-full min-w-0 flex-col justify-center max-w-[1700px] mx-auto px-5 sm:px-6 lg:px-10 pt-60 pb-6 sm:pt-[clamp(6.25rem,14.5vh,11.5rem)] sm:pb-[clamp(1.25rem,3vh,2.75rem)]">
+      <div className="relative z-10 flex w-full min-w-0 flex-col justify-center max-w-[1700px] mx-auto px-5 sm:px-6 lg:px-10 pt-28 pb-6 sm:pt-[clamp(6.25rem,14.5vh,11.5rem)] sm:pb-[clamp(1.25rem,3vh,2.75rem)]">
         {/* Not animated in. This is the Largest Contentful Paint element, and
             an entrance animation meant it did not paint until React had
             mounted and the tween had run — 5.3s to 3.8s on throttled mobile
