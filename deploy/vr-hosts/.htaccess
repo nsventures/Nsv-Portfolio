@@ -1,0 +1,33 @@
+# NS Ventures — keep virtual tours out of search results
+#
+# Add to the document root of each host that serves tours:
+# nsventures.in, nsventures.tech, nsventures.online, nsventures.link.
+#
+# This is the whole thing. It does not gate access, does not expire links,
+# and does not touch the tours themselves — a link you send still works, for
+# as long as you like. All it does is tell search engines not to list them.
+#
+# Why that matters: the portfolio asks a visitor to verify before showing
+# them work. If the tours are also sitting in Google, someone can search
+# their way straight to one and never see the site, the gate or the enquiry
+# form. The gate is lead capture, and this stops it being walked around.
+#
+# Merge into the existing .htaccess rather than replacing it. On a WordPress
+# host put this ABOVE the "# BEGIN WordPress" block.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Mark requests that are inside an actual Pano2VR tour. The test is
+  # whether the folder holds pano2vr_player.js, which is what makes this
+  # safe to drop at the root of nsventures.in — WordPress owns most of the
+  # top-level folders there and none of them match.
+  RewriteCond %{DOCUMENT_ROOT}/$1/pano2vr_player.js -f
+  RewriteRule ^([^/]+)/ - [E=NSV_TOUR:1]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # noindex removes it from the index; noarchive stops the cached copy;
+  # nofollow keeps crawlers from walking deeper into the tour's assets.
+  Header set X-Robots-Tag "noindex, nofollow, noarchive" env=NSV_TOUR
+</IfModule>
