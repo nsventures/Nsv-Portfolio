@@ -240,13 +240,6 @@ export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
             </button>
           </div>
         </div>
-
-        <div
-          className="flex w-full items-center justify-center gap-3 md:hidden"
-          aria-label="Social media links"
-        >
-          <SocialIconRow sizeClassName="h-8 w-8" iconClassName="h-4 w-4" />
-        </div>
       </nav>
     </header>
   )

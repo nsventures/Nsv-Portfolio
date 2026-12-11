@@ -167,22 +167,22 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-transparent from-40% via-white/80 via-58% to-white to-68% sm:block"
       />
 
-      <div className="relative z-10 flex w-full min-w-0 flex-col justify-center max-w-[1700px] mx-auto px-5 sm:px-6 lg:px-10 pt-28 pb-6 sm:pt-[clamp(6.25rem,14.5vh,11.5rem)] sm:pb-[clamp(1.25rem,3vh,2.75rem)]">
+      <div className="relative z-10 flex w-full min-w-0 flex-col justify-center max-w-[1700px] mx-auto px-5 sm:px-6 lg:px-10 pt-24 pb-6 sm:pt-[clamp(6.25rem,14.5vh,11.5rem)] sm:pb-[clamp(1.25rem,3vh,2.75rem)]">
         {/* Not animated in. This is the Largest Contentful Paint element, and
             an entrance animation meant it did not paint until React had
             mounted and the tween had run — 5.3s to 3.8s on throttled mobile
             just from dropping it. */}
         <h1
-          className="font-display w-full min-w-0 text-balance text-center text-[clamp(2.5rem,10vw,4.75rem)] font-bold text-navy leading-[1.1] sm:text-[clamp(2rem,6.3vw,4.75rem)] lg:text-[clamp(2.25rem,5.8vw,4.5rem)]"
+          className="font-display w-full min-w-0 text-balance text-center text-[clamp(2.1rem,9.2vw,4.75rem)] font-bold text-navy leading-[1.1] sm:text-[clamp(2rem,6.3vw,4.75rem)] lg:text-[clamp(2.25rem,5.8vw,4.5rem)]"
         >
           <span className="block sm:whitespace-nowrap">India&apos;s Largest Real Estate</span>
           <span className="block text-cyan">Content Development Company</span>
         </h1>
 
-        <HeroStats className="mt-7 sm:mt-[clamp(1.5rem,4vh,2.5rem)]" />
+        <HeroStats className="mt-5 sm:mt-[clamp(1.5rem,4vh,2.5rem)]" />
 
         <div
-          className="mx-auto mt-8 grid w-full min-w-0 max-w-[22rem] grid-cols-2 gap-3.5 sm:mt-[clamp(1.25rem,3.4vh,2.75rem)] sm:flex sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4 lg:gap-6 xl:gap-8"
+          className="mx-auto mt-6 grid w-full min-w-0 max-w-[22rem] grid-cols-2 gap-3.5 sm:mt-[clamp(1.25rem,3.4vh,2.75rem)] sm:flex sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4 lg:gap-6 xl:gap-8"
         >
           <MagneticButton
             size="xl"
@@ -216,7 +216,7 @@ export function Hero() {
           </MagneticButton>
         </div>
         
-        <div className="mt-12 sm:mt-[clamp(1.75rem,4vh,5rem)]">
+        <div className="mt-6 sm:mt-[clamp(1.75rem,4vh,5rem)]">
           <ClientLogoMarquee className="logo-marquee--bleed" />
         </div>
       </div>

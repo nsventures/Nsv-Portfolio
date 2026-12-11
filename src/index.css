@@ -607,7 +607,7 @@ body.portfolio-modal-open .logo-marquee-track {
 }
 
 .logo-marquee-item {
-  --logo-base: 5.225rem;
+  --logo-base: 4.1rem;
   --logo-h: calc(var(--logo-base) * var(--logo-scale, 1));
   /* Files carry different amounts of empty space around the mark, so a fixed
      gap between images is not a fixed gap between marks — and the gap between
@@ -626,6 +626,19 @@ body.portfolio-modal-open .logo-marquee-track {
 .logo-marquee-img {
   height: var(--logo-h);
   width: auto;
+}
+
+/* On a phone the strip has to clear the fold alongside the headline, the
+   stats and three CTAs, so the breathing room around it is trimmed rather
+   than the logos themselves. */
+@media (max-width: 639px) {
+  .logo-marquee {
+    padding-block: 0.75rem;
+  }
+
+  .logo-marquee-track + .logo-marquee-track {
+    margin-top: 1rem;
+  }
 }
 
 @media (min-width: 640px) {
