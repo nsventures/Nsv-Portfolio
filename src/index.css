@@ -611,8 +611,8 @@ body.portfolio-modal-open .logo-marquee-track {
   align-items: center;
   /* Mark to mark, not box to box — the items carry negative margins that
      cancel whatever padding each file bakes in. */
-  gap: 7rem;
-  padding-right: 7rem;
+  gap: 8.25rem;
+  padding-right: 8.25rem;
   margin: 0;
   list-style: none;
 }
