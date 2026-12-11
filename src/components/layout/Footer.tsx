@@ -109,10 +109,10 @@ export function Footer() {
                 as deliberate rather than broken. */}
             <div data-reveal className="mt-12 border-b border-white/10 pb-7">
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                {CREDENTIALS.map(({ label, file, detail, height }) => (
+                {CREDENTIALS.map(({ label, file, detail, height, plate }) => (
                   <li key={label}>
                     {file ? (
-                      <span className="inline-flex items-center rounded-lg bg-white px-3 py-2">
+                      <span className={cn('inline-flex items-center rounded-lg bg-white', plate ?? 'px-3 py-2')}>
                         <img
                           src={`${import.meta.env.BASE_URL}credentials/${file}`}
                           alt={label}

@@ -25,6 +25,15 @@ export interface Credential {
    * Left unset they all share the footer's default, so the plates sit level.
    */
   height?: string
+  /**
+   * Padding classes for the white plate behind the artwork.
+   *
+   * A square mark set to the same height as a wide wordmark reads much
+   * smaller, because the eye compares area rather than height. Trading the
+   * plate's padding for image height lets a square mark fill its plate while
+   * the plates themselves stay the same height and sit level.
+   */
+  plate?: string
 }
 
 export const CREDENTIALS: Credential[] = [
@@ -41,5 +50,13 @@ export const CREDENTIALS: Credential[] = [
   // of Hindi and English. At the height these badges run, that text is a
   // grey smudge, so the file here is the emblem cropped out of it. Nothing
   // is redrawn or recoloured -- it is the official mark, cropped.
-  { label: 'Trademark Registered', file: 'ip-india.png' },
+  // Square, so it needs the height the wordmarks spend on side-to-side room
+  // to carry the same weight. The padding gives way by exactly as much as
+  // the image grows, so every plate stays the same height.
+  {
+    label: 'Trademark Registered',
+    file: 'ip-india.png',
+    height: 'h-11 sm:h-[3.25rem]',
+    plate: 'px-2.5 py-0.5',
+  },
 ]
