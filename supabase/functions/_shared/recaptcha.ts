@@ -1,28 +1,42 @@
 /**
  * Verify a Google reCAPTCHA v3 token with Google's siteverify API.
- * If RECAPTCHA_SECRET_KEY is unset, verification is skipped (local/dev convenience).
- * Localhost / 127.0.0.1 origins skip verification (local Vite → cloud edges).
+ *
+ * This fails closed. Both earlier escape hatches were openings:
+ *
+ *   - the localhost skip read Origin and Referer, which are headers the
+ *     caller writes. Anyone could send `Origin: http://localhost:5173` and
+ *     walk past the captcha on every function that uses this;
+ *   - a missing RECAPTCHA_SECRET_KEY turned verification off silently, so
+ *     one fat-fingered secret rotation would have opened the forms without
+ *     anything visibly breaking.
+ *
+ * Local work now needs a decision on the server, not a header: set
+ * RECAPTCHA_ALLOW_LOCAL_SKIP=true on the dev project. Production never sets
+ * it, so no header can reach that branch.
  *
  * Optional env:
  *   RECAPTCHA_MIN_SCORE — default 0.5 (0.0 = bot, 1.0 = human)
- *   RECAPTCHA_FORCE — set to "true" to require captcha even on localhost
+ *   RECAPTCHA_ALLOW_LOCAL_SKIP — dev projects only: trust a local Origin
  */
 export async function verifyRecaptchaV3(
   token: string | null | undefined,
   expectedAction?: string,
   req?: Request,
 ): Promise<{ ok: true; score?: number } | { ok: false; error: string }> {
-  const force = Deno.env.get('RECAPTCHA_FORCE')?.trim() === 'true'
-  if (!force && req && isLocalDevOrigin(req)) {
-    console.warn('[recaptcha] skipping verification for local origin')
+  // Only a project that has opted in may trust the caller's own headers.
+  const allowLocalSkip = Deno.env.get('RECAPTCHA_ALLOW_LOCAL_SKIP')?.trim() === 'true'
+  if (allowLocalSkip && req && isLocalDevOrigin(req)) {
+    console.warn('[recaptcha] skipping verification: local origin, skip enabled')
     return { ok: true }
   }
 
   const secret = Deno.env.get('RECAPTCHA_SECRET_KEY')?.trim() ?? ''
 
   if (!secret) {
-    console.warn('[recaptcha] RECAPTCHA_SECRET_KEY not set — skipping verification')
-    return { ok: true }
+    // Refuse rather than wave it through: a missing secret is a deployment
+    // fault, and the quiet version of this is an open form.
+    console.error('[recaptcha] RECAPTCHA_SECRET_KEY is not set — refusing')
+    return { ok: false, error: 'Security check unavailable. Please try again later.' }
   }
 
   const trimmed = token?.trim() ?? ''
@@ -73,6 +87,11 @@ export async function verifyRecaptchaV3(
   return { ok: true, score }
 }
 
+/**
+ * Both headers below are written by the caller and prove nothing. This is
+ * only ever reached behind RECAPTCHA_ALLOW_LOCAL_SKIP, which production
+ * does not set.
+ */
 function isLocalDevOrigin(req: Request): boolean {
   const origin = req.headers.get('origin') ?? ''
   if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) return true

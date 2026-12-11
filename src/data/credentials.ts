@@ -37,4 +37,9 @@ export const CREDENTIALS: Credential[] = [
   // emblem to suit a dark background is not a change anyone gets to make.
   { label: 'Startup India Recognised', file: 'startup-india.png' },
   { label: 'MSME / Udyam Registered', file: 'msme-udyam.png' },
+  // The supplied artwork was the full IP India lockup: emblem over two lines
+  // of Hindi and English. At the height these badges run, that text is a
+  // grey smudge, so the file here is the emblem cropped out of it. Nothing
+  // is redrawn or recoloured -- it is the official mark, cropped.
+  { label: 'Trademark Registered', file: 'ip-india.png' },
 ]
