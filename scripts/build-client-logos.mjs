@@ -7,34 +7,10 @@
  * FEATURED names go in the marquee's top row at a larger size; everything else
  * fills the second row. Match is on the file name, case/spacing-insensitive.
  */
-import { readdirSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 
 const DIR = 'public/Client Logos'
 const OUT = 'src/data/clientLogos.ts'
-
-/**
- * Vertical lockups -- a mark stacked over a wordmark, sometimes over a
- * tagline.
- *
- * Every logo in the strip is drawn at one height, which is what stops a wide
- * wordmark from dwarfing everything else. The side effect is that a tall
- * lockup can only ever be as wide as its own proportions allow, so it reads
- * as a fraction of the area a horizontal logo gets even though both are the
- * same height. These are given more height to put the ink back in balance.
- *
- * Match is on the file name, case and spacing insensitive, same as FEATURED.
- */
-const TALL = [
-  'Prestige Group',
-  'Prestige Avon',
-  'Prestige Palm Court',
-  'Prestige Suncrest',
-  'Dream Land',
-  'Saatori',
-  'Sterlitee',
-  'Experion Virsa',
-  'August',
-]
 
 /** Exactly the brands asked for, in the order they should appear. */
 const FEATURED = [
@@ -166,11 +142,22 @@ function spreadByBrand(list) {
 
 const rest = spreadByBrand(files.filter((f) => !featuredSet.has(f)))
 
-const tallSet = new Set(TALL.map(key))
+/**
+ * How much each logo is drawn up by so they all read at one size. Produced by
+ * measure-logo-scales.mjs -- re-run that after adding or replacing a logo.
+ */
+let SCALES = {}
+try {
+  SCALES = JSON.parse(readFileSync('scripts/logo-scales.json', 'utf8'))
+} catch {
+  console.warn('no scripts/logo-scales.json — run measure-logo-scales.mjs')
+}
+
 const row = (file) => {
   const name = file.replace(/\.[^.]+$/, '')
-  const tall = tallSet.has(key(name)) ? ', tall: true' : ''
-  return `  { name: ${JSON.stringify(name)}, file: ${JSON.stringify(file)}${tall} },`
+  const s = SCALES[file]
+  const scale = s && s > 1.02 ? `, scale: ${s}` : ''
+  return `  { name: ${JSON.stringify(name)}, file: ${JSON.stringify(file)}${scale} },`
 }
 
 writeFileSync(
@@ -182,8 +169,13 @@ writeFileSync(
 export interface ClientLogo {
   name: string
   file: string
-  /** A vertical lockup: drawn taller so its ink matches a wide wordmark's. */
-  tall?: boolean
+  /**
+   * Height multiplier so every logo reads at one size. A tall lockup covers
+   * less area than a wide wordmark at the same height, and a finely drawn
+   * mark reads lighter than a heavy one at the same size; both are lifted.
+   * Measured, not guessed -- see scripts/measure-logo-scales.mjs.
+   */
+  scale?: number
 }
 
 /** Major builders — the marquee's top row, shown larger. */

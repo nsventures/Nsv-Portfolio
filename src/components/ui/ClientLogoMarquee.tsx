@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 
-import { cn } from '../../lib/utils'
 
 import {
   FEATURED_CLIENT_LOGOS,
@@ -68,16 +68,11 @@ function MarqueeRow({
                 loading="lazy"
                 decoding="async"
                 onError={() => onMissing(logo.file)}
-                // Both rows at one size, so no logo dwarfs another. Vertical
-                // lockups get a third more height: at a shared height they can
-                // only be as wide as their own proportions allow, which leaves
-                // them reading as a fraction of a wide wordmark's area.
-                className={cn(
-                  'w-auto object-contain mix-blend-multiply transition-transform duration-300 ease-out hover:scale-125',
-                  logo.tall
-                    ? 'h-[7rem] sm:h-[clamp(6.25rem,15.3vh,10rem)]'
-                    : 'h-[5.25rem] sm:h-[clamp(4.75rem,11.5vh,7.5rem)]',
-                )}
+                // One base height for all of them, lifted per logo by the
+                // measured multiplier so a tall lockup or a finely drawn
+                // wordmark does not read half the size of a heavy one.
+                style={logo.scale ? ({ '--logo-scale': logo.scale } as CSSProperties) : undefined}
+                className="logo-marquee-img object-contain mix-blend-multiply transition-transform duration-300 ease-out hover:scale-125"
               />
             </li>
           ))}
