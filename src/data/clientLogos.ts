@@ -51,7 +51,7 @@ export const FEATURED_CLIENT_LOGOS: ClientLogo[] = [
   { name: "Square Yards", file: "Square Yards.webp", padLeft: 0.172, padRight: 0.161 },
   { name: "Housing.com", file: "Housing.com.webp", scale: 1.21, padLeft: 0.172, padRight: 0.161 },
   { name: "REA Group", file: "REA Group.webp", scale: 1.03, padLeft: 0.172, padRight: 0.161 },
-  { name: "99acres", file: "99acres.webp", scale: 1.42, padLeft: 0.667, padRight: 0.655 },
+  { name: "99acres", file: "99acres.webp", padLeft: 0.667, padRight: 0.655 },
   { name: "Magicbricks", file: "Magicbricks.webp", scale: 1.15, padLeft: 0.172, padRight: 0.161 },
   { name: "Bestech", file: "Bestech.webp", scale: 1.11, padLeft: 0.172, padRight: 0.161 },
   { name: "L&T Realty", file: "L&T Realty.webp", scale: 1.19, padLeft: 0.149, padRight: 0.149 },

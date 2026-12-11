@@ -106,6 +106,20 @@ function measure(path) {
  * be wrong -- the Prestige logos run from a narrow vertical lockup to a wide
  * wordmark, and they need different multipliers for exactly that reason.
  */
+/**
+ * Hand-set multipliers, for the cases measurement reads wrong.
+ *
+ * The three measures all assume a logo is line work on a clear ground. A
+ * solid tile breaks that: 99acres is white type reversed out of a filled
+ * blue square, so it inks heavily, fills its box completely, and still gets
+ * pushed up by the width term because a square is narrow. On screen it then
+ * reads as a slab next to everything else. 1 leaves it at the base height,
+ * which is plenty for a shape that solid.
+ */
+const OVERRIDES = {
+  '99acres.webp': 1,
+}
+
 const SAME_LOCKUP = [
   ['Homeland Regalia.webp', 'Homeland Infinia.webp'],
 ]
@@ -129,7 +143,7 @@ for (const m of measured) {
     Math.sqrt(tInk / m.ink),
     Math.sqrt(tWidth / m.w),
   )
-  const clamped = Math.min(MAX_SCALE, Math.max(1, s))
+  const clamped = OVERRIDES[m.file] ?? Math.min(MAX_SCALE, Math.max(1, s))
   // In units of the element's own height, so one number survives every
   // breakpoint and every scale multiplier.
   const ml = Number((m.canvasRatio * m.left).toFixed(3))
