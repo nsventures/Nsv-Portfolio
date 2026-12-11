@@ -159,7 +159,7 @@ export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
         'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
         scrolled
           ? 'bg-navy/40 backdrop-blur-xl border-b border-white/20 py-2.5 sm:py-3.5 shadow-sm shadow-navy/5'
-          : 'bg-transparent py-5 sm:py-7 lg:py-9',
+          : 'bg-transparent py-7 sm:py-10 lg:py-12',
       )}
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
