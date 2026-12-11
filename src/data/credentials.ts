@@ -45,7 +45,18 @@ export const CREDENTIALS: Credential[] = [
   // white plate rather than recolouring them. Repainting a government
   // emblem to suit a dark background is not a change anyone gets to make.
   { label: 'Startup India Recognised', file: 'startup-india.png' },
-  { label: 'MSME / Udyam Registered', file: 'msme-udyam.png' },
+  // The square MSME mark, not the wide ministry wordmark: at badge height
+  // the wordmark's three lines of type were a smudge. Two changes to the
+  // file, both for legibility at 52px and neither touching the mark itself:
+  // it arrived as a JPEG on a grey ground, so the ground is lifted to white
+  // to sit on the plate, and the two lines of fine print under the wordmark
+  // are cropped off, since they only ever rendered as grey texture.
+  {
+    label: 'MSME / Udyam Registered',
+    file: 'msme.png',
+    height: 'h-11 sm:h-[3.25rem]',
+    plate: 'px-2.5 py-0.5',
+  },
   // The supplied artwork was the full IP India lockup: emblem over two lines
   // of Hindi and English. At the height these badges run, that text is a
   // grey smudge, so the file here is the emblem cropped out of it. Nothing
