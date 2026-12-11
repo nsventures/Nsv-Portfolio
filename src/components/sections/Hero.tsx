@@ -183,7 +183,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-40% via-white/80 via-58% to-white to-68%"
       />
 
-      <div className="relative z-10 flex w-full min-w-0 flex-col justify-center max-w-[1700px] mx-auto px-5 sm:px-6 lg:px-10 pt-64 pb-6 sm:pt-[clamp(7.5rem,17vh,13.5rem)] sm:pb-[clamp(1.25rem,3vh,2.75rem)]">
+      <div className="relative z-10 flex w-full min-w-0 flex-col justify-center max-w-[1700px] mx-auto px-5 sm:px-6 lg:px-10 pt-60 pb-6 sm:pt-[clamp(6.25rem,14.5vh,11.5rem)] sm:pb-[clamp(1.25rem,3vh,2.75rem)]">
         <motion.h1
           custom={1}
           initial="hidden"
