@@ -318,9 +318,42 @@ function shellFor(page, seo) {
     )
   }
 
+  // The shell is what paints before React arrives, so it is styled to put
+  // the real headline on screen at roughly its final size and position.
+  //
+  // Unstyled, it painted a small default-serif h1 and the browser went on
+  // waiting for React to render the actual hero — which made the hero
+  // headline the Largest Contentful Paint and pinned LCP to however long the
+  // bundle took. On throttled mobile that was 5.2s, 91% of it render delay
+  // with the network already idle. Styling the shell moves that paint to
+  // first paint instead.
+  //
+  // Everything is inline and scoped to #seo-shell: it must not depend on the
+  // stylesheet (which is render-blocking) and it is removed at hydration, so
+  // it can leak nothing into the app's own styles. The sizes track the hero's
+  // clamp() so the swap does not shift layout.
+  const shellCss = [
+    // Matched to the hero's own type and spacing, deliberately and exactly.
+    // If the shell paints a smaller headline than React later renders, the
+    // browser treats React's as a new, larger paint and LCP jumps to it; the
+    // point is for the first paint to already be the largest one.
+    '#seo-shell{max-width:1700px;margin:0 auto;padding:15rem 1.25rem 1.5rem;text-align:center;',
+    'font-family:"Plus Jakarta Sans Variable","Plus Jakarta Sans",system-ui,sans-serif}',
+    '#seo-shell h1{margin:0;font-weight:700;line-height:1.1;text-wrap:balance;color:#002d54;',
+    'font-size:clamp(2.5rem,10vw,4.75rem)}',
+    '@media(min-width:640px){#seo-shell{padding:clamp(6.25rem,14.5vh,11.5rem) 1.5rem 0}',
+    '#seo-shell h1{font-size:clamp(2rem,6.3vw,4.75rem)}}',
+    '@media(min-width:1024px){#seo-shell{padding-left:2.5rem;padding-right:2.5rem}',
+    '#seo-shell h1{font-size:clamp(2.25rem,5.8vw,4.5rem)}}',
+    // Everything else the shell carries is for crawlers, not for this one
+    // paint. Visible, it would be a wall of text that shifts when React
+    // replaces it.
+    '#seo-shell>:not(h1):not(style){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}',
+  ].join('')
+
   // The markers let a re-run recognise and strip its own previous output —
   // `#root` has nested divs, so nothing short of a delimiter is reliable.
-  return `<!--seo-shell--><div id="seo-shell">\n      ${parts.join(
+  return `<!--seo-shell--><div id="seo-shell"><style>${shellCss}</style>\n      ${parts.join(
     '\n      ',
   )}\n    </div><!--/seo-shell-->`
 }

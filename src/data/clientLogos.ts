@@ -54,12 +54,12 @@ export const FEATURED_CLIENT_LOGOS: ClientLogo[] = [
   { name: "99acres", file: "99acres.webp", padLeft: 0.667, padRight: 0.655 },
   { name: "Magicbricks", file: "Magicbricks.webp", scale: 1.15, padLeft: 0.172, padRight: 0.161 },
   { name: "Bestech", file: "Bestech.webp", scale: 1.11, padLeft: 0.172, padRight: 0.161 },
-  { name: "L&T Realty", file: "L&T Realty.webp", scale: 1.19, padLeft: 0.149, padRight: 0.149 },
-  { name: "Sushma", file: "Sushma.webp", scale: 1.06, padLeft: 0.172, padRight: 0.161 },
+  { name: "L&T Realty", file: "L&T Realty.webp", scale: 1.2, padLeft: 0.149, padRight: 0.149 },
+  { name: "Sushma", file: "Sushma.webp", scale: 1.07, padLeft: 0.172, padRight: 0.161 },
   { name: "GHP Group", file: "GHP Group.webp", scale: 1.23, padLeft: 0.506, padRight: 0.494 },
   { name: "American Express", file: "American Express.webp", scale: 1.4, padLeft: 0.644, padRight: 0.655 },
-  { name: "Urbanrise", file: "Urbanrise.webp", scale: 1.12, padLeft: 0.172, padRight: 0.161 },
-  { name: "Unity Group", file: "Unity Group.webp", scale: 1.04, padLeft: 0.172, padRight: 0.161 },
+  { name: "Urbanrise", file: "Urbanrise.webp", scale: 1.13, padLeft: 0.172, padRight: 0.161 },
+  { name: "Unity Group", file: "Unity Group.webp", scale: 1.05, padLeft: 0.172, padRight: 0.161 },
   { name: "Sunteck", file: "Sunteck.webp", padLeft: 0.172, padRight: 0.161 },
   { name: "Shriram Properties", file: "Shriram Properties.webp", scale: 1.02, padLeft: 0.218, padRight: 0.207 },
   { name: "ANAROCK", file: "ANAROCK.webp", padLeft: 0.172, padRight: 0.161 },
@@ -69,7 +69,7 @@ export const FEATURED_CLIENT_LOGOS: ClientLogo[] = [
 export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "Prestige Avon", file: "Prestige Avon.webp", scale: 1.45, padLeft: 0.805, padRight: 0.805 },
   { name: "Homeland ", file: "Homeland .webp", scale: 1.16 },
-  { name: "The Falcon", file: "The Falcon.webp", scale: 1.4, padLeft: 0.287, padRight: 0.287 },
+  { name: "The Falcon", file: "The Falcon.webp", scale: 1.39, padLeft: 0.287, padRight: 0.287 },
   { name: "M3M Elie Saab", file: "M3M Elie Saab.webp" },
   { name: "Uraksha Sunnyvale Homes", file: "Uraksha Sunnyvale Homes.webp", padLeft: 0.172, padRight: 0.149 },
   { name: "Green Lotus Utsav", file: "Green Lotus Utsav.webp", scale: 1.26, padLeft: 0.529, padRight: 0.529 },
@@ -126,7 +126,7 @@ export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "KeyDemand", file: "KeyDemand.webp", scale: 1.27, padLeft: 0.172, padRight: 0.161 },
   { name: "Krisumi", file: "Krisumi.webp", scale: 1.13, padLeft: 0.172, padRight: 0.161 },
   { name: "Lakegrove", file: "Lakegrove.webp", padLeft: 0.172, padRight: 0.161 },
-  { name: "Livspace", file: "Livspace.webp", scale: 1.24, padLeft: 0.172, padRight: 0.161 },
+  { name: "Livspace", file: "Livspace.webp", scale: 1.25, padLeft: 0.172, padRight: 0.161 },
   { name: "MARNIKA INFRA", file: "MARNIKA INFRA.webp", scale: 1.08, padLeft: 0.172, padRight: 0.161 },
   { name: "Maa Acorn", file: "Maa Acorn.webp", scale: 1.19 },
   { name: "Makaan", file: "Makaan.webp", scale: 1.03, padLeft: 0.172, padRight: 0.161 },
@@ -135,7 +135,7 @@ export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "Meraqui", file: "Meraqui.webp", scale: 1.13, padLeft: 0.299, padRight: 0.299 },
   { name: "Merlin Group", file: "Merlin Group.webp", padLeft: 0.172, padRight: 0.161 },
   { name: "Mountain Mist", file: "Mountain Mist.webp", scale: 1.43, padLeft: 0.667, padRight: 0.667 },
-  { name: "Mäklarringen", file: "Mäklarringen.webp", scale: 1.18, padLeft: 0.172, padRight: 0.161 },
+  { name: "Mäklarringen", file: "Mäklarringen.webp", scale: 1.19, padLeft: 0.172, padRight: 0.161 },
   { name: "NBCC", file: "NBCC.webp", scale: 1.42, padLeft: 0.667, padRight: 0.655 },
   { name: "Numax", file: "Numax.webp", padLeft: 0.149, padRight: 0.161 },
   { name: "OPS Realty", file: "OPS Realty.webp", padLeft: 0.172, padRight: 0.149 },
@@ -148,7 +148,7 @@ export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "Purvaland", file: "Purvaland.webp", scale: 1.21, padLeft: 0.172, padRight: 0.161 },
   { name: "Raheja", file: "Raheja.webp", scale: 1.1 },
   { name: "Ralith Realty", file: "Ralith Realty.webp", scale: 1.02, padLeft: 0.218, padRight: 0.196 },
-  { name: "Regal Park", file: "Regal Park.webp", scale: 1.09, padLeft: 0.241, padRight: 0.241 },
+  { name: "Regal Park", file: "Regal Park.webp", scale: 1.1, padLeft: 0.241, padRight: 0.241 },
   { name: "Rezonance", file: "Rezonance.webp", scale: 1.04, padLeft: 0.172, padRight: 0.161 },
   { name: "Runwal Realty", file: "Runwal Realty.webp", scale: 1.23, padLeft: 0.172, padRight: 0.161 },
   { name: "SAYA", file: "SAYA.webp", padLeft: 0.172, padRight: 0.161 },
@@ -190,13 +190,13 @@ export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "Smart World Nature's Court", file: "Smart World Nature's Court.webp", scale: 1.03, padLeft: 0.23, padRight: 0.23 },
   { name: "Experion Elements", file: "Experion Elements.webp" },
   { name: "Prestige Southern Star", file: "Prestige Southern Star.webp", scale: 1.17, padLeft: 0.437, padRight: 0.437 },
-  { name: "Homeland Infinia", file: "Homeland Infinia.webp", scale: 1.44 },
+  { name: "Homeland Infinia", file: "Homeland Infinia.webp", scale: 1.4 },
   { name: "The Royal Ranches", file: "The Royal Ranches.webp", scale: 1.41, padLeft: 0.172, padRight: 0.161 },
   { name: "M3M Innovation Park", file: "M3M Innovation Park.webp", padLeft: 0.172, padRight: 0.161 },
   { name: "Uraksha Yamuna Vihar", file: "Uraksha Yamuna Vihar.webp", scale: 1.15, padLeft: 0.402, padRight: 0.402 },
   { name: "Experion Emerelle", file: "Experion Emerelle.webp" },
   { name: "Prestige Spring Heights", file: "Prestige Spring Heights.webp", scale: 1.45, padLeft: 0.667, padRight: 0.667 },
-  { name: "Homeland Regalia", file: "Homeland Regalia.webp", scale: 1.44 },
+  { name: "Homeland Regalia", file: "Homeland Regalia.webp", scale: 1.4 },
   { name: "The Westerlies", file: "The Westerlies.webp", scale: 1.23, padLeft: 0.506, padRight: 0.494 },
   { name: "Experion FDI", file: "Experion FDI.webp", padLeft: 0.057, padRight: 0.057 },
   { name: "Prestige Suncrest", file: "Prestige Suncrest.webp", scale: 1.39, padLeft: 0.644, padRight: 0.644 },
@@ -212,10 +212,10 @@ export const CLIENT_LOGOS: ClientLogo[] = [
 /**
  * The measured scale and padding for a logo, by filename.
  *
- * Anywhere a client logo is drawn has the same problem the marquee had: the
- * files carry different amounts of empty space and different weights, so a
- * fixed box renders one logo filling it and the next floating small in the
- * middle. Reusing the measurements keeps every place consistent.
+ * Anywhere a client logo is drawn has the problem the marquee had: the files
+ * carry different amounts of empty space and different weights, so a fixed
+ * box renders one logo filling it and the next floating small in the middle.
+ * Reusing the measurements keeps every place consistent.
  */
 const BY_FILE = new Map(CLIENT_LOGOS.map((l) => [l.file, l]))
 

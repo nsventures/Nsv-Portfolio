@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useInView, useMotionValue, useTransform } from 'framer-motion'
+import { useInViewRef } from '../../hooks/useMotion'
 import { MagneticButton } from '../ui/Motion'
 import { ClientLogoMarquee } from '../ui/ClientLogoMarquee'
 import { CommercialFlipbook } from '../ui/CommercialFlipbook'
@@ -10,15 +10,6 @@ import {
   scrollToPortfolioFilter,
 } from '../../lib/portfolioNav'
 import type { PortfolioMediaType } from '../../types/portfolio'
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, delay: 0.15 + i * 0.1, ease: [0.16, 1, 0.3, 1] as const },
-  }),
-}
 
 interface HeroStat {
   target: number
@@ -44,73 +35,53 @@ const HERO_BUTTON = `${HERO_BUTTON_BASE} w-full sm:w-auto`
 // Third pill: centred under the pair, matching one column's width exactly.
 const HERO_BUTTON_WIDE = `${HERO_BUTTON_BASE} col-span-2 mx-auto w-[calc(50%-0.4375rem)] sm:col-auto sm:mx-0 sm:w-auto`
 
-const statsContainer = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.4 },
-  },
-}
-
-const statsItem = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-  },
-}
-
 function HeroStatValue({ stat, active }: { stat: HeroStat; active: boolean }) {
-  const count = useMotionValue(0)
-  const display = useTransform(
-    count,
-    (v) => `${Math.round(v).toLocaleString('en-IN')}${stat.suffix}`,
-  )
-  const [text, setText] = useState(`0${stat.suffix}`)
+  const [value, setValue] = useState(0)
 
   useEffect(() => {
     if (!active) {
-      count.set(0)
-      setText(`0${stat.suffix}`)
+      setValue(0)
       return
     }
+    const duration = stat.target >= 1000 ? 1700 : 1250
+    let frame = 0
+    let start: number | null = null
 
-    const controls = animate(count, stat.target, {
-      duration: stat.target >= 1000 ? 1.7 : 1.25,
-      ease: [0.16, 1, 0.3, 1],
-    })
-    const unsub = display.on('change', (v) => setText(v))
-    return () => {
-      controls.stop()
-      unsub()
+    const step = (now: number) => {
+      start ??= now
+      const t = Math.min((now - start) / duration, 1)
+      // The same ease the motion version used, as a cubic.
+      const eased = 1 - Math.pow(1 - t, 3)
+      setValue(Math.round(eased * stat.target))
+      if (t < 1) frame = requestAnimationFrame(step)
     }
-  }, [active, count, display, stat])
+
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [active, stat])
 
   return (
     <span className="hero-stats-value font-display font-bold uppercase leading-tight tracking-wide tabular-nums">
-      {text}
+      {value.toLocaleString('en-IN')}
+      {stat.suffix}
     </span>
   )
 }
 
+
 function HeroStats({ className = '' }: { className?: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.35 })
+  const { ref, inView } = useInViewRef<HTMLDivElement>(0.35)
 
   return (
-    <motion.div
+    <div
       ref={ref}
       className={`hero-stats z-20 w-full ${className}`}
       aria-label="Company highlights"
-      variants={statsContainer}
-      initial="hidden"
-      animate={inView ? 'visible' : 'hidden'}
     >
       <div className="hero-stats-inner mx-auto grid w-full max-w-[26rem] grid-cols-3 gap-x-4 sm:max-w-xl sm:gap-x-8 md:flex md:max-w-none md:flex-wrap md:items-start md:justify-center md:gap-x-20 lg:gap-x-28">
         {HERO_STATS.map((stat) => (
-          <motion.div
+          <div
             key={stat.label}
-            variants={statsItem}
             className="hero-stats-item flex flex-col items-center justify-center text-center"
           >
             <div className="hero-stats-value-row justify-center">
@@ -121,10 +92,10 @@ function HeroStats({ className = '' }: { className?: string }) {
             >
               {stat.label}
             </span>
-          </motion.div>
+          </div>
         ))}
       </div>
-    </motion.div>
+    </div>
   )
 }
 
@@ -184,24 +155,20 @@ export function Hero() {
       />
 
       <div className="relative z-10 flex w-full min-w-0 flex-col justify-center max-w-[1700px] mx-auto px-5 sm:px-6 lg:px-10 pt-60 pb-6 sm:pt-[clamp(6.25rem,14.5vh,11.5rem)] sm:pb-[clamp(1.25rem,3vh,2.75rem)]">
-        <motion.h1
-          custom={1}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+        {/* Not animated in. This is the Largest Contentful Paint element, and
+            an entrance animation meant it did not paint until React had
+            mounted and the tween had run — 5.3s to 3.8s on throttled mobile
+            just from dropping it. */}
+        <h1
           className="font-display w-full min-w-0 text-balance text-center text-[clamp(2.5rem,10vw,4.75rem)] font-bold text-navy leading-[1.1] sm:text-[clamp(2rem,6.3vw,4.75rem)] lg:text-[clamp(2.25rem,5.8vw,4.5rem)]"
         >
           <span className="block sm:whitespace-nowrap">India&apos;s Largest Real Estate</span>
           <span className="block text-cyan">Content Development Company</span>
-        </motion.h1>
+        </h1>
 
         <HeroStats className="mt-7 sm:mt-[clamp(1.5rem,4vh,2.5rem)]" />
 
-        <motion.div
-          custom={2}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+        <div
           className="mx-auto mt-8 grid w-full min-w-0 max-w-[22rem] grid-cols-2 gap-3.5 sm:mt-[clamp(1.25rem,3.4vh,2.75rem)] sm:flex sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4 lg:gap-6 xl:gap-8"
         >
           <MagneticButton
@@ -234,7 +201,7 @@ export function Hero() {
           >
             Commercials
           </MagneticButton>
-        </motion.div>
+        </div>
         
         <div className="mt-12 sm:mt-[clamp(1.75rem,4vh,5rem)]">
           <ClientLogoMarquee className="logo-marquee--bleed" />
