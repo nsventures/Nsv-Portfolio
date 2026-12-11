@@ -5,7 +5,6 @@ import { PortfolioAccessProvider } from './context/PortfolioAccessContext'
 import { isBlogPath } from './lib/blog/paths'
 import { routeFromPathname } from './lib/seo/pages'
 import { useSeo } from './hooks/useSeo'
-import { useSiteProtection } from './hooks/useSiteProtection'
 import { Navbar } from './components/layout/Navbar'
 import { Hero } from './components/sections/Hero'
 import { GROUND, SectionFade } from './components/ui/SectionFade'
@@ -101,7 +100,6 @@ function DeferredCursorFollower() {
 
 export default function PublicApp() {
   useLenis()
-  useSiteProtection()
   // Keeps title, canonical, share card and JSON-LD in step as the visitor
   // moves between campaign views without a page load.
   useSeo()

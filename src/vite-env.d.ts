@@ -5,7 +5,6 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_ANON_KEY: string
   /** Production bulk-import server, e.g. https://import.yoursite.com */
   /** Set to true on production deploy to block copy, right-click, and devtools shortcuts */
-  readonly VITE_IS_PRODUCTION?: string
   /** Google reCAPTCHA v3 site key (public). Unused on localhost. */
   readonly VITE_RECAPTCHA_SITE_KEY?: string
   /** Set "true" to disable reCAPTCHA even on non-localhost. */
