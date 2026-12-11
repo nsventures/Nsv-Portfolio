@@ -220,7 +220,12 @@ export function BlogIndexView({
 
       <div className="bg-off-white px-5 py-12 sm:px-8 sm:py-14 lg:px-12">
         <div className="mx-auto max-w-[72rem]">
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Two groups, not one wrapping row. With the search inside the
+              row and pushed over by ml-auto, adding a topic eventually
+              wrapped it onto a line of its own where it sat right-aligned
+              against nothing. */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+            <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/blogs"
               className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
@@ -247,8 +252,11 @@ export function BlogIndexView({
               </Link>
             ))}
 
+            </div>
+
             <input
-              className="ml-auto w-full max-w-xs rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none transition-colors placeholder:text-slate-light focus:border-cyan"
+              type="search"
+              className="w-full shrink-0 rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none transition-colors placeholder:text-slate-light focus:border-cyan sm:w-60"
               placeholder="Search articles…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
