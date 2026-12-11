@@ -90,7 +90,10 @@ export function Footer() {
           <div className="mx-auto max-w-[1340px]">
             {/* Three columns since Explore was dropped — a four-column grid would
                 leave a dead quarter on the right. */}
-            <div className="grid grid-cols-2 gap-x-8 gap-y-9 sm:grid-cols-3 lg:gap-x-14">
+            {/* The three columns are one group, so they sit together rather than
+                stretched across the full width with the last one marooned by
+                itself at the right edge. */}
+            <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-[repeat(3,minmax(0,max-content))] sm:justify-start sm:gap-x-8 md:gap-x-14 lg:gap-x-24">
               {FOOTER_COLUMNS.map(({ title, links }) => (
                 <div data-reveal key={title} className="flex min-w-0 flex-col">
                   <p className="text-[12.5px] font-semibold tracking-[0.16em] text-cyan uppercase">
@@ -112,14 +115,14 @@ export function Footer() {
                 {CREDENTIALS.map(({ label, file, detail, height, plate }) => (
                   <li key={label}>
                     {file ? (
-                      <span className={cn('inline-flex items-center rounded-lg bg-white', plate ?? 'px-3 py-2')}>
+                      <span className={cn('inline-flex items-center rounded-lg bg-white', plate ?? 'px-3.5 py-2')}>
                         <img
                           src={`${import.meta.env.BASE_URL}credentials/${file}`}
                           alt={label}
                           title={label}
                           loading="lazy"
                           decoding="async"
-                          className={cn('w-auto object-contain', height ?? 'h-8 sm:h-10')}
+                          className={cn('w-auto object-contain', height ?? 'h-10 sm:h-12')}
                         />
                       </span>
                     ) : (

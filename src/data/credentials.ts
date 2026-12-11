@@ -54,8 +54,8 @@ export const CREDENTIALS: Credential[] = [
   {
     label: 'MSME / Udyam Registered',
     file: 'msme.png',
-    height: 'h-11 sm:h-[3.25rem]',
-    plate: 'px-2.5 py-0.5',
+    height: 'h-[3.25rem] sm:h-[3.75rem]',
+    plate: 'px-3 py-0.5',
   },
   // The supplied artwork was the full IP India lockup: emblem over two lines
   // of Hindi and English. At the height these badges run, that text is a
@@ -67,7 +67,7 @@ export const CREDENTIALS: Credential[] = [
   {
     label: 'Trademark Registered',
     file: 'ip-india.png',
-    height: 'h-11 sm:h-[3.25rem]',
-    plate: 'px-2.5 py-0.5',
+    height: 'h-[3.25rem] sm:h-[3.75rem]',
+    plate: 'px-3 py-0.5',
   },
 ]
