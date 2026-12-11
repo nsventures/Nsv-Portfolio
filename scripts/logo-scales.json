@@ -1,140 +1,139 @@
 {
-  "42 One Golf Course Road.webp": {
-    "s": 1.1,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "99acres.webp": {
-    "s": 1.43,
-    "ml": 0.678,
-    "mr": 0.667
-  },
-  "ANAROCK.webp": {
+  "42 One Golf Course Road.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "Aarnika Infra.webp": {
-    "s": 1.05,
-    "ml": 0.184,
-    "mr": 0.172
-  },
-  "Alliance Group.webp": {
-    "ml": 0.172,
-    "mr": 0.161
-  },
-  "Ambuja Neotia.webp": {
-    "s": 1.21,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "American Express.webp": {
+  "99acres.png": {
     "s": 1.42,
-    "ml": 0.667,
-    "mr": 0.667
-  },
-  "Ansal API.webp": {
-    "ml": 0.172,
-    "mr": 0.161
-  },
-  "Ashapurna Buildcon.webp": {
-    "s": 1.41,
     "ml": 0.667,
     "mr": 0.655
   },
-  "Asmita.webp": {
-    "ml": 0.184,
+  "ANAROCK.png": {
+    "ml": 0.172,
     "mr": 0.161
   },
-  "Assetz Property Group.webp": {
+  "Aarnika Infra.png": {
+    "s": 1.06,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Alliance Group.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Ambuja Neotia.png": {
+    "s": 1.18,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "American Express.png": {
+    "s": 1.4,
+    "ml": 0.644,
+    "mr": 0.655
+  },
+  "Ansal API.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Ashapurna Buildcon.png": {
+    "s": 1.4,
+    "ml": 0.655,
+    "mr": 0.644
+  },
+  "Asmita.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Assetz Property Group.png": {
     "s": 1.16,
     "ml": 0.425,
-    "mr": 0.425
+    "mr": 0.402
   },
-  "Avani.webp": {
+  "Avani.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "Ayana Woods.webp": {
+  "Ayana Woods.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "Belanova.webp": {
+  "Belanova.png": {
     "s": 1.28,
     "ml": 0.552,
-    "mr": 0.552
+    "mr": 0.54
   },
-  "Bestech.webp": {
-    "s": 1.13,
-    "ml": 0.184,
+  "Bestech.png": {
+    "s": 1.11,
+    "ml": 0.172,
     "mr": 0.161
   },
-  "Birla Arika – Gurugram.webp": {
-    "s": 1.16,
+  "Birla Arika – Gurugram.png": {
+    "s": 1.14,
     "ml": 0.402,
-    "mr": 0.448
+    "mr": 0.391
   },
-  "Birla Estates.webp": {
+  "Birla Estates.png": {
     "s": 1.26,
-    "ml": 0.54,
+    "ml": 0.529,
     "mr": 0.529
   },
-  "Brigade Group.webp": {
+  "Brigade Group.png": {
     "s": 1.45,
     "ml": 0.724,
-    "mr": 0.736
+    "mr": 0.724
   },
-  "Callisto.webp": {
+  "Callisto.png": {
     "s": 1.22,
     "ml": 0.494,
     "mr": 0.483
   },
-  "Central Park.webp": {
+  "Central Park.png": {
     "s": 1.42,
     "ml": 0.667,
-    "mr": 0.667
+    "mr": 0.655
   },
-  "Codename Sensara.webp": {
+  "Codename Sensara.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "Crestoria.webp": {
-    "s": 1.05,
+  "Crestoria.png": {
+    "s": 1.03,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Crown Residences – At DLF Golf Links.webp": {
-    "s": 1.35,
+  "Crown Residences – At DLF Golf Links.png": {
+    "s": 1.28,
     "ml": 0.517,
     "mr": 0.506
   },
-  "DAMAC.webp": {
+  "DAMAC.png": {
     "s": 1.22,
     "ml": 0.172,
     "mr": 0.161
   },
-  "DLF.webp": {
-    "ml": 0.184,
+  "DLF.png": {
+    "ml": 0.172,
     "mr": 0.161
   },
   "Dalcore.png": {
     "s": 1.08
   },
-  "Dawn Digital.webp": {
-    "s": 1.32,
+  "Dawn Digital.png": {
+    "s": 1.31,
     "ml": 0.586,
-    "mr": 0.586
+    "mr": 0.575
   },
-  "Delphine.webp": {
-    "s": 1.41,
+  "Delphine.png": {
+    "s": 1.16,
     "ml": 0.414,
-    "mr": 0.414
+    "mr": 0.402
   },
-  "DesignAnswers.webp": {
-    "s": 1.3,
+  "DesignAnswers.png": {
+    "s": 1.28,
     "ml": 0.172,
-    "mr": 0.161
+    "mr": 0.149
   },
-  "Devasya Bharat.webp": {
+  "Devasya Bharat.png": {
     "s": 1.41,
     "ml": 0.655,
     "mr": 0.655
@@ -144,52 +143,59 @@
     "ml": 0.77,
     "mr": 0.77
   },
-  "Dudhwala Group.webp": {
-    "s": 1.17,
+  "Dudhwala Group.png": {
+    "s": 1.12,
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.161
+  },
+  "Ekta World.png": {
+    "s": 1.13
   },
   "Elan.png": {
     "s": 1.02,
     "ml": 0.207,
     "mr": 0.218
   },
-  "Eldeco.webp": {
-    "s": 1.12,
+  "Eldeco.png": {
+    "s": 1.1,
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.161
   },
-  "Elevated Living Ventures.webp": {
-    "s": 1.31,
+  "Elevated Living Ventures.png": {
+    "s": 1.16,
     "ml": 0.425,
     "mr": 0.425
   },
-  "Emaar.webp": {
+  "Emaar.png": {
     "s": 1.09,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Empyreal Club.webp": {
-    "s": 1.42,
-    "ml": 0.667,
-    "mr": 0.667
+  "Empyreal Club.png": {
+    "s": 1.41,
+    "ml": 0.655,
+    "mr": 0.655
   },
   "Eros Group.png": {
     "s": 1.34,
     "ml": 0.598,
     "mr": 0.609
   },
-  "Eternia.webp": {
+  "Eternia.png": {
     "s": 1.1,
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.161
   },
-  "EverVantage.webp": {
+  "EverVantage.png": {
     "s": 1.07,
     "ml": 0.172,
     "mr": 0.161
   },
+  "Experion 142 Golf Course Road.png": {
+    "s": 1.1
+  },
   "Experion Capital.png": {
+    "s": 1.08,
     "ml": 0.161,
     "mr": 0.161
   },
@@ -198,264 +204,262 @@
     "mr": 0.057
   },
   "Experion Virsa.png": {
-    "s": 1.3,
+    "s": 1.31,
     "ml": 0.575,
     "mr": 0.575
   },
   "Flourish Capital.png": {
     "s": 1.16
   },
-  "Fom7 Developers.webp": {
+  "Fom7 Developers.png": {
     "s": 1.04,
-    "ml": 0.253,
-    "mr": 0.253
+    "ml": 0.241,
+    "mr": 0.241
   },
-  "Futé Services.webp": {
+  "Futé Services.png": {
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.161
   },
-  "GHP Group.webp": {
+  "GHP Group.png": {
     "s": 1.23,
     "ml": 0.506,
     "mr": 0.494
   },
-  "GIC (Gurgaon International City).webp": {
-    "s": 1.3,
+  "GIC (Gurgaon International City).png": {
+    "s": 1.31,
     "ml": 0.575,
     "mr": 0.575
   },
-  "GIP Infra – Building Responsibly.webp": {
-    "s": 1.04,
+  "GIP Infra – Building Responsibly.png": {
+    "s": 1.03,
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.149
   },
-  "Godrej Properties.webp": {
-    "s": 1.07,
+  "Godrej Properties.png": {
+    "s": 1.08,
     "ml": 0.149,
     "mr": 0.149
   },
-  "Gokuldham Estate.webp": {
-    "s": 1.45,
-    "ml": 0.322,
-    "mr": 0.322
+  "Gokuldham Estate.png": {
+    "s": 1.19,
+    "ml": 0.31,
+    "mr": 0.31
   },
-  "Great value.webp": {
-    "s": 1.13,
+  "Great value.png": {
+    "s": 1.14,
     "ml": 0.172,
-    "mr": 0.161
+    "mr": 0.149
   },
   "Green Lotus Utsav.png": {
-    "s": 1.25,
+    "s": 1.26,
     "ml": 0.529,
     "mr": 0.529
   },
-  "Green Reserve.webp": {
-    "s": 1.08,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "HB Group.webp": {
-    "s": 1.41,
-    "ml": 0.655,
-    "mr": 0.655
-  },
-  "Hemnet.webp": {
-    "s": 1.03,
+  "Green Reserve.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "Hero Realty.webp": {
-    "ml": 0.172,
-    "mr": 0.172
+  "HB Group.png": {
+    "s": 1.4,
+    "ml": 0.655,
+    "mr": 0.644
   },
-  "Highland Mayfields.webp": {
+  "Hemnet.png": {
+    "s": 1.03,
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.149
   },
-  "Homecierge.webp": {
-    "s": 1.45,
-    "ml": 0.517,
+  "Hero Realty.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Highland Mayfields.png": {
+    "ml": 0.172,
+    "mr": 0.149
+  },
+  "Homecierge.png": {
+    "s": 1.31,
+    "ml": 0.506,
     "mr": 0.506
   },
   "Homeland .png": {
     "s": 1.16
   },
   "Homeland Global Park.png": {
-    "s": 1.23,
+    "s": 1.26,
     "ml": 0.506,
     "mr": 0.506
   },
   "Homeland Infinia.png": {
-    "s": 1.27
+    "s": 1.44
   },
   "Homeland Regalia.png": {
-    "s": 1.27
+    "s": 1.44
   },
-  "House of Hiranandani.webp": {
+  "House of Hiranandani.png": {
     "s": 1.08,
     "ml": 0.31,
     "mr": 0.31
   },
-  "Housing.com.webp": {
-    "s": 1.23,
+  "Housing.com.png": {
+    "s": 1.21,
     "ml": 0.172,
     "mr": 0.161
   },
-  "ISKCON.webp": {
+  "ISKCON.png": {
     "s": 1.36,
     "ml": 0.621,
     "mr": 0.621
   },
   "IkAahi.png": {
-    "s": 1.06
+    "s": 1.2
   },
-  "JLPL.webp": {
+  "JLPL.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "Joyville by Shapoorji Pallonji.webp": {
-    "s": 1.08,
-    "ml": 0.31,
-    "mr": 0.31
-  },
-  "Kati Patang Commune.webp": {
-    "s": 1.45,
-    "ml": 0.69,
-    "mr": 0.69
-  },
-  "KeyDemand.webp": {
-    "s": 1.27,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Krisumi.webp": {
-    "s": 1.08,
-    "ml": 0.172,
-    "mr": 0.161
-  },
-  "L&T Realty.webp": {
-    "s": 1.45,
-    "ml": 0.149,
-    "mr": 0.149
-  },
-  "Lakegrove.webp": {
-    "ml": 0.172,
-    "mr": 0.161
-  },
-  "Livspace.webp": {
-    "s": 1.28,
-    "ml": 0.172,
-    "mr": 0.161
-  },
-  "Lodha.webp": {
-    "s": 1.05,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "M3M Forestia West.webp": {
-    "s": 1.18,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "M3M Innovation Park.webp": {
-    "s": 1.18,
-    "ml": 0.172,
-    "mr": 0.161
-  },
-  "M3M.webp": {
+  "Joyville by Shapoorji Pallonji.png": {
     "s": 1.07,
     "ml": 0.299,
     "mr": 0.299
   },
-  "MARNIKA INFRA.webp": {
+  "Kati Patang Commune.png": {
+    "s": 1.45,
+    "ml": 0.69,
+    "mr": 0.69
+  },
+  "KeyDemand.png": {
+    "s": 1.27,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Krisumi.png": {
+    "s": 1.13,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "L&T Realty.png": {
+    "s": 1.2,
+    "ml": 0.149,
+    "mr": 0.149
+  },
+  "Lakegrove.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Livspace.png": {
+    "s": 1.25,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Lodha.png": {
     "s": 1.04,
+    "ml": 0.172,
+    "mr": 0.149
+  },
+  "M3M Forestia West.png": {
+    "s": 1.16,
+    "ml": 0.172,
+    "mr": 0.172
+  },
+  "M3M Innovation Park.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "M3M.png": {
+    "s": 1.07,
+    "ml": 0.287,
+    "mr": 0.299
+  },
+  "MARNIKA INFRA.png": {
+    "s": 1.08,
     "ml": 0.172,
     "mr": 0.161
   },
   "Maa Acorn.png": {
     "s": 1.19
   },
-  "Magicbricks.webp": {
-    "s": 1.12,
+  "Magicbricks.png": {
+    "s": 1.15,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Makaan.webp": {
-    "s": 1.07,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Mapletree.webp": {
-    "s": 1.12,
+  "Makaan.png": {
+    "s": 1.03,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Mäklarringen.webp": {
-    "s": 1.16,
+  "Mapletree.png": {
+    "s": 1.15,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Meenakshi Group.webp": {
+  "Mäklarringen.png": {
+    "s": 1.19,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Meenakshi Group.png": {
     "s": 1.1,
     "ml": 0.172,
     "mr": 0.161
   },
   "Meraqui.png": {
-    "s": 1.07,
+    "s": 1.13,
     "ml": 0.299,
     "mr": 0.299
   },
-  "Merlin Group.webp": {
+  "Merlin Group.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "Mountain Mist.webp": {
-    "s": 1.42,
+  "Mountain Mist.png": {
+    "s": 1.43,
     "ml": 0.667,
     "mr": 0.667
   },
-  "NBCC.webp": {
-    "s": 1.41,
+  "NBCC.png": {
+    "s": 1.42,
     "ml": 0.667,
     "mr": 0.655
   },
-  "Numax.webp": {
-    "ml": 0.184,
-    "mr": 0.172
+  "Numax.png": {
+    "ml": 0.149,
+    "mr": 0.161
   },
-  "OPS Realty.webp": {
+  "OPS Realty.png": {
     "s": 1.02,
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.149
   },
-  "Omaxe.webp": {
+  "Omaxe.png": {
     "s": 1.03,
+    "ml": 0.161,
+    "mr": 0.161
+  },
+  "PS Group.png": {
+    "s": 1.25,
     "ml": 0.172,
     "mr": 0.161
   },
-  "PS Group.webp": {
-    "s": 1.24,
+  "PURAVANKARA.png": {
+    "s": 1.2,
     "ml": 0.172,
     "mr": 0.161
   },
-  "PURAVANKARA.webp": {
-    "s": 1.24,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Paras.webp": {
-    "s": 1.31,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "PixelDo Interactive Media.webp": {
+  "Paras.png": {
+    "s": 1.27,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Prateek Group.webp": {
+  "PixelDo Interactive Media.png": {
+    "ml": 0.172,
+    "mr": 0.149
+  },
+  "Prateek Group.png": {
     "s": 1.02,
-    "ml": 0.184,
-    "mr": 0.172
+    "ml": 0.172,
+    "mr": 0.161
   },
   "Prestige Avon.png": {
     "s": 1.45,
@@ -472,13 +476,13 @@
     "ml": 0.69,
     "mr": 0.69
   },
-  "Prestige Southern Star.webp": {
-    "s": 1.18,
-    "ml": 0.448,
-    "mr": 0.448
+  "Prestige Southern Star.png": {
+    "s": 1.17,
+    "ml": 0.437,
+    "mr": 0.437
   },
   "Prestige Spring Heights.png": {
-    "s": 1.42,
+    "s": 1.45,
     "ml": 0.667,
     "mr": 0.667
   },
@@ -487,82 +491,82 @@
     "ml": 0.644,
     "mr": 0.644
   },
-  "PropTiger.webp": {
-    "s": 1.14,
-    "ml": 0.172,
-    "mr": 0.161
-  },
-  "Propvr.webp": {
+  "PropTiger.png": {
     "s": 1.09,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Provident.webp": {
-    "s": 1.18,
+  "Propvr.png": {
+    "s": 1.1,
+    "ml": 0.172,
+    "mr": 0.149
+  },
+  "Provident.png": {
+    "s": 1.17,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Purva Eminora.webp": {
-    "s": 1.02,
+  "Purva Eminora.png": {
+    "s": 1.03,
     "ml": 0.218,
     "mr": 0.218
   },
-  "Purva Windermere.webp": {
-    "ml": 0.184,
-    "mr": 0.172
-  },
-  "Purva.webp": {
-    "s": 1.09,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Purvaland.webp": {
-    "s": 1.25,
+  "Purva Windermere.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "REA Group.webp": {
+  "Purva.png": {
+    "s": 1.02,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Purvaland.png": {
+    "s": 1.21,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "REA Group.png": {
     "s": 1.03,
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.161
   },
   "Raheja.png": {
-    "s": 1.09
+    "s": 1.1
   },
-  "Ralith Realty.webp": {
+  "Ralith Realty.png": {
     "s": 1.02,
     "ml": 0.218,
-    "mr": 0.207
+    "mr": 0.196
   },
   "Regal Park.png": {
-    "s": 1.04,
+    "s": 1.1,
     "ml": 0.241,
     "mr": 0.241
   },
-  "Reliance Infrastructure.webp": {
+  "Reliance Infrastructure.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "Rezonance.webp": {
-    "s": 1.05,
-    "ml": 0.196,
-    "mr": 0.172
-  },
-  "Runwal Realty.webp": {
-    "s": 1.38,
+  "Rezonance.png": {
+    "s": 1.04,
     "ml": 0.172,
-    "mr": 0.184
+    "mr": 0.161
   },
-  "SAYA.webp": {
+  "Runwal Realty.png": {
+    "s": 1.23,
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.161
   },
-  "SGIT Sonipat Global Industrial Township.webp": {
+  "SAYA.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "SGIT Sonipat Global Industrial Township.png": {
     "s": 1.21,
     "ml": 0.483,
     "mr": 0.483
   },
-  "SMART WORLD.webp": {
+  "SMART WORLD.png": {
     "s": 1.08,
     "ml": 0.172,
     "mr": 0.161
@@ -572,70 +576,70 @@
     "ml": 0.598,
     "mr": 0.598
   },
-  "Sandha Homes.webp": {
-    "s": 1.03,
-    "ml": 0.184,
-    "mr": 0.172
-  },
-  "Sanskar.webp": {
+  "Sandha Homes.png": {
+    "s": 1.02,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Shapoorji Pallonji.webp": {
+  "Sanskar.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Shapoorji Pallonji.png": {
     "s": 1.13,
     "ml": 0.391,
-    "mr": 0.391
+    "mr": 0.38
   },
-  "Shri Divine Group.webp": {
+  "Shri Divine Group.png": {
     "s": 1.45,
-    "ml": 0.713,
+    "ml": 0.701,
     "mr": 0.701
   },
-  "Shriram Properties.webp": {
+  "Shriram Properties.png": {
     "s": 1.02,
     "ml": 0.218,
-    "mr": 0.218
+    "mr": 0.207
   },
-  "Smart World Elie Saab.webp": {
+  "Smart World Elie Saab.png": {
     "s": 1.03,
-    "ml": 0.241,
-    "mr": 0.23
+    "ml": 0.23,
+    "mr": 0.207
   },
-  "Smart World Nature's Court.webp": {
+  "Smart World Nature's Court.png": {
     "s": 1.03,
     "ml": 0.23,
     "mr": 0.23
   },
-  "SmartWorld.webp": {
-    "s": 1.07,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Sobha Realty.webp": {
-    "s": 1.1,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Solitaire City.webp": {
-    "s": 1.37,
-    "ml": 0.632,
-    "mr": 0.621
-  },
-  "Southwoods.webp": {
+  "SmartWorld.png": {
+    "s": 1.06,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Sparrow.webp": {
+  "Sobha Realty.png": {
+    "s": 1.03,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Solitaire City.png": {
+    "s": 1.36,
+    "ml": 0.621,
+    "mr": 0.621
+  },
+  "Southwoods.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Sparrow.png": {
     "s": 1.45,
     "ml": 0.805,
     "mr": 0.793
   },
-  "Speed Infra Developers LLP.webp": {
+  "Speed Infra Developers LLP.png": {
     "s": 1.28,
-    "ml": 0.564,
+    "ml": 0.552,
     "mr": 0.552
   },
-  "Square Yards.webp": {
+  "Square Yards.png": {
     "ml": 0.172,
     "mr": 0.161
   },
@@ -644,138 +648,139 @@
     "ml": 0.621,
     "mr": 0.621
   },
-  "Sunteck.webp": {
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Suraksha Reality.webp": {
-    "s": 1.15,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Sushma.webp": {
-    "ml": 0.184,
-    "mr": 0.172
-  },
-  "TARC Ishva.webp": {
-    "s": 1.28,
-    "ml": 0.196,
-    "mr": 0.172
-  },
-  "TDI.webp": {
-    "s": 1.09,
-    "ml": 0.333,
-    "mr": 0.322
-  },
-  "Tata Housing.webp": {
-    "s": 1.29,
-    "ml": 0.564,
-    "mr": 0.564
-  },
-  "The Falcon.png": {
-    "s": 1.23,
-    "ml": 0.287,
-    "mr": 0.287
-  },
-  "The Prestige City.webp": {
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "The Royal Ranches.webp": {
-    "s": 1.45,
+  "Sunteck.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "The Westerlies.webp": {
-    "s": 1.23,
-    "ml": 0.506,
-    "mr": 0.494
-  },
-  "Trinity Infratech.webp": {
-    "s": 1.24,
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Unity Group Homeland.png": {
-    "s": 1.32
-  },
-  "Unity Group.webp": {
-    "s": 1.17,
+  "Suraksha Reality.png": {
+    "s": 1.22,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Uraksha Sunnyvale Homes.webp": {
-    "ml": 0.184,
-    "mr": 0.161
-  },
-  "Uraksha Tanishq Square.webp": {
-    "s": 1.09,
-    "ml": 0.333,
-    "mr": 0.333
-  },
-  "Uraksha Yamuna Vihar.webp": {
-    "s": 1.14,
-    "ml": 0.402,
-    "mr": 0.391
-  },
-  "Urbanrise.webp": {
-    "s": 1.11,
-    "ml": 0.184,
-    "mr": 0.172
-  },
-  "Vaishnavi Group.webp": {
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Vara Heights.webp": {
-    "ml": 0.172,
-    "mr": 0.172
-  },
-  "Vihaan Greens.webp": {
-    "s": 1.25,
+  "Sushma.png": {
+    "s": 1.07,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Waterfall Suites.webp": {
-    "s": 1.45,
-    "ml": 0.564,
-    "mr": 0.564
-  },
-  "Waterside Residences – The Forest Reserve.webp": {
-    "s": 1.03,
-    "ml": 0.172,
-    "mr": 0.161
-  },
-  "Whiteland.webp": {
+  "TARC Ishva.png": {
     "s": 1.06,
     "ml": 0.172,
     "mr": 0.161
   },
-  "Wofford Realty.webp": {
-    "s": 1.32,
+  "TDI.png": {
+    "s": 1.09,
+    "ml": 0.333,
+    "mr": 0.322
+  },
+  "Tata Housing.png": {
+    "s": 1.29,
+    "ml": 0.564,
+    "mr": 0.552
+  },
+  "The Falcon.png": {
+    "s": 1.4,
+    "ml": 0.287,
+    "mr": 0.287
+  },
+  "The Prestige City.png": {
     "ml": 0.172,
     "mr": 0.161
   },
-  "Wonder Lagoons.png": {
+  "The Royal Ranches.png": {
+    "s": 1.41,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "The Westerlies.png": {
+    "s": 1.23,
+    "ml": 0.506,
+    "mr": 0.494
+  },
+  "Trinity Infratech.png": {
+    "s": 1.23,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Unity Group Homeland.png": {
+    "s": 1.45
+  },
+  "Unity Group.png": {
+    "s": 1.05,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Uraksha Sunnyvale Homes.png": {
+    "ml": 0.172,
+    "mr": 0.149
+  },
+  "Uraksha Tanishq Square.png": {
+    "s": 1.09,
+    "ml": 0.333,
+    "mr": 0.322
+  },
+  "Uraksha Yamuna Vihar.png": {
+    "s": 1.15,
+    "ml": 0.402,
+    "mr": 0.402
+  },
+  "Urbanrise.png": {
     "s": 1.13,
-    "ml": 0.391,
-    "mr": 0.391
-  },
-  "XRBIA.webp": {
-    "s": 1.2,
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.161
   },
-  "Yugen.webp": {
+  "Vaishnavi Group.png": {
     "ml": 0.172,
-    "mr": 0.172
+    "mr": 0.161
   },
-  "ZmartBuild.webp": {
+  "Vara Heights.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Vihaan Greens.png": {
+    "s": 1.21,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Waterfall Suites.png": {
+    "s": 1.45,
+    "ml": 0.564,
+    "mr": 0.564
+  },
+  "Waterside Residences – The Forest Reserve.png": {
     "s": 1.04,
     "ml": 0.172,
     "mr": 0.161
   },
-  "idealista.webp": {
+  "Whiteland.png": {
+    "s": 1.07,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Wofford Realty.png": {
+    "s": 1.19,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Wonder Lagoons.png": {
+    "s": 1.14,
+    "ml": 0.391,
+    "mr": 0.391
+  },
+  "XRBIA.png": {
+    "s": 1.17,
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "Yugen.png": {
+    "ml": 0.172,
+    "mr": 0.161
+  },
+  "ZmartBuild.png": {
+    "s": 1.04,
+    "ml": 0.172,
+    "mr": 0.149
+  },
+  "idealista.png": {
     "s": 1.11,
     "ml": 0.172,
     "mr": 0.161

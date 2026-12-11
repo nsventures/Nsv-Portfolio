@@ -579,7 +579,7 @@ body.portfolio-modal-open .logo-marquee-track {
  * itself off it. The image inherits it.
  */
 .logo-marquee-item {
-  --logo-base: 6.25rem;
+  --logo-base: 5.5rem;
   --logo-h: calc(var(--logo-base) * var(--logo-scale, 1));
   /* Files carry different amounts of empty space around the mark, so a fixed
      gap between images is not a fixed gap between marks — and the gap between
@@ -602,15 +602,17 @@ body.portfolio-modal-open .logo-marquee-track {
 
 @media (min-width: 640px) {
   .logo-marquee-item {
-    --logo-base: clamp(5.75rem, 13.75vh, 9rem);
+    --logo-base: clamp(5rem, 12vh, 7.75rem);
   }
 }
 
 .logo-marquee-list {
   display: flex;
   align-items: center;
-  gap: 3.5rem;
-  padding-right: 3.5rem;
+  /* Mark to mark, not box to box — the items carry negative margins that
+     cancel whatever padding each file bakes in. */
+  gap: 5.25rem;
+  padding-right: 5.25rem;
   margin: 0;
   list-style: none;
 }
