@@ -107,7 +107,7 @@ function measure(path) {
  * wordmark, and they need different multipliers for exactly that reason.
  */
 const SAME_LOCKUP = [
-  ['Homeland Regalia.png', 'Homeland Infinia.png'],
+  ['Homeland Regalia.webp', 'Homeland Infinia.webp'],
 ]
 
 const files = readdirSync(DIR).filter((f) => /\.(webp|png|jpe?g)$/i.test(f))

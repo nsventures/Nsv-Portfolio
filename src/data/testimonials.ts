@@ -54,7 +54,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Chitresh Baheti",
     company: "Experion",
     logo: "experion.png",
-    clientLogo: "EXPERION.png",
+    clientLogo: "EXPERION.webp",
     role: "Strategy & Growth",
   },
   {
@@ -98,7 +98,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Prithwish Kotian",
     company: "Prestige Group",
     logo: "prestige.png",
-    clientLogo: "Prestige Group.png",
+    clientLogo: "Prestige Group.webp",
     role: "Corporate Communications",
   },
   {
