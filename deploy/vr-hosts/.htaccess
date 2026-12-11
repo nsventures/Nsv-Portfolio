@@ -1,0 +1,53 @@
+# NS Ventures — virtual tour access control
+#
+# Drop this at the document root of each host that serves tours:
+# nsventures.in, nsventures.tech, nsventures.online, nsventures.link.
+#
+# It only touches directories that are actually Pano2VR tours — the test is
+# whether the folder contains pano2vr_player.js. That matters on
+# nsventures.in, where WordPress owns most of the top-level folders and must
+# be left alone.
+#
+# Merge into the existing .htaccess rather than replacing it. On a WordPress
+# host these rules must come BEFORE the WordPress block, or WordPress will
+# answer first.
+
+# ---------------------------------------------------------------- indexing
+# Keep tours out of search results. This is the half that works on its own,
+# and the half worth deploying first.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{DOCUMENT_ROOT}/$1/pano2vr_player.js -f
+  RewriteRule ^([^/]+)/ - [E=NSV_TOUR:1]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive" env=NSV_TOUR
+</IfModule>
+
+# ------------------------------------------------------------------ access
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # The guard itself must stay reachable.
+  RewriteRule ^nsv-vr-guard\.php$ - [L]
+
+  # Entry point: /SomeTour/ or /SomeTour/index.html goes through the guard,
+  # which checks the signature the portfolio put on the link.
+  RewriteCond %{DOCUMENT_ROOT}/$1/pano2vr_player.js -f
+  RewriteRule ^([^/]+)/?$ /nsv-vr-guard.php?tour=$1 [QSA,L]
+
+  RewriteCond %{DOCUMENT_ROOT}/$1/pano2vr_player.js -f
+  RewriteRule ^([^/]+)/index\.html$ /nsv-vr-guard.php?tour=$1 [QSA,L]
+
+  # Everything else inside a tour — tiles, scripts, skins — is served
+  # normally, but only to a browser that has the cookie the guard set when
+  # it let them in. That stops the folder being browsed or crawled from
+  # outside. It does not stop someone already inside from saving a tile;
+  # see the note in nsv-vr-guard.php about why that needs more than shared
+  # hosting can give.
+  RewriteCond %{DOCUMENT_ROOT}/$1/pano2vr_player.js -f
+  RewriteCond %{HTTP_COOKIE} !nsv_vr_ [NC]
+  RewriteRule ^([^/]+)/.+ - [F]
+</IfModule>

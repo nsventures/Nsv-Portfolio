@@ -129,6 +129,75 @@ async function spendPreview(
   }
 }
 
+
+/**
+ * Hosts that serve our virtual tours and run the nsv-vr-guard.php gate.
+ * A link to anywhere else is handed back untouched.
+ */
+const TOUR_HOSTS = new Set([
+  'nsventures.in',
+  'www.nsventures.in',
+  'nsventures.tech',
+  'nsventures.online',
+  'nsventures.link',
+])
+
+/** How long a tour link stays usable. Long enough to watch, not to keep. */
+const TOUR_LINK_TTL_SECONDS = 60 * 60 * 2
+
+/**
+ * Sign a tour link so the host can tell ours from a forwarded one.
+ *
+ * The tours sit in ordinary folders on shared hosting, which is why they
+ * were readable by anyone who had ever been given an address. The guard on
+ * those hosts now wants an expiry and an HMAC over the folder name, so a
+ * link cannot be edited into a different tour or a later date, and stops
+ * working on its own.
+ *
+ * Signed here rather than on the client for the obvious reason: the client
+ * would need the secret.
+ */
+async function signTourLink(link: string): Promise<string> {
+  let url: URL
+  try {
+    url = new URL(link)
+  } catch {
+    return link
+  }
+  if (!TOUR_HOSTS.has(url.hostname)) return link
+
+  const tour = url.pathname.split('/').filter(Boolean)[0]
+  if (!tour) return link
+
+  const secret =
+    Deno.env.get('NSV_VR_SECRET') ??
+    Deno.env.get('ACCESS_TOKEN_SECRET') ??
+    Deno.env.get('OTP_HASH_SECRET') ??
+    ''
+  // No secret means the hosts cannot be running the guard either, so hand
+  // the plain link back rather than a broken signed one.
+  if (!secret) return link
+
+  const exp = Math.floor(Date.now() / 1000) + TOUR_LINK_TTL_SECONDS
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  )
+  const mac = await crypto.subtle.sign(
+    'HMAC',
+    key,
+    new TextEncoder().encode(`${tour}|${exp}`),
+  )
+  const hex = Array.from(new Uint8Array(mac), (b) => b.toString(16).padStart(2, '0')).join('')
+
+  url.searchParams.set('e', String(exp))
+  url.searchParams.set('s', hex)
+  return url.toString()
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders })
@@ -204,11 +273,15 @@ Deno.serve(async (req) => {
       })
     }
 
+    const mediaType = data.media_type === 'video' ? 'video' : 'virtual-tour'
+
     return jsonResponse({
       ok: true,
       viewer: {
-        link,
-        mediaType: data.media_type === 'video' ? 'video' : 'virtual-tour',
+        // Tours get a signed, expiring link; videos are left alone, since
+        // YouTube is not ours to gate.
+        link: mediaType === 'virtual-tour' ? await signTourLink(link) : link,
+        mediaType,
       },
       previewId: preview?.previewId ?? null,
       previewsLeft: preview?.previewsLeft ?? null,
