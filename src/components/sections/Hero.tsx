@@ -216,7 +216,7 @@ export function Hero() {
           </MagneticButton>
         </div>
         
-        <div className="mt-6 sm:mt-[clamp(1.75rem,4vh,5rem)]">
+        <div className="mt-4 sm:mt-[clamp(1.75rem,4vh,5rem)]">
           <ClientLogoMarquee className="logo-marquee--bleed" />
         </div>
       </div>

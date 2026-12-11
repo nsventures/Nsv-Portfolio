@@ -607,7 +607,7 @@ body.portfolio-modal-open .logo-marquee-track {
 }
 
 .logo-marquee-item {
-  --logo-base: 4.1rem;
+  --logo-base: 5.4rem;
   --logo-h: calc(var(--logo-base) * var(--logo-scale, 1));
   /* Files carry different amounts of empty space around the mark, so a fixed
      gap between images is not a fixed gap between marks — and the gap between
