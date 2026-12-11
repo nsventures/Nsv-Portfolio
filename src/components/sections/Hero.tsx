@@ -141,7 +141,7 @@ export function Hero() {
   // Same gate as a portfolio item: the deck is only shown once the visitor
   // has verified. Already-verified visitors go straight in.
   const openCommercial = () =>
-    requestAccess(() => setCommercialOpen(true), 'Our Commercial')
+    requestAccess(() => setCommercialOpen(true), 'Commercial')
 
   return (
     <section
