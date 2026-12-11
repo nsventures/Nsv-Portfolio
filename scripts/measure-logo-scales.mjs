@@ -18,10 +18,17 @@
  *   - its weight. A finely drawn wordmark can fill the same box as a heavy
  *     one and still read half the size. Homeland Regalia and Prestige Spring
  *     Heights both do this.
+ *   - the width it leaves unused. Once a logo is as tall as the row allows,
+ *     height tells you nothing more and only width can still grow, so the
+ *     first two measures stop discriminating. Prestige Group is the case
+ *     that forced this one: a solid disc behind the bird makes it score well
+ *     on ink, and its full height makes it score well on area, yet the
+ *     wordmark fills barely a third of the width available and reads tiny.
  *
- * So each logo is measured twice -- the bounding box of its mark, and the
- * number of pixels it actually inks -- and takes whichever scale is larger.
- * Nothing is ever scaled down; the point is to lift the quiet ones.
+ * So each logo is measured three ways -- the bounding box of its mark, the
+ * pixels it actually inks, and how much of the row's width it takes -- and
+ * takes whichever wants the most. Nothing is ever scaled down; the point is
+ * to lift the quiet ones.
  */
 import { execFileSync } from 'node:child_process'
 import { readdirSync, writeFileSync } from 'node:fs'
@@ -68,8 +75,22 @@ function measure(path) {
 
   const w = BOX_W * (x1 - x0 + 1) / SW
   const h = BOX_H * (y1 - y0 + 1) / SH
-  return { mass: Math.sqrt(w * h), ink: ink * (BOX_W*BOX_H) / (SW*SH) }
+  return { w, mass: Math.sqrt(w * h), ink: ink * (BOX_W*BOX_H) / (SW*SH) }
 }
+
+/**
+ * Logos that are the same lockup with a different name on it. Measuring them
+ * independently gives each a slightly different multiplier, and side by side
+ * that difference is the only thing you see. Each group is pinned to one
+ * value, the median of its members.
+ *
+ * Only for artwork that genuinely shares a design. Grouping by brand would
+ * be wrong -- the Prestige logos run from a narrow vertical lockup to a wide
+ * wordmark, and they need different multipliers for exactly that reason.
+ */
+const SAME_LOCKUP = [
+  ['Homeland Regalia.png', 'Homeland Infinia.png'],
+]
 
 const files = readdirSync(DIR).filter((f) => /\.(webp|png|jpe?g)$/i.test(f))
 const measured = []
@@ -79,16 +100,33 @@ for (const f of files) {
 }
 
 const median = (xs) => [...xs].sort((a,b) => a-b)[Math.floor(xs.length/2)]
-const tMass = median(measured.map((m) => m.mass))
-const tInk  = median(measured.map((m) => m.ink))
+const tMass  = median(measured.map((m) => m.mass))
+const tInk   = median(measured.map((m) => m.ink))
+const tWidth = median(measured.map((m) => m.w))
 
 const scales = {}
 for (const m of measured) {
-  const s = Math.max(Math.sqrt(tMass / m.mass), Math.sqrt(tInk / m.ink))
+  const s = Math.max(
+    Math.sqrt(tMass / m.mass),
+    Math.sqrt(tInk / m.ink),
+    Math.sqrt(tWidth / m.w),
+  )
   const clamped = Math.min(MAX_SCALE, Math.max(1, s))
   if (clamped > 1.02) scales[m.file] = Number(clamped.toFixed(2))
 }
 
+// Pin each shared lockup to one value so siblings cannot drift apart.
+for (const group of SAME_LOCKUP) {
+  const vals = group.map((f) => scales[f] ?? 1).sort((a, b) => a - b)
+  if (!vals.length) continue
+  const pinned = Number(vals[Math.floor(vals.length / 2)].toFixed(2))
+  for (const f of group) {
+    if (pinned > 1.02) scales[f] = pinned
+    else delete scales[f]
+  }
+  console.log(`pinned ${group.join(' + ')} to ${pinned}`)
+}
+
 writeFileSync(OUT, JSON.stringify(scales, null, 2) + '\n')
-console.log(`measured ${measured.length} · target mass ${tMass.toFixed(1)}, ink ${tInk.toFixed(0)}`)
+console.log(`measured ${measured.length} · target mass ${tMass.toFixed(1)}, ink ${tInk.toFixed(0)}, width ${tWidth.toFixed(0)}`)
 console.log(`scaled ${Object.keys(scales).length} logos -> ${OUT}`)
