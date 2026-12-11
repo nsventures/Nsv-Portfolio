@@ -14,15 +14,31 @@
  * RECAPTCHA_ALLOW_LOCAL_SKIP=true on the dev project. Production never sets
  * it, so no header can reach that branch.
  *
+ * RECAPTCHA_DISABLED turns verification off outright. It exists because the
+ * site key is tied to a domain and the move to nsventures.in needs the forms
+ * working before the key is re-registered. It is a deliberate hole, not a
+ * fallback: unset, verification still runs, and nothing infers it from a
+ * missing secret or a header. While it is on, portfolio-callback accepts any
+ * caller and portfolio-otp-send will send an SMS to any number given to it,
+ * neither of which is rate limited. Turn it off again once the key is live.
+ *
  * Optional env:
  *   RECAPTCHA_MIN_SCORE — default 0.5 (0.0 = bot, 1.0 = human)
  *   RECAPTCHA_ALLOW_LOCAL_SKIP — dev projects only: trust a local Origin
+ *   RECAPTCHA_DISABLED — 'true' skips verification everywhere
  */
 export async function verifyRecaptchaV3(
   token: string | null | undefined,
   expectedAction?: string,
   req?: Request,
 ): Promise<{ ok: true; score?: number } | { ok: false; error: string }> {
+  // Explicit, project-wide off switch. Logged on every call so it cannot sit
+  // on unnoticed in a log anyone reads.
+  if (Deno.env.get('RECAPTCHA_DISABLED')?.trim() === 'true') {
+    console.warn('[recaptcha] DISABLED by RECAPTCHA_DISABLED — this endpoint is unprotected')
+    return { ok: true }
+  }
+
   // Only a project that has opted in may trust the caller's own headers.
   const allowLocalSkip = Deno.env.get('RECAPTCHA_ALLOW_LOCAL_SKIP')?.trim() === 'true'
   if (allowLocalSkip && req && isLocalDevOrigin(req)) {
