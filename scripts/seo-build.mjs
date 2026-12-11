@@ -40,6 +40,30 @@ const SSR_OUT = join(ROOT, 'node_modules/.cache/nsv-seo')
 
 const env = { ...loadEnv('production', ROOT, ''), ...process.env }
 
+/**
+ * The deploy's base path, with a leading and a trailing slash ('/india/').
+ *
+ * Vite rewrites the asset URLs in its own output; anything this script writes
+ * into the prerendered head has to be prefixed by hand, or it resolves at the
+ * domain root where WordPress answers.
+ */
+const BASE = (() => {
+  const raw = (env.VITE_BASE_PATH ?? '').trim()
+  return !raw || raw === '/' ? '/' : `/${raw.replace(/^\/+|\/+$/g, '')}/`
+})()
+
+/**
+ * An in-app route path to a URL a crawler can follow.
+ *
+ * The shell links are the only internal links a non-JS crawler sees, and they
+ * are written as app routes ('/', '/vr'). Under a subfolder deploy those
+ * resolve at the domain root, which is a different site.
+ */
+function basedPath(href) {
+  if (/^[a-z]+:/i.test(href) || href.startsWith('//')) return href
+  return `${BASE}${href.replace(/^\/+/, '')}`
+}
+
 /* ----------------------------------------------------------------- helpers */
 
 const escapeHtml = (value) =>
@@ -313,7 +337,10 @@ function shellFor(page, seo) {
   if (page.shell.links.length) {
     parts.push(
       `<h2>Browse the portfolio</h2><ul>${page.shell.links
-        .map((link) => `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`)
+        .map(
+          (link) =>
+            `<li><a href="${escapeHtml(basedPath(link.href))}">${escapeHtml(link.label)}</a></li>`,
+        )
         .join('')}</ul>`,
     )
   }
@@ -639,7 +666,7 @@ async function main() {
   const fontFile = assets.find(
     (name) => name.startsWith('plus-jakarta-sans-latin-wght') && name.endsWith('.woff2'),
   )
-  const fontPreload = fontFile ? `/assets/${fontFile}` : null
+  const fontPreload = fontFile ? `${BASE}assets/${fontFile}` : null
   if (!fontPreload) console.warn('[seo] latin webfont not found in dist/assets — no preload emitted')
   const context = await fetchSeoContext()
 

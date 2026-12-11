@@ -1,13 +1,7 @@
-import { Analytics } from '@vercel/analytics/react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 import { CookieBanner } from './components/ui/CookieBanner'
 import PublicApp from './PublicApp'
-
-function VercelAnalytics() {
-  const { pathname, search } = useLocation()
-  return <Analytics route={pathname} path={pathname + search} />
-}
 
 /**
  * The public site, and only the public site.
@@ -23,9 +17,14 @@ function VercelAnalytics() {
  * need to point there instead.
  */
 export default function Root() {
+  // Vite's BASE_URL ends in a slash ('/india/'); React Router wants it
+  // without one, and wants '' rather than '/' at the domain root. Without
+  // this every in-app link would point above the deploy folder, where
+  // WordPress answers.
+  const basename = import.meta.env.BASE_URL.replace(/\/+$/, '')
+
   return (
-    <BrowserRouter>
-      <VercelAnalytics />
+    <BrowserRouter basename={basename}>
       <Routes>
         <Route path="/*" element={<PublicApp />} />
       </Routes>

@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -97,7 +97,23 @@ function youtubeDevApi(): Plugin {
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  /**
+   * The site is served from a subfolder on Hostinger (`nsventures.in/india`),
+   * not from a domain root. `base` rewrites every asset URL Vite emits, and
+   * `import.meta.env.BASE_URL` carries the same value into the app for the
+   * handful of paths written as string literals.
+   *
+   * Env-driven rather than hard-coded, so a root deploy is still one variable
+   * away and the dev server keeps serving from `/`.
+   */
+  const env = loadEnv(mode, process.cwd(), '')
+  const raw = env.VITE_BASE_PATH?.trim() || '/'
+  // Vite requires a leading and a trailing slash.
+  const base = raw === '/' ? '/' : `/${raw.replace(/^\/+|\/+$/g, '')}/`
+
+  return {
+  base,
   plugins: [react(), tailwindcss(), youtubeDevApi()],
   server: {
     strictPort: true,
@@ -125,4 +141,5 @@ export default defineConfig({
       },
     },
   },
+  }
 })

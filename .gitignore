@@ -27,3 +27,5 @@ supabase-edge-secrets.env
 .vercel
 .env*
 !.env.example
+# Deploy location only — no secrets, and the build is wrong without it.
+!.env.production

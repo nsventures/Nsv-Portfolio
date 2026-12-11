@@ -1,3 +1,4 @@
+import { assetPath } from '../../data/site'
 import { cn } from '../../lib/utils'
 
 type LogoProps = {
@@ -17,7 +18,7 @@ const sizeClasses = {
 export function Logo({ className, size = 'md', tone = 'light' }: LogoProps) {
   return (
     <img
-      src={tone === 'dark' ? '/logo_black.png' : '/logo.png'}
+      src={assetPath(tone === 'dark' ? '/logo_black.png' : '/logo.png')}
       alt="NS Ventures"
       className={cn(
         sizeClasses[size],

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/run-dev.mjs",
-    "build": "tsc -b && vite build && node scripts/seo-build.mjs",
+    "build": "tsc -b && vite build && node scripts/seo-build.mjs && node scripts/build-htaccess.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "import:tours": "node scripts/import-tours.mjs",
@@ -31,7 +31,6 @@
     "@fontsource-variable/plus-jakarta-sans": "^5.2.8",
     "@supabase/supabase-js": "^2.108.2",
     "@tailwindcss/vite": "^4.3.0",
-    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "gsap": "^3.15.0",

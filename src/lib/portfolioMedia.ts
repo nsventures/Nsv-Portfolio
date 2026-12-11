@@ -1,6 +1,7 @@
+import { assetPath } from '../data/site'
 import { getTourThumbPublicUrl, isSupabaseConfigured } from './supabase'
 
-export const GENERIC_PORTFOLIO_THUMBNAIL = '/portfolio-placeholder.svg'
+export const GENERIC_PORTFOLIO_THUMBNAIL = assetPath('/portfolio-placeholder.svg')
 
 export const PORTFOLIO_THUMB_WIDTH = 560
 export const PORTFOLIO_THUMB_HEIGHT = 420
