@@ -40,6 +40,9 @@ const PrivacyPolicy = lazy(() =>
 const TermsConditions = lazy(() =>
   import('./components/sections/TermsConditions').then((m) => ({ default: m.TermsConditions })),
 )
+const CookiePolicy = lazy(() =>
+  import('./components/sections/CookiePolicy').then((m) => ({ default: m.CookiePolicy })),
+)
 
 const BlogApp = lazy(() =>
   import('./components/sections/BlogApp').then((m) => ({ default: m.BlogApp })),
@@ -142,10 +145,16 @@ export default function PublicApp() {
   // Its own document at its own URL, not a section of the one-pager — ad
   // platforms check for a policy at a real address.
   if (routeKind === 'legal') {
-    const isTerms = pathname.replace(/\/+$/, '').toLowerCase() === '/terms-and-conditions'
+    const clean = pathname.replace(/\/+$/, '').toLowerCase()
     return (
       <Suspense fallback={<div className="min-h-svh bg-white" aria-hidden />}>
-        {isTerms ? <TermsConditions /> : <PrivacyPolicy />}
+        {clean === '/terms-and-conditions' ? (
+          <TermsConditions />
+        ) : clean === '/cookie-policy' ? (
+          <CookiePolicy />
+        ) : (
+          <PrivacyPolicy />
+        )}
       </Suspense>
     )
   }

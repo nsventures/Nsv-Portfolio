@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 
+import { CookieBanner } from './components/ui/CookieBanner'
 import PublicApp from './PublicApp'
 
 function VercelAnalytics() {
@@ -28,6 +29,9 @@ export default function Root() {
       <Routes>
         <Route path="/*" element={<PublicApp />} />
       </Routes>
+      {/* One instance for the whole app, outside the routes, so changing
+          page never dismisses or re-asks. */}
+      <CookieBanner />
     </BrowserRouter>
   )
 }
