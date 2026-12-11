@@ -578,6 +578,34 @@ body.portfolio-modal-open .logo-marquee-track {
  * The drawn height lives on the item, not the image, so the item can size
  * itself off it. The image inherits it.
  */
+/*
+ * A client logo outside the marquee — in a review card, say. Same measured
+ * multiplier and the same cancelling of the file's own padding, so a logo
+ * reads the same size wherever it is drawn and sits flush left against the
+ * mark rather than against whatever empty space the file carries.
+ */
+.client-logo {
+  --logo-base: 2.25rem;
+  --logo-h: calc(var(--logo-base) * var(--logo-scale, 1));
+  height: var(--logo-h);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  /* The review card is a flex column, which stretches a child to full width
+     unless told otherwise — that overrode width:auto and letterboxed every
+     logo inside a 350px box. */
+  align-self: flex-start;
+  margin-left: calc(var(--logo-h) * var(--logo-pad-l, 0) * -1);
+  margin-right: calc(var(--logo-h) * var(--logo-pad-r, 0) * -1);
+}
+
+@media (min-width: 640px) {
+  .client-logo {
+    --logo-base: 2.6rem;
+  }
+}
+
 .logo-marquee-item {
   --logo-base: 5.225rem;
   --logo-h: calc(var(--logo-base) * var(--logo-scale, 1));

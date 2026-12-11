@@ -209,6 +209,25 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   ...OTHER_CLIENT_LOGOS,
 ]
 
+/**
+ * The measured scale and padding for a logo, by filename.
+ *
+ * Anywhere a client logo is drawn has the same problem the marquee had: the
+ * files carry different amounts of empty space and different weights, so a
+ * fixed box renders one logo filling it and the next floating small in the
+ * middle. Reusing the measurements keeps every place consistent.
+ */
+const BY_FILE = new Map(CLIENT_LOGOS.map((l) => [l.file, l]))
+
+export function clientLogoMetrics(file: string): {
+  scale: number
+  padLeft: number
+  padRight: number
+} {
+  const l = BY_FILE.get(file)
+  return { scale: l?.scale ?? 1, padLeft: l?.padLeft ?? 0, padRight: l?.padRight ?? 0 }
+}
+
 export function clientLogoSrc(file: string): string {
   return encodeURI(`${import.meta.env.BASE_URL}Client Logos/${file}`)
 }

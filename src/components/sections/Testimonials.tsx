@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
+import type { CSSProperties } from 'react'
 import { cn } from '../../lib/utils'
-import { clientLogoSrc } from '../../data/clientLogos'
+import { clientLogoMetrics, clientLogoSrc } from '../../data/clientLogos'
 import { PRESS } from '../../data/press'
 import { TESTIMONIALS, type Testimonial } from '../../data/testimonials'
 
@@ -22,6 +23,10 @@ function QuoteCard({ quote, name, role, company, logo, clientLogo }: Testimonial
   const src = clientLogo
     ? clientLogoSrc(clientLogo)
     : `${import.meta.env.BASE_URL}testimonials/${logo}`
+  // The same measurements the marquee uses, so a brand is the same size here
+  // as it is down there, and sits flush left against its mark rather than
+  // against the empty space its file happens to carry.
+  const metrics = clientLogo ? clientLogoMetrics(clientLogo) : null
 
   return (
     <figure className="relative flex w-[clamp(264px,78vw,320px)] shrink-0 flex-col rounded-2xl border border-border bg-white p-4 shadow-[0_1px_2px_rgba(0,45,84,0.04),0_12px_32px_-20px_rgba(0,45,84,0.3)] transition-shadow duration-300 ease-out hover:shadow-[0_1px_2px_rgba(0,45,84,0.05),0_18px_44px_-20px_rgba(0,45,84,0.38)] sm:w-[400px] sm:p-6">
@@ -30,20 +35,21 @@ function QuoteCard({ quote, name, role, company, logo, clientLogo }: Testimonial
         alt={company}
         loading="lazy"
         decoding="async"
-        // Sized so the wordmark inside a logo stays readable — at 48px a
-        // two-line mark like Merlin Group loses its text entirely.
-        //
-        // Built with cn, not a template literal: Tailwind finds classes by
-        // scanning the source text, and `sm:h-16${...}` with the
-        // interpolation butted against it is not recognised as a candidate,
-        // so the rule is never generated and the class does nothing.
+        style={
+          metrics
+            ? ({
+                ...(metrics.scale !== 1 ? { '--logo-scale': metrics.scale } : null),
+                ...(metrics.padLeft ? { '--logo-pad-l': metrics.padLeft } : null),
+                ...(metrics.padRight ? { '--logo-pad-r': metrics.padRight } : null),
+              } as CSSProperties)
+            : undefined
+        }
+        // Measured, not a fixed box. A fixed box kept every logo inside the
+        // same rectangle but did nothing about how much of it each one
+        // filled, so M3M covered it and L&T Realty floated small in the
+        // middle. client-logo scales each by what it actually reads as.
         className={cn(
-          // A fixed box, not just a height. These marks range from 0.82:1
-          // (Prestige) to 7.83:1 (Puravankara) — at a fixed height alone the
-          // wide ones end up eight times the area of the square ones, which
-          // is what made the row look so uneven. object-contain fits each
-          // inside the same rectangle instead.
-          'h-12 w-32 object-contain object-left sm:h-14 sm:w-44',
+          metrics ? 'client-logo' : 'h-12 w-32 object-contain object-left sm:h-14 sm:w-44',
           clientLogo && 'mix-blend-multiply',
         )}
       />
