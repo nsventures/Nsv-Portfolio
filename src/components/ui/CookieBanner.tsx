@@ -23,14 +23,15 @@ import {
  * way.
  */
 export function CookieBanner() {
-  const [open, setOpen] = useState(false)
+  // Decided during the first render rather than in an effect: it depends
+  // only on storage, so an effect would mean a second render for nothing —
+  // and would flash the banner in on an already-painted page.
+  const [open, setOpen] = useState(() => consentRequired() && !readConsent())
   const [forced, setForced] = useState(false)
   const [analytics, setAnalytics] = useState(false)
   const [marketing, setMarketing] = useState(false)
 
   useEffect(() => {
-    if (consentRequired() && !readConsent()) setOpen(true)
-
     const onOpen = () => {
       const current = readConsent()
       setAnalytics(current?.analytics ?? false)
