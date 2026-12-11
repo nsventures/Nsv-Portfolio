@@ -12,7 +12,7 @@ import { SITE_SERVICES } from './site'
  * The chosen value is stored in `inquiries.project_type`, so these strings
  * land in the CRM. Renaming one does not rewrite rows already saved.
  */
-export const ENQUIRY_OTHER = 'Not sure yet — advise me'
+export const ENQUIRY_OTHER = 'Consultation'
 
 export const ENQUIRY_SERVICES: string[] = [
   ...SITE_SERVICES.map((service) => service.name),

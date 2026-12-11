@@ -1,0 +1,1 @@
+|. read -r src out; do|' read -r src out; do [ -z "$src" ] && continue; place "$src" "$out"; done

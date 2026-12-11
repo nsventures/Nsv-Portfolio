@@ -36,7 +36,7 @@ export function resolveFooterLink(link: FooterLink, published?: Set<string>): Fo
 }
 
 const VIDEO_TOPICS: Array<[label: string, slug: string]> = [
-  ['Locality Films', 'real-estate-locality-films'],
+  ['Locality Videos', 'real-estate-locality-films'],
   ['Connectivity Videos', 'real-estate-connectivity-videos'],
   ['Project Showcase Video', 'real-estate-project-showcase-video'],
   ['Celebrity Model Videos', 'celebrity-model-videos-real-estate'],
@@ -97,4 +97,6 @@ export const FOOTER_BLOG_SLUGS: string[] = FOOTER_COLUMNS.flatMap((column) =>
 export const FOOTER_LEGAL_LINKS: FooterLink[] = [
   { label: 'Blogs', href: '/blogs' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+  { label: 'Cookie Policy', href: '/cookie-policy' },
 ]
