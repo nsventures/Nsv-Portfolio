@@ -5,6 +5,8 @@
 export interface ClientLogo {
   name: string
   file: string
+  /** A vertical lockup: drawn taller so its ink matches a wide wordmark's. */
+  tall?: boolean
 }
 
 /** Major builders — the marquee's top row, shown larger. */
@@ -13,7 +15,7 @@ export const FEATURED_CLIENT_LOGOS: ClientLogo[] = [
   { name: "DLF", file: "DLF.webp" },
   { name: "Godrej Properties", file: "Godrej Properties.webp" },
   { name: "Emaar", file: "Emaar.webp" },
-  { name: "Prestige Group", file: "Prestige Group.png" },
+  { name: "Prestige Group", file: "Prestige Group.png", tall: true },
   { name: "M3M", file: "M3M.webp" },
   { name: "DAMAC", file: "DAMAC.webp" },
   { name: "Lodha", file: "Lodha.webp" },
@@ -52,7 +54,7 @@ export const FEATURED_CLIENT_LOGOS: ClientLogo[] = [
 
 /** Everything else — the second row. */
 export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
-  { name: "Prestige Avon", file: "Prestige Avon.png" },
+  { name: "Prestige Avon", file: "Prestige Avon.png", tall: true },
   { name: "Homeland ", file: "Homeland .png" },
   { name: "The Falcon", file: "The Falcon.png" },
   { name: "M3M Elie Saab", file: "M3M Elie Saab.png" },
@@ -68,7 +70,7 @@ export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "Ashapurna Buildcon", file: "Ashapurna Buildcon.webp" },
   { name: "Asmita", file: "Asmita.webp" },
   { name: "Assetz Property Group", file: "Assetz Property Group.webp" },
-  { name: "August", file: "August.png" },
+  { name: "August", file: "August.png", tall: true },
   { name: "Avani", file: "Avani.webp" },
   { name: "Ayana Woods", file: "Ayana Woods.webp" },
   { name: "Belanova", file: "Belanova.webp" },
@@ -82,7 +84,7 @@ export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "Delphine", file: "Delphine.webp" },
   { name: "DesignAnswers", file: "DesignAnswers.webp" },
   { name: "Devasya Bharat", file: "Devasya Bharat.webp" },
-  { name: "Dream Land", file: "Dream Land.png" },
+  { name: "Dream Land", file: "Dream Land.png", tall: true },
   { name: "Dudhwala Group", file: "Dudhwala Group.webp" },
   { name: "Ekta World", file: "Ekta World.png" },
   { name: "Elan", file: "Elan.png" },
@@ -139,7 +141,7 @@ export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "Runwal Realty", file: "Runwal Realty.webp" },
   { name: "SAYA", file: "SAYA.webp" },
   { name: "SGIT Sonipat Global Industrial Township", file: "SGIT Sonipat Global Industrial Township.webp" },
-  { name: "Saatori", file: "Saatori.png" },
+  { name: "Saatori", file: "Saatori.png", tall: true },
   { name: "Sandha Homes", file: "Sandha Homes.webp" },
   { name: "Sanskar", file: "Sanskar.webp" },
   { name: "Shri Divine Group", file: "Shri Divine Group.webp" },
@@ -147,7 +149,7 @@ export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "Southwoods", file: "Southwoods.webp" },
   { name: "Sparrow", file: "Sparrow.webp" },
   { name: "Speed Infra Developers LLP", file: "Speed Infra Developers LLP.webp" },
-  { name: "Sterlitee", file: "Sterlitee.png" },
+  { name: "Sterlitee", file: "Sterlitee.png", tall: true },
   { name: "Suraksha Reality", file: "Suraksha Reality.webp" },
   { name: "TARC Ishva", file: "TARC Ishva.webp" },
   { name: "TDI", file: "TDI.webp" },
@@ -166,7 +168,7 @@ export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "ZmartBuild", file: "ZmartBuild.webp" },
   { name: "idealista", file: "idealista.webp" },
   { name: "Experion Capital", file: "Experion Capital.png" },
-  { name: "Prestige Palm Court", file: "Prestige Palm Court.png" },
+  { name: "Prestige Palm Court", file: "Prestige Palm Court.png", tall: true },
   { name: "Homeland Global Park", file: "Homeland Global Park.png" },
   { name: "The Prestige City", file: "The Prestige City.webp" },
   { name: "M3M Forestia West", file: "M3M Forestia West.webp" },
@@ -185,8 +187,8 @@ export const OTHER_CLIENT_LOGOS: ClientLogo[] = [
   { name: "Homeland Regalia", file: "Homeland Regalia.png" },
   { name: "The Westerlies", file: "The Westerlies.webp" },
   { name: "Experion FDI", file: "Experion FDI.png" },
-  { name: "Prestige Suncrest", file: "Prestige Suncrest.png" },
-  { name: "Experion Virsa", file: "Experion Virsa.png" },
+  { name: "Prestige Suncrest", file: "Prestige Suncrest.png", tall: true },
+  { name: "Experion Virsa", file: "Experion Virsa.png", tall: true },
   { name: "Experion 142 Golf Course Road", file: "Experion 142 Golf Course Road.png" },
 ]
 
