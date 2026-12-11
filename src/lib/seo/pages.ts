@@ -20,6 +20,7 @@ import { FAQS } from '../../data/faqs'
 import { OFFICES, HOME_OFFICE } from '../../data/offices'
 import { TESTIMONIALS } from '../../data/testimonials'
 import { PRESS } from '../../data/press'
+import { TERMS_INTRO } from '../../data/termsConditions'
 import { PRIVACY_POLICY_INTRO, PRIVACY_POLICY_SECTIONS } from '../../data/privacyPolicy'
 import { contact } from '../../data/contact'
 import { SITE, SITE_SERVICES, SITE_URL, absoluteUrl } from '../../data/site'
@@ -147,6 +148,9 @@ export function routeFromPathname(pathname: string): SeoRoute {
   if (segments.length === 1 && segments[0].toLowerCase() === 'privacy-policy') {
     return { path: '/privacy-policy', kind: 'legal', media: 'video', state: null }
   }
+  if (segments.length === 1 && segments[0].toLowerCase() === 'terms-and-conditions') {
+    return { path: '/terms-and-conditions', kind: 'legal', media: 'video', state: null }
+  }
   if (segments.length > 2) return notFoundRoute(pathname)
 
   let decoded: string[]
@@ -192,6 +196,7 @@ export function indexableRoutes(context: SeoContext = {}): SeoRoute[] {
     { path: '/', kind: 'home', media: 'video', state: null },
     { path: '/vr', kind: 'media', media: 'virtual-tour', state: null },
     { path: '/privacy-policy', kind: 'legal', media: 'video', state: null },
+    { path: '/terms-and-conditions', kind: 'legal', media: 'video', state: null },
   ]
 
   for (const media of ['video', 'virtual-tour'] as const) {
@@ -223,6 +228,7 @@ export function renderableRoutes(): SeoRoute[] {
     { path: '/videos', kind: 'media', media: 'video', state: null },
     { path: '/vr', kind: 'media', media: 'virtual-tour', state: null },
     { path: '/privacy-policy', kind: 'legal', media: 'video', state: null },
+    { path: '/terms-and-conditions', kind: 'legal', media: 'video', state: null },
   ]
 
   for (const media of ['video', 'virtual-tour'] as const) {
@@ -421,19 +427,22 @@ export function buildPageSeo(route: SeoRoute, context: SeoContext = {}): PageSeo
   }
 
   if (route.kind === 'legal') {
-    const title = `Privacy Policy | ${SITE.name}`
-    const description =
-      'How NS Ventures collects, uses, stores and protects your personal data, and the rights you have over it.'
-    const crumbs = [crumbHome, { name: 'Privacy Policy', item: url }]
+    const isTerms = route.path === '/terms-and-conditions'
+    const name = isTerms ? 'Terms & Conditions' : 'Privacy Policy'
+    const title = `${name} | ${SITE.name}`
+    const description = isTerms
+      ? 'The terms you agree to when you use the NS Ventures website and services, including intellectual property, liability and governing law.'
+      : 'How NS Ventures collects, uses, stores and protects your personal data, and the rights you have over it.'
+    const crumbs = [crumbHome, { name, item: url }]
     return {
       path: route.path,
       canonical,
       title,
       description,
       robots: 'index, follow',
-      h1: 'Privacy Policy',
-      heading: 'Privacy Policy',
-      intro: PRIVACY_POLICY_INTRO[0],
+      h1: name,
+      heading: name,
+      intro: isTerms ? TERMS_INTRO[0] : PRIVACY_POLICY_INTRO[0],
       breadcrumbs: crumbs,
       graph: [
         organization(),
