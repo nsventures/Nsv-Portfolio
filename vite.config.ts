@@ -114,7 +114,11 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules/react-dom')) return 'react-vendor'
           if (id.includes('node_modules/react/')) return 'react-vendor'
-          if (id.includes('node_modules/framer-motion')) return 'motion'
+          // framer-motion is deliberately not pinned to its own chunk.
+          // Forcing it into one made that chunk a static import of the eager
+          // react-vendor chunk, so 132 kB loaded before first paint even
+          // though every component that uses it is lazy. Left alone, it
+          // lands in the lazy chunks that actually need it.
           if (id.includes('node_modules/gsap')) return 'gsap'
           if (id.includes('node_modules/lenis')) return 'lenis'
         },

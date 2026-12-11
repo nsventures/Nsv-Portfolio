@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { motion } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 import { useScrollPosition } from '../../hooks/useMotion'
 import { useTiltGlow } from '../../hooks/useTiltGlow'
@@ -20,6 +19,8 @@ interface NavbarProps {
 // Matches the hero CTAs: white pill, wave fill, interactive gradient border.
 const contactBtnClass = cn(
   'btn-wave btn-3d relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full',
+  // whileTap, in CSS.
+  'transition-transform duration-150 active:scale-[0.97] motion-reduce:active:scale-100',
   'border border-navy/15 bg-white font-semibold text-navy shadow-sm shadow-navy/5',
   'min-h-11 min-w-11 px-3 py-2 text-xs leading-none',
   'min-[400px]:min-w-0 min-[400px]:px-3.5',
@@ -115,7 +116,7 @@ function SocialIconRow({
   return (
     <>
       {socialLinks.map(({ href, label, Icon, bg }) => (
-        <motion.a
+        <a
           key={label}
           href={href}
           target="_blank"
@@ -123,16 +124,17 @@ function SocialIconRow({
           aria-label={label}
           className={cn(
             'flex items-center justify-center rounded-full text-white shadow-md',
-            'ring-1 ring-white/20 transition-shadow hover:shadow-lg',
+            // Hover and press were framer-motion springs; CSS does the same
+            // job here and keeps the library out of the first paint.
+            'ring-1 ring-white/20 transition-[box-shadow,transform] duration-200 hover:shadow-lg',
+            'hover:scale-110 active:scale-95 motion-reduce:hover:scale-100 motion-reduce:active:scale-100',
             sizeClassName,
             bg,
           )}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.94 }}
           data-cursor="pointer"
         >
           <Icon className={iconClassName} />
-        </motion.a>
+        </a>
       ))}
     </>
   )
@@ -153,7 +155,7 @@ export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
     onPointerLeave: onCallbackLeave,
   } = useTiltGlow<HTMLButtonElement>()
   return (
-    <motion.header
+    <header
       ref={headerRef}
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
@@ -161,9 +163,6 @@ export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
           ? 'bg-navy/40 backdrop-blur-xl border-b border-white/20 py-2.5 sm:py-3.5 shadow-sm shadow-navy/5'
           : 'bg-transparent py-5 sm:py-6 lg:py-8',
       )}
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
     >
       <nav
         className="mx-auto flex w-full max-w-[100vw] flex-col gap-2 px-3 min-[400px]:gap-2.5 min-[400px]:px-4 sm:px-6 md:gap-0 lg:px-10 xl:px-14"
@@ -208,12 +207,11 @@ export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
                 iconClassName="h-[18px] w-[18px] lg:h-[22px] lg:w-[22px]"
               />
             </div>
-            <motion.a
+            <a
               ref={phoneRef}
               href={contact.phoneTel}
               className={contactBtnClass}
               aria-label={`Call ${contact.phoneDisplay}`}
-              whileTap={{ scale: 0.97 }}
               onPointerMove={onPhoneMove}
               onPointerLeave={onPhoneLeave}
               data-cursor="pointer"
@@ -224,14 +222,13 @@ export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
                 {contact.phoneDisplayCompact}
               </span>
               <span className="relative z-10 hidden sm:inline">{contact.phoneDisplay}</span>
-            </motion.a>
-            <motion.button
+            </a>
+            <button
               type="button"
               ref={callbackRef}
               onClick={onCallbackClick}
               className={contactBtnClass}
               aria-label="Get Callback"
-              whileTap={{ scale: 0.97 }}
               onPointerMove={onCallbackMove}
               onPointerLeave={onCallbackLeave}
               data-cursor="pointer"
@@ -240,7 +237,7 @@ export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
               <CallbackIcon className="relative z-10 h-4 w-4 min-[400px]:hidden" />
               <span className="relative z-10 hidden min-[400px]:inline sm:hidden">Callback</span>
               <span className="relative z-10 hidden sm:inline">Get Callback</span>
-            </motion.button>
+            </button>
           </div>
         </div>
 
@@ -251,6 +248,6 @@ export function Navbar({ onCallbackClick, darkHero = false }: NavbarProps) {
           <SocialIconRow sizeClassName="h-8 w-8" iconClassName="h-4 w-4" />
         </div>
       </nav>
-    </motion.header>
+    </header>
   )
 }

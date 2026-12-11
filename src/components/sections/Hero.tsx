@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { useInViewRef } from '../../hooks/useMotion'
 import { MagneticButton } from '../ui/Motion'
 import { ClientLogoMarquee } from '../ui/ClientLogoMarquee'
-import { CommercialFlipbook } from '../ui/CommercialFlipbook'
 import { usePortfolioAccess } from '../../context/PortfolioAccessContext'
 import {
   PORTFOLIO_FILTER_EVENT,
@@ -16,6 +15,14 @@ interface HeroStat {
   suffix: string
   label: string
 }
+
+/**
+ * Only opens on a click, and it brings framer-motion with it. Imported
+ * eagerly it put 132 kB in front of the hero's own first paint.
+ */
+const CommercialFlipbook = lazy(() =>
+  import('../ui/CommercialFlipbook').then((m) => ({ default: m.CommercialFlipbook })),
+)
 
 const HERO_STATS: HeroStat[] = [
   { target: 9, suffix: '+', label: 'Years of Experience' },
@@ -207,7 +214,11 @@ export function Hero() {
           <ClientLogoMarquee className="logo-marquee--bleed" />
         </div>
       </div>
-      {commercialOpen && <CommercialFlipbook onClose={() => setCommercialOpen(false)} />}
+      {commercialOpen && (
+        <Suspense fallback={null}>
+          <CommercialFlipbook onClose={() => setCommercialOpen(false)} />
+        </Suspense>
+      )}
     </section>
   )
 }

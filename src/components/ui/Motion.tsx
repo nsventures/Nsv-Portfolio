@@ -1,9 +1,8 @@
-import { motion, type HTMLMotionProps } from 'framer-motion'
-import { useRef, type ReactNode } from 'react'
+import { useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 import { useTiltGlow } from '../../hooks/useTiltGlow'
 
-interface MagneticButtonProps extends HTMLMotionProps<'button'> {
+interface MagneticButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost'
   size?: 'sm' | 'md' | 'lg' | 'xl'
@@ -68,10 +67,14 @@ export function MagneticButton({
   }
 
   return (
-    <motion.button
+    <button
       ref={setRefs}
       className={cn(
-        'relative inline-flex items-center justify-center transition-colors duration-400',
+        // The press response is CSS now, not a spring. This button is in the
+        // navbar and the hero, so importing framer-motion for it pulled 132 kB
+        // into the critical path before React could paint anything.
+        'relative inline-flex items-center justify-center transition-[color,background-color,border-color,transform] duration-400',
+        'active:scale-[0.97] motion-reduce:active:scale-100',
         variants[variant],
         sizes[size],
         wave && 'btn-wave',
@@ -84,12 +87,10 @@ export function MagneticButton({
         if (glow) onTiltLeave()
       }}
       onPointerMove={glow ? onTiltMove : undefined}
-      whileTap={{ scale: 0.97 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
       {...props}
     >
       {wave && <span className="btn-wave-fill" aria-hidden />}
       <span className="relative z-10">{children}</span>
-    </motion.button>
+    </button>
   )
 }
