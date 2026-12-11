@@ -19,6 +19,33 @@ const OTP_TTL_SECONDS = 300
 const MAX_SENDS_PER_HOUR = 5
 const RESEND_COOLDOWN_SECONDS = 60
 
+/**
+ * Per-address caps.
+ *
+ * The email and phone limits above are caps on values the caller chooses, so
+ * rotating them costs an attacker nothing and the function will send an SMS to
+ * any number it is handed. The address the request arrives from is the only
+ * identifier that is not the caller's to pick.
+ *
+ * Sized for a shared connection — an office or a mobile carrier NAT puts many
+ * genuine visitors behind one address — while still bounding the spend.
+ */
+const MAX_SENDS_PER_IP_PER_HOUR = 20
+const MAX_SENDS_PER_IP_PER_DAY = 60
+
+function clientIp(req: Request): string {
+  const forwarded = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+  return forwarded || req.headers.get('x-real-ip')?.trim() || 'unknown'
+}
+
+/** Hashed with the same secret the OTPs use, so the table holds no address. */
+async function hashIp(ip: string): Promise<string> {
+  const secret = Deno.env.get('OTP_HASH_SECRET') ?? ''
+  const bytes = new TextEncoder().encode(`${secret}:${ip}`)
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
+}
+
 interface SendBody {
   name?: string
   email?: string
@@ -53,6 +80,33 @@ Deno.serve(async (req) => {
 
     const supabase = createServiceClient()
     const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString()
+    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+
+    // Checked before the per-email and per-phone caps: those are the ones an
+    // attacker steps around, so this is the limit that has to hold.
+    const ipHash = await hashIp(clientIp(req))
+    const [{ count: ipHour, error: ipHourError }, { count: ipDay, error: ipDayError }] =
+      await Promise.all([
+        supabase
+          .from('portfolio_otp_send_log')
+          .select('id', { count: 'exact', head: true })
+          .eq('ip_hash', ipHash)
+          .gte('created_at', oneHourAgo),
+        supabase
+          .from('portfolio_otp_send_log')
+          .select('id', { count: 'exact', head: true })
+          .eq('ip_hash', ipHash)
+          .gte('created_at', oneDayAgo),
+      ])
+
+    // A counting failure must not become an open endpoint.
+    if (ipHourError) throw new Error(ipHourError.message)
+    if (ipDayError) throw new Error(ipDayError.message)
+
+    if ((ipHour ?? 0) >= MAX_SENDS_PER_IP_PER_HOUR || (ipDay ?? 0) >= MAX_SENDS_PER_IP_PER_DAY) {
+      console.warn('[portfolio-otp-send] per-IP limit hit:', { ipHour, ipDay })
+      return errorResponse('Too many OTP requests. Try again later.', 429)
+    }
 
     const [{ count, error: countError }, { count: phoneCount, error: phoneCountError }] =
       await Promise.all([
@@ -97,6 +151,14 @@ Deno.serve(async (req) => {
       .delete()
       .eq('email', email)
       .is('verified_at', null)
+
+    // Logged here, before anything is sent: a send that fails downstream has
+    // still consumed the work, and a limiter that only counts successes can be
+    // driven indefinitely by making every attempt fail.
+    const { error: logError } = await supabase
+      .from('portfolio_otp_send_log')
+      .insert({ ip_hash: ipHash })
+    if (logError) throw new Error(logError.message)
 
     const otp = generateOtp()
     const otpHash = await hashOtp(otp, email)
