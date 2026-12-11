@@ -59,7 +59,17 @@ function MarqueeRow({
       {[0, 1].map((pass) => (
         <ul key={pass} className="logo-marquee-list" aria-hidden={pass === 1}>
           {logos.map((logo) => (
-            <li key={`${pass}-${logo.file}`} className="shrink-0">
+            <li
+              key={`${pass}-${logo.file}`}
+              className="logo-marquee-item shrink-0"
+              style={
+                {
+                  ...(logo.scale ? { '--logo-scale': logo.scale } : null),
+                  ...(logo.padLeft ? { '--logo-pad-l': logo.padLeft } : null),
+                  ...(logo.padRight ? { '--logo-pad-r': logo.padRight } : null),
+                } as CSSProperties
+              }
+            >
               <img
                 src={clientLogoSrc(logo.file)}
                 alt={pass === 0 ? logo.name : ''}
@@ -71,7 +81,6 @@ function MarqueeRow({
                 // One base height for all of them, lifted per logo by the
                 // measured multiplier so a tall lockup or a finely drawn
                 // wordmark does not read half the size of a heavy one.
-                style={logo.scale ? ({ '--logo-scale': logo.scale } as CSSProperties) : undefined}
                 className="logo-marquee-img object-contain mix-blend-multiply transition-transform duration-300 ease-out hover:scale-125"
               />
             </li>

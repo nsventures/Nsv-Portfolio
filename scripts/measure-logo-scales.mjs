@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Works out how much each client logo needs scaling so they read at one size,
- * and writes scripts/logo-scales.json.
+ * and how much empty space sits either side of its mark, then writes
+ * scripts/logo-scales.json.
  *
  *   node scripts/measure-logo-scales.mjs
  *
@@ -29,6 +30,13 @@
  * pixels it actually inks, and how much of the row's width it takes -- and
  * takes whichever wants the most. Nothing is ever scaled down; the point is
  * to lift the quiet ones.
+ *
+ * The same scan also records the empty space either side of the mark. Logos
+ * carry different amounts of it, so a fixed gap between images is not a
+ * fixed gap between marks -- which is the only gap anyone sees. The margins
+ * written here cancel that padding at render time, leaving the CSS gap as
+ * the real one. Measured in units of the element's height, so they hold
+ * through the responsive clamp and the scale multiplier without recomputing.
  */
 import { execFileSync } from 'node:child_process'
 import { readdirSync, writeFileSync } from 'node:fs'
@@ -44,8 +52,11 @@ const run = (args, bin = 'ffmpeg') =>
   execFileSync(bin, args, { maxBuffer: 1 << 28 })
 
 function measure(path) {
-  const pix = execFileSync('ffprobe', ['-v','error','-select_streams','v:0',
-    '-show_entries','stream=pix_fmt','-of','csv=p=0', path], { encoding:'utf8' }).trim()
+  const probe = execFileSync('ffprobe', ['-v','error','-select_streams','v:0',
+    '-show_entries','stream=pix_fmt,width,height','-of','csv=p=0:s=x', path],
+    { encoding:'utf8' }).trim().split('x')
+  const canvasRatio = Number(probe[0]) / Number(probe[1])
+  const pix = probe[2] ?? ''
   const alpha = pix.includes('a')
   const vf = (alpha ? 'alphaextract,format=gray,' : 'format=gray,') + `scale=${SW}:${SH}`
   const d = run(['-nostdin','-v','error','-i',path,'-vf',vf,'-f','rawvideo','-pix_fmt','gray','-'])
@@ -75,7 +86,14 @@ function measure(path) {
 
   const w = BOX_W * (x1 - x0 + 1) / SW
   const h = BOX_H * (y1 - y0 + 1) / SH
-  return { w, mass: Math.sqrt(w * h), ink: ink * (BOX_W*BOX_H) / (SW*SH) }
+  // Empty space either side, as a fraction of the drawn width.
+  const left = x0 / SW
+  const right = (SW - 1 - x1) / SW
+  return {
+    w, left, right, canvasRatio,
+    mass: Math.sqrt(w * h),
+    ink: ink * (BOX_W*BOX_H) / (SW*SH),
+  }
 }
 
 /**
@@ -112,21 +130,30 @@ for (const m of measured) {
     Math.sqrt(tWidth / m.w),
   )
   const clamped = Math.min(MAX_SCALE, Math.max(1, s))
-  if (clamped > 1.02) scales[m.file] = Number(clamped.toFixed(2))
+  // In units of the element's own height, so one number survives every
+  // breakpoint and every scale multiplier.
+  const ml = Number((m.canvasRatio * m.left).toFixed(3))
+  const mr = Number((m.canvasRatio * m.right).toFixed(3))
+  const entry = {}
+  if (clamped > 1.02) entry.s = Number(clamped.toFixed(2))
+  if (ml > 0.01) entry.ml = ml
+  if (mr > 0.01) entry.mr = mr
+  if (Object.keys(entry).length) scales[m.file] = entry
 }
 
 // Pin each shared lockup to one value so siblings cannot drift apart.
 for (const group of SAME_LOCKUP) {
-  const vals = group.map((f) => scales[f] ?? 1).sort((a, b) => a - b)
+  const vals = group.map((f) => scales[f]?.s ?? 1).sort((a, b) => a - b)
   if (!vals.length) continue
   const pinned = Number(vals[Math.floor(vals.length / 2)].toFixed(2))
   for (const f of group) {
-    if (pinned > 1.02) scales[f] = pinned
-    else delete scales[f]
+    if (!scales[f]) scales[f] = {}
+    if (pinned > 1.02) scales[f].s = pinned
+    else delete scales[f].s
   }
   console.log(`pinned ${group.join(' + ')} to ${pinned}`)
 }
 
 writeFileSync(OUT, JSON.stringify(scales, null, 2) + '\n')
 console.log(`measured ${measured.length} · target mass ${tMass.toFixed(1)}, ink ${tInk.toFixed(0)}, width ${tWidth.toFixed(0)}`)
-console.log(`scaled ${Object.keys(scales).length} logos -> ${OUT}`)
+console.log(`${Object.keys(scales).length} logos carry a scale or margin -> ${OUT}`)

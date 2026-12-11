@@ -155,9 +155,15 @@ try {
 
 const row = (file) => {
   const name = file.replace(/\.[^.]+$/, '')
-  const s = SCALES[file]
-  const scale = s && s > 1.02 ? `, scale: ${s}` : ''
-  return `  { name: ${JSON.stringify(name)}, file: ${JSON.stringify(file)}${scale} },`
+  const m = SCALES[file] ?? {}
+  const parts = [
+    `name: ${JSON.stringify(name)}`,
+    `file: ${JSON.stringify(file)}`,
+    m.s ? `scale: ${m.s}` : null,
+    m.ml ? `padLeft: ${m.ml}` : null,
+    m.mr ? `padRight: ${m.mr}` : null,
+  ].filter(Boolean)
+  return `  { ${parts.join(', ')} },`
 }
 
 writeFileSync(
@@ -176,6 +182,14 @@ export interface ClientLogo {
    * Measured, not guessed -- see scripts/measure-logo-scales.mjs.
    */
   scale?: number
+  /**
+   * Empty space either side of the mark inside its own file, in units of the
+   * drawn height. Pulled back in as negative margin so the gap between two
+   * marks is the gap set in CSS, and not that plus whatever padding each
+   * file happens to carry.
+   */
+  padLeft?: number
+  padRight?: number
 }
 
 /** Major builders — the marquee's top row, shown larger. */
