@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
+import { BlogHeroMedia } from '../ui/BlogHeroMedia'
 import { blogPostPath, blogTopicPath } from '../../lib/blog/paths'
 import type { BlogPost, BlogTopicRef } from '../../types/blog'
 
@@ -179,38 +180,30 @@ export function BlogIndexView({
     return topics.filter((topic) => live.has(topic.slug))
   }, [posts, topics])
 
-  // The header leans on the newest post's artwork, so the page opens on the
-  // writing rather than on a flat colour field.
-  const headerImage = posts.find((p) => p.hero_image_url)?.hero_image_url ?? null
-
   return (
     <>
-      <header className="relative isolate overflow-hidden bg-navy-deep px-5 pt-32 pb-16 text-center sm:px-8 sm:pt-36 sm:pb-20 lg:px-12">
-        {headerImage ? (
-          <>
-            <img
-              src={headerImage}
-              alt=""
-              aria-hidden
-              className="absolute inset-0 -z-10 h-full w-full object-cover"
-              decoding="async"
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0 -z-10 bg-navy-deep/85"
-            />
-          </>
-        ) : null}
+      <header className="relative isolate flex min-h-[26rem] items-center overflow-hidden bg-navy-deep px-5 pt-36 pb-20 text-center sm:min-h-[32rem] sm:px-8 sm:pt-40 sm:pb-24 lg:px-12">
+        {/* Our own aerial footage rather than a post's artwork: the index
+            is about the writing as a whole, and the newest post's image
+            said more about that post than about the section. */}
+        <BlogHeroMedia
+          poster={`${import.meta.env.BASE_URL}blog-hero-poster.webp`}
+          src={`${import.meta.env.BASE_URL}blog-hero.mp4`}
+        />
+        {/* Dark enough to hold white type, graded rather than a flat navy
+            wash — the wash tinted the whole frame blue and buried the
+            footage it was supposed to be sitting on. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[26rem] bg-[radial-gradient(75%_60%_at_50%_0%,rgba(41,171,226,0.22),transparent_70%)]"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/80 via-navy-deep/45 to-navy-deep/85"
         />
 
-        <div className="relative mx-auto max-w-[52rem]">
-          <h1 className="font-display text-[2.1rem] leading-[1.08] font-bold tracking-tight text-balance text-white sm:text-[3rem]">
+
+        <div className="relative mx-auto max-w-[60rem]">
+          <h1 className="font-display text-[2.6rem] leading-[1.05] font-bold tracking-tight text-balance text-white drop-shadow-[0_2px_18px_rgba(1,22,39,0.5)] sm:text-[4rem] lg:text-[4.75rem]">
             {activeTopic ? activeTopic.name : 'Real estate, told well'}
           </h1>
-          <p className="mx-auto mt-5 max-w-[58ch] text-[15.5px] leading-relaxed text-[#c3dcee] sm:text-base">
+          <p className="mx-auto mt-6 max-w-[54ch] text-base leading-relaxed text-[#cfe3f2] drop-shadow-[0_1px_10px_rgba(1,22,39,0.45)] sm:text-lg">
             {activeTopic
               ? `Everything we have written about ${activeTopic.name.toLowerCase()}.`
               : 'What we learn shooting projects across India on film, virtual reality, and the technology that carries them.'}
