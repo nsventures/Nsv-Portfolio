@@ -1,7 +1,7 @@
 const STORAGE_KEY = 'nsv-portfolio-access-v3'
 
-/** 24 hours — must match server ACCESS_TTL_SECONDS. */
-export const PORTFOLIO_ACCESS_TTL_MS = 24 * 60 * 60 * 1000
+/** 30 minutes — must match server ACCESS_TTL_SECONDS. */
+export const PORTFOLIO_ACCESS_TTL_MS = 30 * 60 * 1000
 
 export interface PortfolioAccessInfo {
   name: string
@@ -52,6 +52,13 @@ export function hasPortfolioAccess(): boolean {
 
 export function getPortfolioAccessToken(): string | null {
   return readPortfolioAccess()?.accessToken ?? null
+}
+
+/** Milliseconds until the current session lapses, or null if there is none. */
+export function portfolioAccessMsRemaining(): number | null {
+  const info = readPortfolioAccess()
+  if (!info) return null
+  return Math.max(0, Date.parse(info.expiresAt) - Date.now())
 }
 
 export function savePortfolioAccess(

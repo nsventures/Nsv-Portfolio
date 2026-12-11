@@ -1,5 +1,11 @@
-/** 24 hours — matches client-side device memory. */
-export const ACCESS_TTL_SECONDS = 24 * 60 * 60
+/**
+ * 30 minutes — matches PORTFOLIO_ACCESS_TTL_MS on the client.
+ *
+ * This is the real limit, not the client's copy: the token carries its own
+ * `exp`, and portfolio-viewer refuses a stale one whatever the browser
+ * believes. Clearing localStorage buys nothing.
+ */
+export const ACCESS_TTL_SECONDS = 30 * 60
 
 export interface AccessTokenClaims {
   name: string

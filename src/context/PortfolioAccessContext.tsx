@@ -13,6 +13,7 @@ import type { PortfolioEntry } from '../types/portfolio'
 import {
   clearPortfolioAccess,
   freePreviewsLeft,
+  portfolioAccessMsRemaining,
   hasPortfolioAccess,
   PORTFOLIO_ACCESS_TIMER_MS,
   PORTFOLIO_ACCESS_VALIDATION_ENABLED,
@@ -72,6 +73,39 @@ export function PortfolioAccessProvider({ children }: { children: ReactNode }) {
       if (freePreviewsLeft() > 0) return
       setGateOpen(true)
     }, PORTFOLIO_ACCESS_TIMER_MS)
+
+    return () => window.clearTimeout(timer)
+  }, [isValidated])
+
+  // The session lapses after PORTFOLIO_ACCESS_TTL_MS, and the token carries
+  // the same expiry, so the viewer function refuses a stale one regardless of
+  // what this does. This is only so the moment is handled gracefully rather
+  // than as a failed fetch.
+  //
+  // Someone mid-video is stopped and asked again, because they are using the
+  // thing the session paid for. Someone just scrolling the grid is left
+  // alone; the gate meets them at their next open, which is the same ask
+  // without interrupting nothing.
+  useEffect(() => {
+    if (!PORTFOLIO_ACCESS_VALIDATION_ENABLED) return
+    // Keyed on the stored session, not on isValidated: a returning visitor
+    // has a live session from the first paint, but isValidated only turns
+    // true eighteen seconds later. Waiting for it would leave that window
+    // unarmed.
+    const remaining = portfolioAccessMsRemaining()
+    if (remaining === null) return
+
+    const timer = window.setTimeout(() => {
+      clearPortfolioAccess()
+      setIsValidated(false)
+      setActiveEntry((entry) => {
+        if (entry) {
+          setPendingEntry(entry)
+          setGateOpen(true)
+        }
+        return null
+      })
+    }, remaining)
 
     return () => window.clearTimeout(timer)
   }, [isValidated])
