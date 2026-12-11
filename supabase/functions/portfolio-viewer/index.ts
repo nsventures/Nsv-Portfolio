@@ -5,10 +5,20 @@ import { readBearerToken, verifyAccessToken } from '../_shared/portfolio-session
 const FREE_PREVIEW_LIMIT = 3
 
 /**
- * A generous ceiling per address per day. A real estate office behind one
- * NAT should never reach it; a script enumerating the catalogue will.
+ * A ceiling per address per day.
+ *
+ * Counted in previews actually granted, not in sessions. The first version
+ * multiplied the session count by the per-browser limit, which assumed every
+ * visitor spends all three — so an address was refused after ten fresh
+ * browsers however little it had watched. One office behind a single NAT
+ * reaches ten browsers in an afternoon, and it locked out our own testing
+ * within a day.
+ *
+ * 150 is roughly fifty visitors from one address, while still bounding a
+ * scraper: the catalogue is 1,683 items, so enumerating it would take
+ * eleven days of hitting the ceiling.
  */
-const PREVIEWS_PER_IP_PER_DAY = 30
+const PREVIEWS_PER_IP_PER_DAY = 150
 
 interface ViewerBody {
   itemId?: string
@@ -102,15 +112,21 @@ async function spendPreview(
 
   // First preview from this browser. Check the address is not running a loop.
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
-  const { count, error: countError } = await supabase
+  const { data: recent, error: countError } = await supabase
     .from('portfolio_preview_sessions')
-    .select('id', { count: 'exact', head: true })
+    .select('item_ids')
     .eq('ip_hash', ipHash)
     .gte('created_at', since)
 
   if (countError) throw new Error(countError.message)
 
-  if ((count ?? 0) * FREE_PREVIEW_LIMIT >= PREVIEWS_PER_IP_PER_DAY) {
+  // What this address has actually watched, not how many times it arrived.
+  const granted = (recent ?? []).reduce(
+    (sum, row) => sum + ((row.item_ids as string[] | null)?.length ?? 0),
+    0,
+  )
+
+  if (granted >= PREVIEWS_PER_IP_PER_DAY) {
     return { allowed: false, previewId: null, previewsLeft: 0, reason: 'exhausted' }
   }
 
